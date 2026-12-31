@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-HK"><head><meta charset="utf-8">
+<title>Math check-in 數學小檢查</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light;--top:#2340d9;--ink:#12183a;--soft:#525a80;--line:#ccd3f0;--mango:#ffb000;--tint:#eef1ff;--good:#0b6e4f;--goodbg:#e2f6ee;--bad:#a3231b;--badbg:#fdeceb;--note:#fff3d1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 -apple-system,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+#wrap{min-height:100%;min-height:100dvh;display:flex;flex-direction:column}
+body.test{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+header{background:var(--top);color:#fff;padding:max(10px,env(safe-area-inset-top)) 16px 12px}
+header>div,main,#foot>div{width:100%;max-width:560px;margin:0 auto}
+.hr{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.hr button{background:none;border:1px solid #ffffff90;border-radius:10px;min-height:40px;padding:0 14px;font-size:15px}
+.prog{height:7px;border-radius:4px;background:#ffffff40;margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;background:var(--mango)}
+main{flex:1;padding:14px 16px 12px}
+#foot{position:sticky;bottom:0;background:var(--tint);border-top:1.5px solid var(--line);padding:10px 12px max(12px,env(safe-area-inset-bottom))}
+#foot:empty{display:none}
+.en{display:block;color:var(--soft);font-size:15px;line-height:1.4;font-weight:400}
+.q{font-size:21px;line-height:1.45;font-weight:600;margin:0 0 10px}
+.big{font-size:34px;margin:6px 0 10px}
+.m{font-family:"STIX Two Text","Times New Roman",serif;font-size:1.12em;white-space:nowrap;font-weight:500}
+.m i{font-style:italic}.m sup{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.85em}.fr b{font-weight:500;border-bottom:1.5px solid;padding:0 4px}.fr u{text-decoration:none;padding:0 4px}
+.story{font-size:19px;line-height:1.55;margin:0 0 10px;padding:8px 14px;background:var(--tint);border-radius:12px}
+w{border-bottom:1.5px dotted #8b96cf;cursor:pointer}w.on{background:var(--mango);border-radius:4px}
+.hint{font-size:14px;color:var(--soft);margin:-4px 0 10px}
+.opts{display:grid;gap:9px}
+.opts button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:52px;padding:8px 14px;font-size:19px}
+.opts button[aria-pressed=true]{border-color:var(--top);background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--top)}
+.go{background:var(--top);color:#fff;border:0;border-radius:12px;min-height:52px;padding:6px 20px;font-weight:600;line-height:1.2}
+.go:disabled{background:#c3c9e4;cursor:default}
+.pl{background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:52px;padding:6px 14px;line-height:1.2}
+.act{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.act small,.wide small{display:block;font-weight:400;font-size:13px}
+.wide{width:100%;margin-top:12px}
+.scr{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--top);border-radius:12px;min-height:50px;padding:2px 14px;font-size:23px;margin-bottom:8px;overflow-x:auto}
+.scr .m::after{content:"";display:inline-block;width:2px;height:1em;background:var(--top);margin-left:2px;vertical-align:-.12em}
+.keys{display:grid;gap:6px;margin-bottom:8px}
+.keys button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:21px;padding:0}
+.keys .v{background:var(--mango);border:0}.keys .nl{font-size:15px;line-height:1.15;background:#fff;border:1.5px solid var(--top);color:var(--top);font-weight:600}
+.lines{font-size:23px;margin:4px 0}.lines div{padding:3px 0;border-bottom:1px solid var(--line)}
+.warn{background:var(--note);border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+#pop{position:absolute;z-index:9;background:var(--ink);color:#fff;border-radius:10px;padding:6px 14px;font-size:21px;font-weight:600;pointer-events:none;max-width:calc(100vw - 16px)}
+.word{font-size:36px;font-weight:700;line-height:1.2;margin:4px 0}.ctx{font-size:18px;color:var(--soft);margin:0 0 16px}
+.hold{touch-action:none;display:block;margin:44px auto 0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--soft);font-size:14px;min-height:48px;padding:6px 16px;position:relative;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hold::before{content:"";position:absolute;inset:0;background:var(--mango);opacity:.5;transform:scaleX(0);transform-origin:left}.hold.on::before{transform:none;transition:transform 2s linear}
+.hold span{position:relative}
+h1{font-size:28px;line-height:1.25;margin:10px 0 12px}h2{font-size:21px;line-height:1.3;margin:28px 0 8px}
+ul{margin:8px 0;padding-left:22px}li{margin:7px 0}
+.sk{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sk small{display:block;color:var(--soft);font-size:14px}
+.pill{flex:none;border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600;white-space:nowrap;background:var(--tint)}
+.pill.g{background:var(--goodbg);color:var(--good)}.pill.b{background:var(--badbg);color:var(--bad)}.pill.y{background:var(--note);color:#6a4a00}
+.top{background:var(--tint);border-radius:12px;padding:12px 16px}.top p{margin:6px 0}
+.a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}.a p{margin:3px 0}.a .r{font-weight:600}.g1{color:var(--good)}.b1{color:var(--bad)}
+textarea{width:100%;height:150px;font-size:16px;margin-top:10px}
+</style></head><body><div id="wrap"><header id="hd"></header><main id="app"></main><div id="foot"></div></div><div id="pop" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=s=>'<span class="m">'+esc(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><b>$1</b><u>$2</u></span>').replace(/(<[^>]*>|&#\d+;)|([a-z])/g,(a,t,l)=>t||'<i>'+l+'</i>').replace(/[²³⁴]/g,c=>'<sup>'+({'²':2,'³':3,'⁴':4})[c]+'</sup>').replace(/([+×÷])/g,' $1 ').replace(/([\d>)a-z])−/g,'$1 − ')+'</span>';
+const F=s=>s.split('`').map((p,i)=>i%2?M(p):esc(p)).join('');
+
+// ---- reads typed math: 3y and 3(4) mean multiply
+const ev=(s,v)=>{let p=0;const c=()=>s[p]||'',bad=()=>{throw Error('syntax')};
+ const E=()=>{let a=X();while(c()=='+'||c()=='−'){const o=s[p++],b=X();a=o=='+'?a+b:a-b}return a};
+ const X=()=>{let a=U();for(;;){if(c()=='×'){p++;a*=U()}else if(c()=='÷'){p++;a/=U()}else if(/[0-9a-z(]/.test(c()))a*=P();else return a}};
+ const U=()=>c()=='−'?(p++,-U()):c()=='+'?(p++,U()):P();
+ const P=()=>{let a;if(/\d/.test(c())){let n='';while(/\d/.test(c()))n+=s[p++];a=+n}else if(/[a-z]/.test(c())){p++;a=v}else if(c()=='('){p++;a=E();if(c()!=')')bad();p++}else bad();while(c()=='²'||c()=='³')a=s[p++]=='²'?a*a:a*a*a;return a};
+ const r=E();if(p<s.length||!isFinite(r))bad();return r};
+const eq=(a,b)=>[2,5,11].every(v=>Math.abs(ev(a,v)-ev(b,v))<1e-9);
+const ok=s=>{try{ev(s,7);return true}catch(e){return false}};
+
+// ---- why an answer may be wrong
+const C={
+ order:'Puts negative numbers in the wrong order of size',
+ sign:'Loses or mixes up the sign when adding or subtracting across zero',
+ mm:'Subtracting a negative number: treats − (−) as minus',
+ msign:'Sign rule for multiplying: negative × negative',
+ ops:'Works left to right instead of multiplying first',
+ brk:'Does not apply the bracket to everything inside it',
+ pmul:'Reads a power as multiplying (2³ as 2 × 3, or x² as 2 × x)',
+ padd:'Reads a power as adding',
+ pswap:'Swaps the base and the index (2³ as 3²)',
+ lcm:'Mixes up H.C.F. and L.C.M.',
+ notbest:'Finds a common factor or multiple, but not the highest or lowest one',
+ fact:'Mixes up factor and multiple',
+ frac:'Adds the tops and bottoms of fractions separately',
+ side:'Reads 3y as digits side by side (3 and 4 make 34)',
+ add:'Reads a number beside a letter as adding (3y as 3 + y)',
+ sqall:'Squares the number in front as well (2x² as (2x)²)',
+ like:'Joins unlike terms (4a + 3 becomes 7a)',
+ unsimp:'Right value, but not simplified to the end',
+ opw:'Uses the wrong operation',
+ each:'Misses that “each” or “per box” means multiply',
+ rev:'Subtracts in the wrong order',
+ fast:'Thinks “faster” means more seconds',
+ ask:'Misreads what the question is asking for',
+ story:'Misreads what happens in the story'};
+
+// ---- questions. o: choices [text, right?, cause]; a: typed answer; w: known wrong answers; pad: num|expr|work; f: extra easier question if missed
+const Q={
+a1:{sk:'neg',q:['哪一個數最小？','Which number is the smallest?'],o:[['`−2`',0,'order'],['`4`',0,'order'],['`−9`',1],['`0`',0,'order']]},
+a2:{sk:'neg',q:['計算','Work out'],b:'−4+9',a:'5',w:{'−13':'sign','13':'sign','−5':'sign'}},
+a3:{sk:'neg',q:['計算','Work out'],b:'3−8',a:'−5',w:{'5':'sign','11':'sign','−11':'sign'},f:'a3f'},
+a3f:{sk:'neg',q:['現在氣溫是 3 度，之後下降 7 度。氣溫變成多少度？','It is 3 degrees. Then the temperature drops by 7 degrees. What is it now?'],a:'−4',w:{'4':'sign','10':'sign','−10':'sign'}},
+a4:{sk:'neg',q:['計算','Work out'],b:'5−(−3)',a:'8',w:{'2':'mm','−8':'sign','−2':'mm'}},
+a5:{sk:'neg',q:['計算','Work out'],b:'(−6)×(−2)',a:'12',w:{'−12':'msign','−8':'opw','8':'opw'}},
+a6:{sk:'ops',q:['計算。請寫出每一步。','Work it out. Please write each step.'],b:'20−2×(3+4)',pad:'work',a:'6',w:{'126':'ops','18':'brk','58':'ops'},f:'a6f'},
+a6f:{sk:'ops',q:['計算','Work out'],b:'2+3×4',a:'14',w:{'20':'ops'}},
+a7:{sk:'pown',q:['計算','Work out'],b:'2³',a:'8',w:{'6':'pmul','5':'padd','9':'pswap'}},
+a8:{sk:'pown',q:['`3⁴` 是甚麼意思？','What does `3⁴` mean?'],o:[['`3×4`',0,'pmul'],['`4×4×4`',0,'pswap'],['`3+3+3+3`',0,'pmul'],['`3×3×3×3`',1]]},
+a9:{sk:'hcf',q:['求 `18` 和 `24` 的最大公因數（H.C.F.）。','Find the H.C.F. of `18` and `24`.'],a:'6',w:{'72':'lcm','2':'notbest','3':'notbest','1':'notbest'},f:'a9f'},
+a9f:{sk:'hcf',q:['哪一個是 `18` 的因數？','Which one is a factor of `18`?'],o:[['`36`',0,'fact'],['`9`',1],['`4`',0],['`12`',0]]},
+a10:{sk:'hcf',q:['求 `4` 和 `6` 的最小公倍數（L.C.M.）。','Find the L.C.M. of `4` and `6`.'],a:'12',w:{'2':'lcm','24':'notbest','36':'notbest'}},
+a11:{sk:'frac',q:['計算','Work out'],b:'1/2+1/3',o:[['`2/5`',0,'frac'],['`5/6`',1],['`1/6`',0],['`2/6`',0]]},
+a12:{sk:'frac',q:['`80` 的 25% 是多少？','What is 25% of `80`?'],a:'20',w:{}},
+b1:{sk:'coef',q:['當 `y = 4`，`3y` 是多少？','When `y = 4`, what is `3y`?'],a:'12',w:{'34':'side','7':'add'}},
+b2:{sk:'coef',q:['`5n` 是甚麼意思？','What does `5n` mean?'],o:[['`5+n`',0,'add'],['`n×n×n×n×n`',0,'pmul'],['`5×n`',1],['`5` 和 `n` 組成一個兩位數 (a two-digit number)',0,'side']]},
+b3:{sk:'powl',q:['`a³` 是甚麼意思？','What does `a³` mean?'],o:[['`a×a×a`',1],['`3×a`',0,'pmul'],['`a+3`',0,'padd'],['`a+a+a`',0,'pmul']]},
+b4:{sk:'powl',q:['當 `x = 3`，`2x²` 是多少？','When `x = 3`, what is `2x²`?'],a:'18',w:{'36':'sqall','12':'pmul','11':'add','529':'side'},f:'b4f'},
+b4f:{sk:'powl',q:['當 `x = 5`，`x²` 是多少？','When `x = 5`, what is `x²`?'],a:'25',w:{'10':'pmul','7':'padd','32':'pswap'}},
+b5:{sk:'powl',q:['哪一個和 `4a²b` 相同？','Which is the same as `4a²b`?'],o:[['`4+2×a+b`',0,'add'],['`4×2×a×b`',0,'pmul'],['`4×a×4×a×b`',0,'sqall'],['`4×a×a×b`',1]]},
+b6:{sk:'sub',q:['當 `x = 1`，求 `3(x−5)` 的值。請寫出每一步。','Find the value of `3(x−5)` when `x = 1`. Please write each step.'],pad:'work',x:'x',v:1,a:'−12',w:{'12':'sign','−2':'brk','−18':'sign','18':'sign'},f:'b6f'},
+b6f:{sk:'sub',q:['當 `y = 6`，求 `4y+3` 的值。請寫出每一步。','Find the value of `4y+3` when `y = 6`. Please write each step.'],pad:'work',x:'y',v:6,a:'27',w:{'49':'side','13':'add','36':'ops'}},
+b7:{sk:'like',q:['化簡','Simplify'],b:'6a−2a+3',pad:'expr',x:'a',a:'4a+3',simp:1,w:{'7a':'like','7':'like','a':'like','8a+3':'sign'}},
+b8:{sk:'seq',q:['一個數列的第 `n` 項是 `3n+1`。第 10 項是多少？','The `n`th term of a sequence is `3n+1`. What is the 10th term?'],a:'31',w:{'14':'add','311':'side','33':'brk'}},
+b9:{sk:'wzh',q:['一條繩長 50 米。剪去 4 段，每段長 8 米。剩下多少米？'],en:'(Chinese only) 50 m rope, cut off 4 pieces of 8 m each. How much is left?',a:'18',w:{'42':'each','38':'opw','32':'ask','82':'opw'}},
+b10:{sk:'wzh',q:['每盒有 `y` 枝鉛筆。小明買了 5 盒，然後送出 4 枝。他剩下多少枝？（用 `y` 表示）'],en:'(Chinese only) y pencils in each box, buys 5 boxes, gives away 4. How many left, in terms of y?',pad:'expr',x:'y',a:'5y−4',w:{'y−4':'each','5+y−4':'each','5y+4':'opw','4−5y':'rev','5(y−4)':'story','y':'like'}},
+d1:{sk:'rd',s:'Amy has 3 boxes. There are 12 pens in each box. She gives 5 pens to Ben. How many pens does Amy have now?',q:['題目問甚麼？（不用計算）','What is it asking? (No need to work it out.)'],o:[['Ben 有多少枝筆',0,'ask'],['每盒有多少枝筆',0,'ask'],['Amy 現在有多少枝筆',1],['Amy 有多少個盒',0,'ask']],oe:['How many pens Ben has','How many pens in each box','How many pens Amy has now','How many boxes Amy has']},
+d2:{sk:'rd',s:'Amy has 3 boxes. There are 12 pens in each box. She gives 5 pens to Ben. How many pens does Amy have now?',q:['現在寫出答案。','Now give the answer.'],a:'31',w:{'10':'each','36':'story','7':'each','41':'opw','21':'story','20':'each'}},
+d3:{sk:'rd',s:'Tom runs 100 metres in 18 seconds. Jack is 3 seconds faster than Tom.',q:['誰先到終點？','Who finishes first?'],o:[['Tom',0,'fast'],['Jack',1],['一樣快 (same time)',0,'story']]},
+d4:{sk:'rd',s:'Tom runs 100 metres in 18 seconds. Jack is 3 seconds faster than Tom.',q:['Jack 用了多少秒？','How many seconds does Jack take?'],a:'15',w:{'21':'fast','3':'story','54':'opw','6':'opw'},f:'d4f'},
+d4f:{sk:'wzh',q:['小明跑 100 米用了 20 秒。小強比小明快 4 秒。小強用了多少秒？'],en:'(Chinese only) Ming takes 20 seconds. Keung is 4 seconds faster. How long does Keung take?',a:'16',w:{'24':'fast','4':'story'}},
+d5:{sk:'ren',s:'There are y sweets in each bag. Lily buys 6 bags. Then she eats 5 sweets. How many sweets are left?',q:['用 `y` 寫出答案。','Write the answer using `y`.'],pad:'expr',x:'y',a:'6y−5',w:{'y−5':'each','6+y−5':'each','6y+5':'opw','5−6y':'rev','6(y−5)':'story','y':'like'}},
+d6:{sk:'ren',s:'Subtract 7 from the product of 4 and k.',q:['哪一個是這句的意思？','Which one matches this sentence?'],o:[['`7−4k`',0,'rev'],['`4+k−7`',0,'opw'],['`4(k−7)`',0,'story'],['`4k−7`',1]]}
+};
+// words: [word, phrase, right meaning, others, group]
+[['each','3 pens in each box','每一（個）',['所有','其中一個','另一個'],'wd'],
+ ['altogether','8 pens altogether','一共',['剩下','分開','每次'],'wd'],
+ ['left','3 apples are left','剩下',['左邊','吃掉','一共'],'wd'],
+ ['fewer','2 fewer apples','較少',['較多','相同','很多'],'wd'],
+ ['twice','twice as many','兩倍',['一半','兩個','第二'],'wd'],
+ ['than','taller than Ben','比',['然後','和','像'],'wd'],
+ ['difference','the difference of 9 and 4','差（相減的結果）',['和（相加的結果）','積（相乘的結果）','商（相除的結果）'],'wm'],
+ ['product','the product of 3 and 5','積（相乘的結果）',['產品','差（相減的結果）','和（相加的結果）'],'wm'],
+ ['factor','a factor of 12','因數',['倍數','分數','小數'],'wm'],
+ ['value','find the value','數值',['意思','價錢','方法'],'wm'],
+ ['simplify','simplify 2a + 3a','化簡',['展開','比較','代入'],'wm'],
+ ['ascending','in ascending order','由小至大',['由大至小','由左至右','隨意'],'wm']
+].forEach(([w,c,r,o,g],i)=>{const p=[3,0,2,1,3,1,0,2,1,3,2,0][i],l=o.map(x=>[x,0]);l.splice(p,0,[r,1]);Q['c'+(i+1)]={sk:g,word:w,ctx:c,q:['這個字是甚麼意思？','What does this word mean?'],o:l}});
+const PARTS=[
+ {t:['數字','Numbers'],n:['有些題目可能未學過，不要緊。','Some questions may be new to you. That is fine.'],l:'a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12'.split(' ')},
+ {t:['字母','Letters in math'],n:['例如 y、a、n。','Letters such as y, a and n.'],l:'b1 b2 b3 b4 b5 b6 b7 b8 b9 b10'.split(' ')},
+ {t:['英文字','English words'],n:['看英文字，選中文意思。不用計算。','See an English word, pick its Chinese meaning. No math.'],l:Array.from({length:12},(_,i)=>'c'+(i+1))},
+ {t:['英文閱讀','Reading in English'],n:['讀英文短題。有不懂的字，按那個字就會看到中文。','Read short English problems. Tap any word to see it in Chinese.'],l:'d1 d2 d3 d4 d5 d6'.split(' ')}];
+const DICT={has:'有',have:'有',boxes:'盒',box:'盒',there:'有',are:'是',pens:'筆',in:'在⋯⋯裏',each:'每一個',she:'她',gives:'給',to:'給',how:'多少',many:'多少',does:'（問句用字）',now:'現在',runs:'跑',metres:'米',seconds:'秒',is:'是',faster:'快一點',than:'比',sweets:'糖果',bag:'袋',bags:'袋',buys:'買',then:'然後',eats:'吃',left:'剩下',subtract:'減',from:'從',the:'（這個）',product:'積（相乘的結果）',of:'的',and:'和'};
+const NAMES=['Amy','Ben','Tom','Jack','Lily'];
+const SK=[['neg','Negative numbers'],['ops','Order of operations'],['pown','Powers of numbers (2³)'],['hcf','H.C.F. and L.C.M.'],['frac','Fractions and percentages'],['coef','What 3y means'],['powl','Powers with letters (2x²)'],['sub','Putting a number into an expression'],['like','Simplifying like terms'],['seq','Sequences (nth term)'],['wzh','Story problems in Chinese'],['wd','English: everyday words'],['wm','English: math words'],['rd','English: understanding a story'],['ren','English: turning words into symbols']];
+
+// ---- state, kept only on this device
+const KEY='math-check-1';let S;
+const fresh=()=>({v:1,scr:'start',part:0,i:0,f:null,log:[],began:null,ended:null});
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||S.v!=1)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let cur={},t0=0,looks=[],popT;
+const qid=()=>S.f||PARTS[S.part].l[S.i];
+const two=(a,c)=>F(a[0])+(a[1]?'<span class="en">'+F(a[1])+'</span>':'');
+const btn=(act,zh,en,cl)=>'<button class="'+cl+'" data-act="'+act+'">'+zh+'<small>'+en+'</small></button>';
+const HOLD='<button class="hold" id="hold"><span>成人專用：長按 2 秒<br>For the adult: hold for 2 seconds</span></button>';
+const go=s=>{S.scr=s;save();render(1)};
+
+function render(top){
+ $('pop').hidden=true;const h=$('hd'),a=$('app'),f=$('foot');f.innerHTML='';document.body.classList.toggle('test',S.scr!='sum');
+ const P=PARTS[S.part];
+ h.innerHTML=S.scr=='q'?'<div><div class="hr"><span>'+P.t[0]+' · '+P.t[1]+'</span><button data-act="pause">休息 Break</button></div><div class="prog"><i style="width:'+Math.round(100*S.i/P.l.length)+'%"></i></div></div>':'<div><div class="hr"><span>'+(S.scr=='sum'?'Results':'數學小檢查 Math check-in')+'</span></div></div>';
+ if(S.scr=='start')a.innerHTML='<h1>看看你現在懂甚麼<span class="en">Let’s see what you know now</span></h1><p>'+two(['這不是考試，沒有分數。答案只用來決定之後學甚麼。','This is not a test and there is no grade. Your answers only help decide what to learn next.'])+'</p><p>'+two(['共有 4 個短部分，每部分之後可以休息或停止。','There are 4 short parts. You can rest or stop after each one.'])+'</p><p>'+two(['不懂就按「不知道」，不用猜。可以用紙和筆，不要用計算機。','If you don’t know, tap “I don’t know”. No need to guess. Paper is fine, but no calculator.'])+'</p>'+btn('intro','開始','Start','go wide')+HOLD;
+ if(S.scr=='intro')a.innerHTML='<h1>第 '+(S.part+1)+' 部分：'+P.t[0]+'<span class="en">Part '+(S.part+1)+' of 4: '+P.t[1]+'</span></h1><p>'+two(P.n)+'</p>'+btn('q','開始','Start','go wide');
+ if(S.scr=='pause')a.innerHTML='<h1>休息一下<span class="en">Take a break</span></h1><p>'+two(['答案已經儲存。準備好就繼續。','Your answers are saved. Carry on when you are ready.'])+'</p>'+btn('q','繼續','Continue','go wide')+btn('stop','今天到此為止','Stop here for today','pl wide')+HOLD;
+ if(S.scr=='rest')a.innerHTML='<h1>完成第 '+S.part+' 部分，做得好！<span class="en">Part '+S.part+' of 4 is done. Well done!</span></h1><p>'+two(['伸展一下，喝口水。','Stretch and have a drink of water.'])+'</p>'+btn('intro','下一部分：'+P.t[0],'Next: '+P.t[1],'go wide')+btn('stop','今天到此為止','Stop here for today','pl wide')+HOLD;
+ if(S.scr=='end')a.innerHTML='<h1>完成了，謝謝你！<span class="en">All done. Thank you!</span></h1><p>'+two(['請把電話交給身邊的大人。','Please give the phone back to the adult with you.'])+'</p>'+(S.part<4?btn('resume','繼續做','Carry on with the rest','pl wide'):'')+HOLD;
+ if(S.scr=='sum')summary();
+ if(S.scr=='q'){cur={pick:null,t:'',lines:[]};looks=[];t0=Date.now();question()}
+ if(top)scrollTo(0,0);bindHold();
+}
+function question(warn){
+ $('pop').hidden=true;
+ const id=qid(),q=Q[id];let h='';
+ if(q.s)h+='<p class="q">'+two(q.q)+'</p><p class="story">'+esc(q.s).replace(/[A-Za-z]+/g,w=>NAMES.includes(w)?w:w.length==1?'<i>'+w+'</i>':'<w>'+w+'</w>')+'</p><p class="hint">按英文字可看中文 · Tap a word for Chinese</p>';
+ if(q.word)h+='<p class="word">'+q.word+'</p><p class="ctx">'+esc(q.ctx)+'</p>';
+ if(!q.s)h+='<p class="q">'+two(q.q)+'</p>';if(q.b)h+='<p class="big">'+M(q.b)+'</p>';
+ if(q.o)h+='<div class="opts">'+q.o.map((o,i)=>'<button data-o="'+i+'" aria-pressed="'+(cur.pick===i)+'">'+F(o[0])+'</button>').join('')+'</div>';
+ if(q.pad=='work')h+='<div class="lines">'+cur.lines.map(l=>'<div>= '+M(l)+'</div>').join('')+'</div>';
+ if(warn)h+='<p class="warn">'+two(['請檢查一下輸入的內容，好像未寫完。','Please check what you typed. It looks unfinished.'])+'</p>';
+ $('app').innerHTML=h;
+ let f='<div>';
+ if(!q.o){const k=q.pad?[...'789÷(',...'456×)',...'123−'+(q.x||'²'),...'0+','²','⌫']:[...'789',...'456',...'123','−','0','⌫'];
+  if(q.pad&&!q.x)k.splice(k.indexOf('²'),1,'');
+  if(q.pad)k.push(q.pad=='work'?'nl':'');
+  f+='<div class="scr">'+(q.pad=='work'?'= ':'')+M(cur.t)+'</div><div class="keys" style="grid-template-columns:repeat('+(q.pad?5:3)+',minmax(0,1fr))">'+k.map(x=>x==='nl'?'<button class="nl" data-k="nl">下一行<br>next line</button>':x?'<button data-k="'+x+'"'+(x==q.x?' class="v"':'')+(x=='⌫'?' aria-label="Delete"':'')+'>'+(x==q.x?M(x):x)+'</button>':'<span></span>').join('')+'</div>'}
+ const ready=q.o?cur.pick!==null:cur.t||cur.lines.length;
+ f+='<div class="act">'+btn('dk','不知道','I don’t know','pl')+'<button class="go" data-act="next"'+(ready?'':' disabled')+'>'+(q.pad=='work'?'做完了<small>Finished</small>':'下一題<small>Next</small>')+'</button></div></div>';
+ $('foot').innerHTML=f;
+}
+function judge(q,dk){
+ const r={ok:false,c:null};if(dk)return r;
+ if(q.o){r.ans=cur.pick;r.ok=!!q.o[cur.pick][1];r.c=r.ok?null:q.o[cur.pick][2]||null;return r}
+ const L=[...cur.lines];if(cur.t)L.push(cur.t);const last=L[L.length-1];r.ans=last;if(q.pad=='work')r.lines=L;
+ const val=q.pad=='work'?String(ev(last,q.v)).replace('-','−'):last;
+ r.ok=eq(val,q.a);
+ if(r.ok&&q.simp&&((last.match(/[a-z]/g)||[]).length!=1||(last.match(/[+−]/g)||[]).length>1)){r.ok=false;r.c='unsimp'}
+ if(q.pad=='work'){const t=ev(q.a,0);const b=L.findIndex(l=>Math.abs(ev(l,q.v)-t)>1e-9);if(b>=0)r.bad=b+1;if(r.ok&&!/^−?\d+$/.test(last)){r.ok=false;r.c='unsimp'}}
+ if(!r.ok&&!r.c){const k=Object.keys(q.w).find(w=>eq(w,val));if(k)r.c=q.w[k]}
+ return r}
+function submit(dk){
+ const id=qid(),q=Q[id];
+ if(!dk&&!q.o&&[...cur.lines,cur.t].some(l=>l&&!ok(l)))return question(1);
+ const r=judge(q,dk);S.log.push({id,dk:!!dk,...r,s:Math.round((Date.now()-t0)/1000),look:looks});
+ if(!S.began)S.began=Date.now();S.ended=Date.now();
+ if(!r.ok&&q.f&&!S.f)S.f=q.f;else{S.f=null;S.i++}
+ if(S.i>=PARTS[S.part].l.length){S.part++;S.i=0;S.scr=S.part<4?'rest':'end'}
+ save();render(1)}
+
+// ---- results
+const ansT=(q,l)=>l.dk?'I don’t know':q.o?q.oe?q.oe[l.ans]:q.o[l.ans][0]:l.lines?l.lines.map(x=>'`'+x+'`').join('  →  '):'`'+l.ans+'`';
+const rightT=q=>q.o?(i=>q.oe?q.oe[i]:q.o[i][0])(q.o.findIndex(o=>o[1])):'`'+q.a+'`';
+const qT=q=>(q.word?'“'+q.word+'” ('+q.ctx+')':(q.s?'“'+q.s+'” ':'')+(q.en||q.q[1])+(q.b?' `'+q.b+'`':''));
+function calc(){
+ const sk=SK.map(([k,n])=>{const l=S.log.filter(x=>Q[x.id].sk==k),g=l.filter(x=>x.ok).length;return{k,n,g,t:l.length,dk:l.filter(x=>x.dk).length,st:!l.length?'-':g==l.length?'g':g==0?'b':'y'}});
+ const cs={};S.log.forEach(l=>{if(l.c)(cs[l.c]=cs[l.c]||[]).push(l.id)});
+ const G=ks=>{const l=S.log.filter(x=>ks.includes(Q[x.id].sk));return[l.filter(x=>x.ok).length,l.length]};
+ const by=k=>sk.find(s=>s.k==k),math=sk.slice(0,11),need=math.filter(s=>s.st=='b').concat(math.filter(s=>s.st=='y')).slice(0,3);
+ const read=[];
+ const zh=G(['wzh']),en=G(['rd','ren']),wd=G(['wd','wm']);
+ if(zh[1]&&en[1]>=4){const a=zh[0]/zh[1],b=en[0]/en[1];
+  read.push(a>=.99&&b<.7?'Story problems went better in Chinese ('+zh.join(' of ')+') than in English ('+en.join(' of ')+'). The English looks like the bigger obstacle there.':a<.6&&b<.6?'Story problems were hard in both Chinese ('+zh.join(' of ')+') and English ('+en.join(' of ')+'). Turning a story into math needs work, not only the English.':'Story problems: '+zh.join(' of ')+' in Chinese, '+en.join(' of ')+' in English.')}
+ if(wd[1]>=8&&en[1]>=4&&wd[0]/wd[1]>=.75&&en[0]/en[1]<.6)read.push('Most single words were known ('+wd.join(' of ')+'), but reading whole problems was harder. That points to comprehension more than vocabulary.');
+ if(by('pown').st=='g'&&['b','y'].includes(by('powl').st))read.push('Powers were right with plain numbers but not always with letters. The gap is in the letters, not the idea of a power.');
+ if(by('pown').t&&by('pown').st!='g'&&by('powl').t&&by('powl').st!='g')read.push('Powers were missed with plain numbers too, so start there before powers with letters.');
+ const lk={};S.log.forEach(l=>(l.look||[]).forEach(w=>lk[w]=(lk[w]||0)+1));
+ return{sk,cs,need,read,lk,tot:S.log.filter(l=>l.ok).length,dk:S.log.filter(l=>l.dk).length,left:PARTS.flatMap(p=>p.l).filter(i=>!S.log.some(l=>l.id==i)).length}}
+const plain=s=>s.replace(/`/g,'');
+function report(){const r=calc();let o='MATH CHECK-IN ANSWERS\nDate: '+(S.ended?new Date(S.ended).toLocaleString('en-GB'):'-')+'\nRight: '+r.tot+' of '+S.log.length+' answered; don’t know: '+r.dk+'; not reached: '+r.left+'\n\nBY SKILL\n'+r.sk.map(s=>s.n+': '+(s.t?s.g+'/'+s.t:'not reached')).join('\n')+'\n\nWORDS LOOKED UP: '+(Object.entries(r.lk).map(([w,n])=>w+' x'+n).join(', ')||'none')+'\n\nEVERY ANSWER\n';
+ S.log.forEach(l=>{const q=Q[l.id];o+='['+l.id+'] '+plain(qT(q))+'\n  '+(l.ok?'RIGHT':l.dk?'DONT KNOW':'WRONG')+' | answer: '+plain(ansT(q,l))+(l.ok?'':' | correct: '+plain(rightT(q)))+(l.bad?' | first wrong line: '+l.bad:'')+(l.c?' | maybe: '+C[l.c]:'')+' | '+l.s+'s'+(l.look&&l.look.length?' | looked up: '+l.look.join(', '):'')+'\n'});return o}
+function summary(){
+ const r=calc(),a=$('app');
+ if(!S.log.length){a.innerHTML='<h1>No answers yet</h1><p>Results appear here once some questions are answered.</p><button class="go wide" data-act="back">Back</button>';return}
+ const pill={g:['g','All right'],y:['y','Mixed'],b:['b','Needs work'],'-':['','Not reached']};
+ let h='<h1>'+r.tot+' of '+S.log.length+' right</h1><div class="top">'+(r.need.length?'<p><b>Start with:</b> '+r.need.map(s=>esc(s.n)).join('; ')+'.</p>':S.log.length>20?'<p><b>No clear math gap showed up.</b></p>':'')+r.read.map(x=>'<p>'+esc(x)+'</p>').join('')+'<p>“I don’t know” was used '+r.dk+' time'+(r.dk==1?'':'s')+(r.left?'. '+r.left+' questions were not reached':'')+'.</p></div>';
+ h+='<button class="go wide" data-act="copy" id="cp">Copy all answers</button><p class="en">Copies everything as text, ready to paste into the project chat. Nothing is sent from this page; answers stay on this phone.</p><div id="cpx"></div>';
+ h+='<h2>Skill by skill</h2>'+r.sk.map(s=>'<div class="sk"><span>'+esc(s.n)+'<small>'+(s.t?s.g+' of '+s.t+' right'+(s.dk?', '+s.dk+' “don’t know”':''):'')+'</small></span><span class="pill '+pill[s.st][0]+'">'+pill[s.st][1]+'</span></div>').join('')+'<p class="en">Each skill had only 1 to 7 questions, so this is a first look, not a final verdict.</p>';
+ const cs=Object.entries(r.cs).sort((x,y)=>y[1].length-x[1].length);
+ if(cs.length)h+='<h2>Likely mix-ups</h2><ul>'+cs.map(([c,l])=>'<li>'+esc(C[c])+(l.length>1?' <b>('+l.length+' times)</b>':' (once)')+'</li>').join('')+'</ul><p class="en">Guesses from the wrong answers given. Asking “how did you get that?” is the best check.</p>';
+ const lk=Object.entries(r.lk).sort((x,y)=>y[1]-x[1]);if(lk.length)h+='<h2>Words looked up</h2><p>'+lk.map(([w,n])=>esc(w)+(n>1?' ×'+n:'')).join(', ')+'</p>';
+ h+='<h2>Every answer</h2>'+S.log.map(l=>{const q=Q[l.id];return'<div class="a"><p>'+F(qT(q))+'</p><p class="r '+(l.ok?'g1':'b1')+'">'+(l.ok?'Right':l.dk?'Didn’t know':'Wrong')+(l.dk?'':': '+F(ansT(q,l)))+'</p>'+(l.ok?'':'<p>Correct answer: '+F(rightT(q))+'</p>')+(l.bad&&!l.ok?'<p>First wrong line: line '+l.bad+'</p>':'')+(l.c?'<p class="en">'+esc(C[l.c])+'</p>':'')+'</div>'}).join('');
+ h+='<button class="pl wide" data-act="back">'+(S.part<4?'Back to the questions':'Close results')+'</button><button class="pl wide" data-act="reset" id="rs">Erase answers and start over</button>';a.innerHTML=h}
+async function copy(){const t=report();let done=false;try{await navigator.clipboard.writeText(t);done=true}catch(e){}
+ $('cpx').innerHTML='<textarea readonly aria-label="All answers"></textarea>';const x=$('cpx').firstChild;x.value=t;
+ if(!done){x.focus();x.setSelectionRange(0,t.length);try{done=document.execCommand('copy')}catch(e){}}
+ $('cp').textContent=done?'Copied. Now paste it in the chat':'Select the text below and copy it';if(done)$('cpx').innerHTML=''}
+
+// ---- input
+function bindHold(){const b=$('hold');if(!b)return;let t;const off=()=>{clearTimeout(t);b.classList.remove('on')};
+ b.onpointerdown=()=>{b.classList.add('on');t=setTimeout(()=>{S.from=S.scr;go('sum')},2000)};b.onpointerup=b.onpointerleave=b.onpointercancel=off;b.oncontextmenu=e=>e.preventDefault()}
+function look(w){const k=w.textContent.toLowerCase(),p=$('pop');if(!looks.includes(k))looks.push(k);
+ document.querySelectorAll('w.on').forEach(e=>e.classList.remove('on'));w.classList.add('on');p.textContent=DICT[k]||'';p.hidden=false;
+ const r=w.getBoundingClientRect();p.style.top=(r.top+scrollY-p.offsetHeight-6)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left+r.width/2-p.offsetWidth/2))+'px';
+ clearTimeout(popT);popT=setTimeout(()=>{p.hidden=true;w.classList.remove('on')},4000)}
+let rs=0,lp;
+document.addEventListener('pointerdown',e=>{const w=e.target.closest('w');clearTimeout(lp);if(w)lp=setTimeout(()=>look(w),450)});
+for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>clearTimeout(lp));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('w'))e.preventDefault()});
+document.addEventListener('click',e=>{
+ const w=e.target.closest('w');if(w)return look(w);const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.o!==undefined){cur.pick=+d.o;document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x==b));document.querySelector('[data-act=next]').disabled=false;return}
+ if(d.k){if(d.k=='nl'){if(!cur.t)return;if(!ok(cur.t))return question(1);cur.lines.push(cur.t);cur.t=''}
+  else if(d.k=='⌫'){if(cur.t)cur.t=cur.t.slice(0,-1);else if(cur.lines.length)cur.t=cur.lines.pop()}
+  else if(cur.t.length<24)cur.t+=d.k;return question()}
+ const a=d.act;if(!a)return;
+ if(a=='next')submit();else if(a=='dk')submit(1);
+ else if(a=='stop')go('end');else if(a=='resume')go(S.i||S.f?'q':'intro');
+ else if(a=='back'){go(S.from&&S.from!='sum'?S.from:'start')}
+ else if(a=='copy')copy();
+ else if(a=='reset'){if(!rs){rs=1;b.textContent='Tap again to erase everything';setTimeout(()=>{rs=0;if($('rs'))$('rs').textContent='Erase answers and start over'},4000)}else{rs=0;S=fresh();save();render(1)}}
+ else go(a)});
+render();
+</script></body></html>
