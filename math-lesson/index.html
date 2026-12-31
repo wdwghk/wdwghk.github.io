@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-HK"><head><meta charset="utf-8">
+<title>Sample math lesson 數學課試用版</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A sample bilingual math lesson for Secondary 1, open for feedback.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Noto+Sans+HK:wght@400;500;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap">
+<style>
+:root{color-scheme:light dark;
+--top:light-dark(#2340d9,#1a2a8f);--sheet:light-dark(#fff,#11152b);--grid:light-dark(#e9edfb,#1b2142);
+--ink:light-dark(#12183a,#eef0ff);--soft:light-dark(#525a80,#a9b0d6);--line:light-dark(#ccd3f0,#343c69);
+--blue:light-dark(#2340d9,#8ea2ff);--mango:light-dark(#ffb000,#ffbf33);--tint:light-dark(#eef1ff,#1c2347);
+--good:light-dark(#0b6e4f,#6fdcb4);--goodbg:light-dark(#e2f6ee,#12352c);--bad:light-dark(#b3261e,#ffaaa2);--badbg:light-dark(#fdeceb,#3d1b22);
+--note:light-dark(#fff3d1,#3a2f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sheet);color:var(--ink);font:17px/1.5 Lexend,"Noto Sans HK","PingFang HK",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+header{background:var(--top);color:#fff;padding:14px 16px 16px}
+.w{max-width:680px;margin:auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.days{margin-top:12px;width:fit-content;max-width:100%}.days button{line-height:1.2}
+.seg{display:flex;border:1px solid #ffffff80;border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;color:#fff;min-height:44px;padding:0 12px;font-size:15px}
+.seg button[aria-pressed=true]{background:#fff;color:#1b2fa8;font-weight:600}
+h1{font-size:clamp(25px,6vw,36px);line-height:1.2;margin:16px 0 0;font-weight:600;text-wrap:balance}
+h1 small{display:block;font-size:16px;font-weight:400;margin-top:6px;line-height:1.35}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+nav button{border:0;background:none;color:#fff;padding:4px 0;min-height:48px;font-size:14px;line-height:1.25;text-align:left}
+nav b{display:block;height:7px;border-radius:4px;background:#ffffff40;margin-bottom:6px;overflow:hidden}
+nav b i{display:block;height:100%;background:var(--mango)}
+nav [aria-current]{font-weight:600;text-decoration:underline;text-underline-offset:4px}
+main{padding:22px 16px 40px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;min-height:60vh}
+body.dock main{padding-bottom:400px}
+h2{font-size:22px;line-height:1.3;margin:0 0 12px;font-weight:600}
+.en{display:block;color:var(--soft);font-size:.86em;font-weight:400;line-height:1.45}
+.L-en .en{color:inherit;font-size:1em;font-weight:inherit}
+.m{font-family:"STIX Two Text",Georgia,serif;font-size:1.18em;white-space:nowrap;font-weight:500}
+.m i{font-style:italic}
+.card{background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card.now{border-color:var(--blue)}
+.card.ok{padding:12px 16px}
+.big{font-size:27px;margin:4px 0 0}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{text-align:left;border:1.5px solid var(--line);background:var(--sheet);border-radius:12px;min-height:52px;padding:10px 14px}
+.opts button:hover{border-color:var(--blue)}
+.opts button:disabled{background:var(--badbg);color:var(--bad);border-color:transparent;cursor:default}
+.msg{border-radius:10px;padding:10px 12px;margin-top:12px;font-size:16px}
+.msg.g{background:var(--goodbg);color:var(--good)}.msg.b{background:var(--badbg);color:var(--bad)}.msg.n{background:var(--tint)}
+.msg .en{color:inherit;opacity:.9}
+.ln{display:flex;gap:10px;align-items:baseline;font-size:22px;padding:5px 0}
+.ln .t{font-size:16px;color:var(--good)}
+.ln.x .m{text-decoration:line-through;color:var(--bad)}
+.go{background:var(--blue);color:light-dark(#fff,#0c1133);border:0;border-radius:12px;min-height:52px;padding:0 22px;font-weight:600}
+.pl{line-height:1.2;border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:0 14px;font-size:15px;background:var(--sheet)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.tip{background:var(--note);border-radius:10px;padding:10px 12px;font-size:15px;margin:16px 0 0}
+#dock{position:fixed;inset:auto 0 0;background:var(--tint);border-top:1.5px solid var(--line);padding:10px 12px 14px;z-index:5}
+#dock>div{max-width:480px;margin:auto}
+#scr{display:flex;align-items:center;gap:8px;background:var(--sheet);border:2px solid var(--blue);border-radius:12px;min-height:52px;padding:4px 6px 4px 14px;font-size:22px}
+#scr .m{flex:1;overflow-x:auto}
+#scr .m::after{content:"";display:inline-block;width:2px;height:1em;background:var(--blue);margin-left:2px;vertical-align:-.12em}
+#keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+#keys button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);font-size:21px}
+#keys .v{background:var(--mango);color:#2a1c00;border:0}#keys .go{padding:0;font-size:16px;line-height:1.15;color:light-dark(#fff,#0c1133);background:var(--blue)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.trio>div{background:var(--sheet);border:1.5px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.dots{height:128px;display:grid;place-content:center;gap:4px}
+.dots div{display:flex;gap:4px;justify-content:center}
+.dots s{width:clamp(9px,2.9vw,17px);height:clamp(9px,2.9vw,17px);border-radius:4px;background:var(--mango)}
+.dots s.k{background:var(--blue)}
+.trio strong{font-size:26px;display:block;font-weight:600}
+.trio p{margin:4px 0 0;font-size:14px}
+.sl{display:flex;gap:12px;align-items:center}
+.sl input{flex:1;accent-color:var(--blue);height:44px}
+.sl button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--sheet);font-size:22px}
+.story{font-size:19px;line-height:1.6;margin:0}
+w{border-radius:4px}w.on{background:var(--mango);color:#2a1c00}
+body:not(.sumv) header,body:not(.sumv) #app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#pop{position:absolute;z-index:9;background:var(--ink);color:var(--sheet);border-radius:10px;padding:8px 14px;font-size:20px;font-weight:600;line-height:1.3;max-width:min(300px,calc(100vw - 16px));text-align:center;pointer-events:none}
+#pop small{display:block;font-size:14px;font-weight:400}#pop.fade{animation:fd 5s forwards}@keyframes fd{0%,70%{opacity:1}100%{opacity:0}}
+.opts button[aria-pressed=true]{border-color:var(--blue);background:var(--tint);font-weight:600}.fl{display:block;margin:14px 0 6px;font-size:15px}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}#fout{margin-top:12px;font-size:15px}
+.wds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}.wds .card{margin:0}.wds p{margin:6px 0 0}.wds .dots{height:auto;padding:10px 0;justify-content:start}.wds .dots div{justify-content:start}.wds s{width:16px;height:16px}.wds u{width:12px}
+.wds s.f{opacity:.28}.wds s.h{visibility:hidden}.wds .wd{font-size:20px;margin:0}.wds .wd strong{font-size:24px;margin-right:8px}
+.pic{display:block;width:100%;max-width:330px;margin-top:8px}.pic text{font:italic 500 22px "STIX Two Text",Georgia,serif;fill:var(--ink);text-anchor:middle}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.sk:first-of-type{border:0}
+.pill{border-radius:20px;padding:4px 12px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--tint)}
+.pill.g{background:var(--goodbg);color:var(--good)}.pill.b{background:var(--badbg);color:var(--bad)}.pill.y{background:var(--mango);color:#2a1c00}
+.key{font-size:clamp(24px,6vw,32px);line-height:1.2;font-weight:600;margin:0 0 6px;text-wrap:balance}
+.sum h2{margin-top:4px}ul{margin:0;padding-left:20px}li{margin:6px 0}.sum p{margin:6px 0}
+.nl{display:block;width:100%;max-width:440px;margin:8px auto 0;color:var(--ink)}.nl text{font:500 13px Lexend,'Noto Sans HK',sans-serif;fill:var(--ink);text-anchor:middle}.nl text[text-anchor=start]{text-anchor:start}.nl text[text-anchor=end]{text-anchor:end}
+.sz{display:inline-block;margin-bottom:10px;white-space:normal}.sz .en{display:inline;margin-left:6px}.gap{border:1.5px dashed var(--line);border-radius:10px;padding:5px 10px;margin:4px 0}.gap .en{display:inline;margin-left:6px}[data-z][aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#0c1133)}
+.pn{display:block;font-size:14px;margin-bottom:4px}.pn .en{display:inline;margin-left:6px}.simh{margin:0 0 8px;font-weight:600;color:var(--blue)}.simh .en{color:inherit}.ans{text-align:right;max-width:44vw}
+@media(max-height:700px){#keys button{min-height:44px}}
+@media(orientation:landscape) and (min-width:640px) and (max-width:1300px){
+body.dock{padding-right:var(--pad);--pad:clamp(300px,36vw,390px)}body.dock main{padding-bottom:40px}
+#dock{inset:0 0 0 auto;width:clamp(300px,36vw,390px);border-top:0;border-left:1.5px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:12px 12px max(14px,env(safe-area-inset-bottom));overflow-y:auto}
+#dock[hidden]{display:none}#dock>div{width:100%;margin:0 auto}
+@media(min-height:600px){#keys button{min-height:64px}#scr{min-height:60px}}}
+</style></head><body>
+<header><div class="w"><div class="bar"><div class="seg" id="views"></div><div class="seg" id="langs"></div></div><div id="head"></div></div></header>
+<main><div class="w" id="app"></div></main>
+<div id="pop" role="status" hidden></div>
+<div id="dock" hidden><div><div id="scr"></div><div id="keys"></div></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=s=>'<span class="m">'+esc(s).replace(/(&#\d+;)|([a-z])/g,(a,e,l)=>e||'<i>'+l+'</i>').replace(/\s*([+−×÷=])\s*/g,(a,o,i)=>i&&!/[(]$/.test(s.slice(0,i))?' '+o+' ':o)+'</span>';
+// text may hold math between backticks
+const DICT={};('a,an=一個|one=一|about=關於|above=上面|action=動作|actually=其實|add,adds,plus=加|added=加了|adding=加法|after=之後|again=再一次|all=全部|already=已經|also,too,as well=也|altogether=一共|am,are,be,is,was=是|among=在⋯⋯之中|and=和|another=另一個|answer,answers=答案|any=任何|anything=任何東西|apart=分開|as,like=像|ask,asks=問|asking=在問|at=在|away=離開|back=返回|bag,bags=袋|because=因為|become,becomes,into,turn=變成|before=之前|beside=旁邊|between=在⋯⋯中間|big=大|bigger=大一點|biggest,largest=最大|biscuits,biscuit=餅乾|both=兩個都|bought=買了|box,boxes=盒|bracket,brackets=括號|break=拆開|but=但是|buy,buys=買|by,use,using=用|calculating,calculation,work,working=計算|call,called=叫做|can,could=可以|careful=小心|change,changes=改變|check,checking=檢查|chinese=中文|comes,come=來|common=共同的|copy=照抄|correct=正確|count=數一數|counting=在數|cross,crossed=劃去|day=天|different=不同|differently=不同地|digit,digits,number,numbers=數字|divide,divides=除|do,does,did,done=做|don’t,doesn’t=不|isn’t,not yet=還未|didn’t,no,nothing,with no=沒有|each=每個|eat,eats,eating=吃|eaten,ate=吃了|else,other=其他|english=英文|enough=足夠|equal,equals=等於|even,even if=即使|every,every one=每一個|everything=全部東西|exactly=剛好|example=例子|expanded=展開的|extra=額外的|factor,factors=因數|familiar=熟悉的|far=遠|fastest=最快|few=幾個|fewer,less=較少|fill=填|fits,fit=適合|final=最後的|find=找出|fine=沒問題|finish,finished=完成|first=先|follow,follows=跟着|for=對於|form=式|two=二|three,threes=三|four,fours=四|five,fives=五|six=六|seven,sevens=七|friends,friend=朋友|from=由|front=前面|further=更遠|furthest=最遠|get,gets,got=得到|give,gives,gave,giving=給|go,goes=走|good,well=好|group,groups,lot,lots=組|grow,grows=變大|guided=有指引的|had,has,have,there,with,there is,there are,is there,are there=有|happen,happens=發生|he,him=他|she=她|help=幫忙|here=這裏|hidden,hides=藏起來的|highest=最高|her=她的|hint,prompt,prompts=提示|his=他的|hold,hold down=按住|how=怎樣|i=我|if=如果|imagine=想像|in,inside=在⋯⋯裏面|instead,replace,replaces=代替|it=它|just=只|keep=保持|kind,kinds=種類|know=知道|last=最後|learned=學會了|leave=保留|leaves,stay=留下|left,remain,remains=剩下|let’s=我們一起|letter,letters=字母|line,lines,row,rows=行|lists=列表|look=看|looks=看來|lose,loses,gone=不見了|made,make,makes=組成|many,much=很多|mark,marks=記號|marked=標了|match,matches=相符|math=數學|may,mei,ming,tom=人名|maybe,might=可能|mean,means=意思是|memory=記憶|middle,in between=中間|missing=欠了的|mistake=錯誤|more=再多|most,up to=最多|move=移動|multiplied,multiply,multiplies=乘|need,needs,takes=需要|negative=負的|new=新的|next=下一個|not=不是|now=現在|of=的|on=在⋯⋯上|once=一次|ones,those=那些|only=只有|open,opens=打開|or=或者|orange,oranges=橙|order=次序|out=出來|pack,packs=包|pair=一對|part=部分|pattern,patterns=圖案|pen,pens=筆|picture=圖畫|power,to the power=次方|practice=練習|probably=大概|problem,problems=題目|pull=拉|put,putting=代入|question,questions=問題|quick=快的|read=讀|reading=閱讀|real=真的|recall=回想|remember=記得|rest,the rest=其餘的|right,yes=對|same=一樣|saw=看見了|say,says,said=說|second=第二|see=看見|sentence=句子|share,shares=分給|sign,signs=符號|similar=類似的|single=單一的|size=大小|slider=滑桿|slip=一時錯誤|small=小|smaller=小一點|smallest=最小|so=所以|solo=自己做|some=一些|something=某些東西|square=正方形|squares=方格|squared=平方|stand,stand for,stands for=代表|start,starts,started=開始|step,steps=步|still=仍然|story=故事|stuck=記住了|subtract=減|subtracting=減法|swap,swapped,swapping=換成|sweet,sweets=糖果|take=拿|tap=點一下|teach=教|tell,tells=告訴|than=比|that=那|that’s=那是|the,this=這個|their=他們的|them,they=它們|then=然後|these=這些|thing,things=東西|think,think of,think about=想一想|third=第三|time,times=次|to=要|today=今天|together=一起|tomorrow=明天|total=總數|true=對的|try=試試|underlined=有底線的|understand,understanding=明白|up=向上|us,we=我們|used,spent=用了|value=數值|want=想要|watch=看着|way=方法|we’ll=我們會|what=甚麼|what’s=是甚麼|when=當|where=哪裏|which,which one=哪一個|whole=整個|why=為甚麼|will,would=會|word,words=字|worked=計算了|wrap,wrap-up,wrap up=總結|write,writing=寫|written=寫成|wrong=錯|yesterday’s=昨天的|yesterday=昨天|yet=暫時|you=你|yourself=自己|your=你的|ming’s=小明的|h.c.f.,highest common factor=最大公因數|shown=顯示|enjoy=享受|anyway=無論如何|never=從不|always=總是|ends,end=結束|great=很好|long=長|bit=一點|its=它的|across=橫過|leftover=剩餘|remove=拿走|wait=等|press=按|hour=小時|each other=互相|how many,how much=多少|more than=比⋯⋯多|less than=比⋯⋯小|fewer than=比⋯⋯少|at first=起初|take away,takes away=減去|at a time=每次|work out,worked out=計算出|working line=計算步驟|expanded form=連乘式|number line=數線|square of=⋯⋯的平方|left to right=由左至右|further left=更左|furthest left=最左|left of=⋯⋯的左邊|left side=左邊|left out=省略了|side by side=並排|lots of=⋯⋯組|don’t know=不知道|in total=總共|in front of=在⋯⋯前面|in a row=連續|two-digit=兩位數|that is=即是|from memory=憑記憶|move on,go on=繼續|start over=重新開始|done for today=今天完成了|down=向下|result=結果|side,sides=邊|al=字的開頭|makes sense=合理|went=去了|sort=整理|fact,facts=資料|bye=再見|sense=意思|should=應該|l.c.m.=最小公倍數|as it is=照原樣|same as=和⋯⋯一樣|that one=那個|no need=不用|start with,start from,starts from,start at,starts at=由⋯⋯開始|starts with=以⋯⋯開頭|start by,starts by=先用這個方法開始|for today=今天的|asks for,ask for=要的是|different from=和⋯⋯不同|worked on=練習了|count on=繼續數|crossed out=劃掉了|work it out,worked it out=計算出來|work anything out=計算任何東西|put together=放在一起|there are still=還有|added up=加起來|divide into=整除|has to,have to=必須|question mark=問號|common factor=公因數|look at=看看|all put together=全部放在一起|how far=有多遠|how big=有多大|equal groups=數量相同的組|turn it into=把它變成|no help=不用幫忙|next day=下一天|try again=再試一次|hold it down=按住它').split('|').forEach(e=>{const [k,v]=e.split('=');k.split(',').forEach(x=>DICT[x]??=v)});
+// meanings that depend on the sentence: [text around the word, meaning]
+const SENSE={"left": [["(to|of) the \\[left", "左邊"], ["mean the \\[left", "左邊"]], "right": [["to the \\[right", "右邊"]], "square": [["the \\[square\\] of", "平方"], ["work out the \\[square", "平方"]], "as": [["(^|: )\\[as\\]", "當"]], "at": [["\\[at\\] [a-z] =", "當"]], "take": [["\\[take\\] .*away", "減去"], ["\\[take\\] the next step", "做"], ["\\[take\\] the biggest", "選"]], "away": [["take .*\\[away", "減去"]], "for": [["swap.*\\[for", "換成"], ["\\[for\\] each box", "按"], ["\\[for\\] the chinese", "看"]], "to": [["gives? .*\\[to", "給"], ["\\[to\\] the (left|right)", "向"], ["from .*up \\[to", "到"]], "up": [["from .*\\[up", "到"]], "in": [["\\[in\\] (chinese|english)", "用"], ["(put|putting|number|try putting)( [^ ]+)? \\[in", "代入"], ["swap.*\\[in", "代入"]], "into": [["put.*\\[into", "代入到"]], "more": [["(are|is) there \\[more", "較多"], ["do \\[more", "更多"], ["just \\[more", "更多"]], "no": [[", \\[no\\] calc", "不用"]], "not": [["does \\[not", "不"], ["did \\[not", "不"]], "one": [["(bigger|similar|first|the|this|same) \\[one", "那一個"]], "first": [["the \\[first", "第一"], ["^\\[first\\],", "首先"]], "same": [["the \\[same\\] problem", "同一"]], "so": [["^\\[so\\] what", "那麼"]], "that": [["tells you \\[that", "連接後面的句子"], ["\\[that\\] also", "⋯⋯的那個"], ["know \\[that", "那件事"]], "go": [["would .*\\[go", "放"]], "got": [["you \\[got\\] the similar", "做對了"]], "have": [["you \\[have\\] worked", "已經"], ["\\[have\\] [a-z’]+ed", "已經"]], "try": [["\\[try\\] (a|another)", "試做"]], "do": [["(^|what |how |how much |[,“] ?|groups, )\\[do\\] (you|they|we|i)\\b", "用來問問題"]], "a": [["picture \\[a\\]", "圖 A"]], "does": [["how he \\[does", "表現"], ["\\[does\\] not", "不"], ["(^|what |how |[,“] ?|many )\\[does\\]", "用來問問題"]], "out": [["worked \\[out\\] what", "弄明白"]], "worked": [["\\[worked\\] out what", "弄明白"]], "picture": [["^\\[picture\\] the", "想像"], ["\\[picture\\] it", "想像"]], "opens": [["tomorrow \\[opens", "開始"]], "answers": [["\\[answers\\] the question", "回答"]], "answer": [["could \\[answer", "回答"], ["^\\[answer", "回答"]], "read": [["is \\[read\\]", "讀作"]], "about": [["is \\[about", "說的是"]], "look": [["they \\[look", "看起來"], ["\\[look\\] the same", "看起來"]], "make": [["pens \\[make", "合起來是"]], "time": [["each \\[time", "次"]], "like": [[", \\[like", "好像"]]};
+// every English word can be held for a translation
+const X=h=>h.replace(/[HL]\.C\.[FM]\.|[A-Za-z]+(?:’[a-z]+)?/g,w=>/^[b-hj-z]$/i.test(w)?w:'<w>'+w+'</w>');
+const F=s=>s.split('`').map((p,i)=>i%2?M(p):X(esc(p).replace(/&#39;/g,'’')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')).join('');
+const T=a=>typeof a=='string'?F(a):S.lang=='en'?'<span class="en">'+F(a[1])+'</span>':F(a[0])+(S.lang=='both'?'<span class="en">'+F(a[1])+'</span>':'');
+
+// ---- maths: reads what is typed, including 2y and 4(5) as multiplying
+const ev=(s,v)=>{let p=0;const c=()=>s[p]||'',bad=()=>{throw Error('syntax')};
+ const E=()=>{let a=X();while(c()=='+'||c()=='−'){const o=s[p++],b=X();a=o=='+'?a+b:a-b}return a};
+ const X=()=>{let a=U();for(;;){if(c()=='×'){p++;a*=U()}else if(c()=='÷'){p++;a/=U()}else if(/[0-9a-z(]/.test(c()))a*=P();else return a}};
+ const U=()=>c()=='−'?(p++,-U()):P();
+ const P=()=>{let a;if(/\d/.test(c())){let n='';while(/\d/.test(c()))n+=s[p++];a=+n}else if(/[a-z]/.test(c())){p++;a=v}else if(c()=='('){p++;a=E();if(c()!=')')bad();p++}else bad();while(c()=='²'){p++;a*=a}return a};
+ const r=E();if(p<s.length||!isFinite(r))bad();return r};
+const same=(a,b)=>[2,5,11].every(v=>Math.abs(ev(a,v)-ev(b,v))<1e-9);
+// ---- steps: every line is read as a structure, so 3(4)+2, 3×4+2 and 2+4×3 are the same line
+const N=n=>({n}),V={v:1};
+const sum=t=>{const o=[];for(const [g,a] of t){if(a.s)for(const [h,b] of a.s)o.push([g*h,b]);else if(a.n<0)o.push([-g,N(-a.n)]);else o.push([g,a])}
+ if(o.length==1){if(o[0][0]>0)return o[0][1];if(o[0][1].n!==undefined)return N(-o[0][1].n)}return{s:o}};
+const prod=f=>{const o=[];for(const [i,a] of f)if(a.p)for(const [j,b] of a.p)o.push([i*j,b]);else o.push([i,a]);return o.length==1&&o[0][0]>0?o[0][1]:{p:o}};
+const read=s=>{let p=0;const c=()=>s[p]||'',bad=()=>{throw Error('syntax')};
+ const E=()=>{const t=[[1,X()]];while(c()=='+'||c()=='−'){const g=s[p++]=='+'?1:-1;t.push([g,X()])}return sum(t)};
+ const X=()=>{const f=[[1,U()]];for(;;){if(c()=='×'){p++;f.push([1,U()])}else if(c()=='÷'){p++;f.push([-1,U()])}else if(/[0-9a-z(]/.test(c()))f.push([1,P()]);else return prod(f)}};
+ const U=()=>c()=='−'?(p++,sum([[-1,U()]])):P();
+ const P=()=>{let a;if(/\d/.test(c())){let n='';while(/\d/.test(c()))n+=s[p++];a=N(+n)}else if(/[a-z]/.test(c())){p++;a=V}else if(c()=='('){p++;a=E();if(c()!=')')bad();p++}else bad();while(c()=='²'){p++;a=prod([[1,a],[1,a]])}return a};
+ const r=E();if(p<s.length)bad();return r};
+const sig=a=>a.v?'y':a.n!==undefined?''+a.n:a.s?'('+a.s.map(([g,b])=>(g>0?'+':'-')+sig(b)).sort().join('')+')':'['+a.p.map(([i,b])=>(i>0?'*':'/')+sig(b)).sort().join('')+']';
+const show=(a,x='y')=>a.v?x:a.n!==undefined?String(a.n).replace('-','−'):a.s?a.s.map(([g,b],i)=>(g<0?'−':i?'+':'')+show(b,x)).join(''):a.p.length==2&&a.p.every(f=>f[1].v&&f[0]>0)?x+'²':a.p.map(([i,b],j)=>(j?i>0?'×':'÷':i>0?'':'1÷')+(b.s||b.n<0?'('+show(b,x)+')':show(b,x))).join('');
+const put=(a,v)=>a.v?N(v):a.s?sum(a.s.map(([g,b])=>[g,put(b,v)])):a.p?prod(a.p.map(([g,b])=>[g,put(b,v)])):a;
+const letters=a=>a.v||(a.s||a.p)?.some(f=>letters(f[1]));
+// all the lines that are exactly one step further on
+const inner=a=>{const o=[],isN=b=>b.n!==undefined;
+ if(a.s){a.s.forEach(([g,b],i)=>{for(const [r,w] of inner(b))o.push([sum(a.s.map((t,j)=>j==i?[g,r]:t)),w])});
+  a.s.forEach(([g,b],i)=>a.s.forEach(([h,c],j)=>{if(i<j&&isN(b)&&isN(c))o.push([sum(a.s.flatMap((t,k)=>k==i?[[1,N(g*b.n+h*c.n)]]:k==j?[]:[t])),{k:'add',a:g*b.n,b:c.n,g:h}])}))}
+ if(a.p){a.p.forEach(([g,b],i)=>{for(const [r,w] of inner(b))o.push([prod(a.p.map((t,j)=>j==i?[g,r]:t)),w])});
+  a.p.forEach(([g,b],i)=>a.p.forEach(([h,c],j)=>{if(i>=j||!isN(b)||!isN(c))return;const r=g>0&&h>0?b.n*c.n:g>0?b.n/c.n:null;if(r===null||!Number.isInteger(r))return;
+   o.push([prod(a.p.flatMap((t,k)=>k==i?[[1,N(r)]]:k==j?[]:[t])),{k:h>0?'mul':'div',a:b.n,b:c.n}])}));
+  if(a.p.length==2&&a.p.every(f=>f[0]>0))for(const [c,b] of [[a.p[0][1],a.p[1][1]],[a.p[1][1],a.p[0][1]]]){
+   if(c.n>1&&c.n<7&&!b.s)o.push([sum(Array(c.n).fill([1,b])),{k:'rep',a:c.n,b:b.n}]);
+   if(b.s&&!c.s)o.push([sum(b.s.map(([g,t])=>[g,prod([[1,c],[1,t]])])),{k:'dist'}])}}
+ return o};
+const ahead=(a,v)=>{const o=[];if(letters(a)){o.push([put(a,v),{k:'sub'}]);if(a.s)a.s.forEach(([g,b],i)=>{if(letters(b))o.push([sum(a.s.map((t,j)=>j==i?[g,put(b,v)]:t)),{k:'sub'}])})}return o.concat(inner(a))};
+// shortest run of steps from one line to another, or null if it does not follow (4+4+4 for 3×4 counts only if it is written out)
+const route=(from,to,v)=>{const goal=sig(to);if(sig(from)==goal)return[];const seen=new Set([sig(from)]);let q=[[from,[]]];
+ for(let d=0;d<8&&q.length&&seen.size<6000;d++){const nx=[];for(const [a,p] of q)for(const [b,w] of ahead(a,v)){const k=sig(b);if(seen.has(k)||w.k=='rep'&&k!=goal)continue;seen.add(k);const r=[...p,{to:b,...w}];if(k==goal)return r;nx.push([b,r])}q=nx}return null};
+const plain=s=>/^−?\d+$/.test(s),hasVar=s=>/[a-z]/.test(s);
+
+// ---- causes: a wrong entry is matched to a likely reason, then checked once
+const C={
+ side:{en:'Reads 3y as digits side by side (3 and 4 make 34)',q:['`y = 7`。`3y` 是多少？','`y = 7`. What is `3y`?'],a:'21',w:[['37','side'],['10','add']]},
+ add:{en:'Reads a number beside a letter as adding (3y as 3 + y)',q:['`y = 7`。`3y` 是多少？','`y = 7`. What is `3y`?'],a:'21',w:[['37','side'],['10','add']]},
+ pow:{en:'Reads y² as 2 × y',q:['`y = 5`。`y²` 是多少？','`y = 5`. What is `y²`?'],a:'25',w:[['10','pow'],['7','pow']]},
+ order:{en:'Adds or subtracts before multiplying',q:['`4+2×3` 是多少？','What is `4+2×3`?'],a:'10',w:[['18','order']]},
+ like:{en:'Joins unlike terms (2y + 3 becomes 5y)'},
+ word:{en:'Picked the wrong operation from the words'},
+ voc:{en:'Doesn’t know an English word yet'},
+ rd:{en:'Misread what the English problem says'},
+ kw:{en:'Went by one word instead of the whole story'},
+ sign:{en:'Mixes up which negative number is smaller'},
+ hcf:{en:'Forgets what H.C.F. asks for'},
+ brk:{en:'Uses only the first number inside the bracket',q:['`2×(3+4)` 是多少？','What is `2×(3+4)`?'],a:'14',w:[['10','brk']]},
+ other:{en:'Not a planned mistake; saved for the teacher to look at'}};
+const K={neg:'Comparing negative numbers',pown:'Powers of numbers',hcf:'H.C.F.',m2y:'What 2y means',my2:'What y² means',sub:'Putting numbers into expressions',wzh:'Words to symbols, in Chinese',wv:'Knowing the English words',wr:'Understanding the English problem',wen:'Turning the English problem into math'};
+const no={side:['`3y` 不是把數字並排。中間藏着一個 ×。','`3y` is not two digits side by side. There is a hidden × in the middle.'],add:['數字和字母並排，是相乘，不是相加。','A number beside a letter means multiply, not add.'],pow:['`y²` 是 `y×y`，不是 `2×y`。','`y²` is `y×y`, not `2×y`.'],order:['先乘除，後加減。','Multiply before you add or subtract.'],like:['`2y` 和 `3` 不是同類，不能合併。','`2y` and `3` are different kinds of things, so they stay apart.'],brk:['括號內的都要乘。先算括號。','Everything inside the bracket is multiplied. Do the bracket first.'],other:['還未對。再看一次這一步。','Not yet. Look at this step again.']};
+// steps: o = choices [label, right?, cause, hint]; a = typed answer; t = num | sub | expr
+// p = two prompts, small then stronger; z = a similar question asked after an answer has to be shown
+const NL=(m,arrow)=>{const X=v=>20+(v+10)*22;let h='<svg class="nl" viewBox="0 0 352 74" role="img" aria-label="Number line from −10 to 4'+(m.length?', marking '+m.join(', ').replace(/-/g,'−'):'')+'"><path d="M6 36H346M12 31L6 36L12 41M340 31L346 36L340 41" fill="none" stroke="var(--ink)" stroke-width="2"/>';
+ for(let v=-10;v<=4;v++)h+='<path d="M'+X(v)+' '+(v%5?32:28)+'V'+(v%5?40:44)+'" stroke="var(--ink)" stroke-width="'+(v?1.5:3)+'"/>'+(v%5||m.includes(v)?'':'<text x="'+X(v)+'" y="62">'+String(v).replace('-','−')+'</text>');
+ for(const v of m)h+='<circle cx="'+X(v)+'" cy="36" r="8" fill="var(--mango)" stroke="var(--ink)" stroke-width="1.5"/><text x="'+X(v)+'" y="63" font-weight="600">'+String(v).replace('-','−')+'</text>';
+ return h+(arrow?'<text x="20" y="17" text-anchor="start">← 越小 smaller</text><text x="346" y="17" text-anchor="end">越大 bigger →</text>':'')+'</svg>'};
+const PIC=k=>{let h='<svg class="pic" viewBox="0 0 300 74" role="img" aria-label="Four bags of 5. '+['Three sweets crossed out in every bag','Three extra sweets','Three sweets crossed out in total'][k]+'">';
+ const d=(x,c)=>'<circle cx="'+x+'" cy="58" r="5" fill="var(--mango)"/>'+(c?'<path d="M'+(x-6)+' 52l12 12m0-12l-12 12" stroke="var(--bad)" stroke-width="2.5"/>':'');
+ for(let i=0;i<4;i++){const x=4+i*(k==1?58:74);h+='<rect x="'+x+'" y="4" width="'+(k==1?50:66)+'" height="38" rx="9" fill="var(--tint)" stroke="var(--blue)" stroke-width="2"/><text x="'+(x+(k==1?25:33))+'" y="30" style="font-style:normal">5</text>';if(k==0||k==2&&i==3)for(let j=0;j<3;j++)h+=d(x+15+j*18,1)}
+ if(k==1){h+='<text x="243" y="29" style="font-style:normal">+</text>';for(let j=0;j<3;j++)h+='<circle cx="'+(260+j*14)+'" cy="23" r="5" fill="var(--mango)"/>'}return h+'</svg>'};
+const zAdd=(e,a)=>({q:['`'+e+'` 是多少？','What is `'+e+'`?'],t:'num',a,w:[],ex:['`'+e+' = '+a+'`','`'+e+' = '+a+'`']});
+const zMean=(m,x,ops)=>({q:['`'+m+'` 是甚麼意思？','What does `'+m+'` mean?'],o:ops.map(o=>['`'+o+'`',o==x?1:0]),ex:['`'+m+'` 即是 `'+x+'`。','`'+m+'` means `'+x+'`.']});
+const zSub={q:['當 `y = 3`，把數字代入 `4y+1`，寫出這一行。','`y = 3`. Put the number into `4y+1` and write the line.'],t:'sub',a:'4×3+1',w:[],ex:['`4×3+1`','`4×3+1`']};
+const st2y=(n)=>({sk:'m2y',q:['`'+n+'y` 是甚麼意思？','What does `'+n+'y` mean?'],o:[['`'+n+'+y`',0,'add',no.add],['`'+n+'×y`',1],[['`'+n+'` 和 `y` 並排寫，像兩位數','`'+n+'` and `y` written side by side, like a two-digit number'],0,'side',no.side]],
+ p:[['想想剛才的圖：`2y` 有 2 行，每行 `y` 個。','Think of the pattern you saw: `2y` was 2 rows of `y`.'],['`'+n+'y` 就是 '+n+' 個 `y`。'+n+' 組相同的東西，用加、減還是乘？','`'+n+'y` is '+n+' lots of `y`. For '+n+' equal groups, do you add, subtract or multiply?']],
+ ex:['`'+n+'y` 即是 `'+n+'×y`。乘號不寫出來。','`'+n+'y` means `'+n+'×y`. The × is left out.'],z:zMean('5y','5×y',['5+y','5×y','5−y'])});
+const I=[
+{s:0,h:['先做一題熟悉的','Start with something familiar'],steps:[{sk:'neg',q:['哪一個數最小？','Which number is the smallest?'],o:[['`−3`',0,'sign',['你選的比 0 小，但還有更小的。看看數線。','That one is less than 0, but another is smaller still. Look at the number line.',NL([],1)]],['`−7`',1],['`2`',0,'sign',['`2` 比 0 大。看看數線，0 的左邊是甚麼數？','`2` is more than 0. Look at the number line: what is to the left of 0?',NL([],1)]]],
+ p:[['想想數線：越左越小。這三個數在哪裏？','Think of the number line: further left is smaller. Where would each number go?',NL([],1)],['三個數已標在數線上。哪一個在最左？','All three are marked now. Which is furthest left?',NL([-7,-3,2],1)]],
+ ex:['`−7` 在數線上最左，所以最小。','`−7` is furthest left on the number line, so it is the smallest.',NL([-7,-3,2],1)],
+ z:{q:['哪一個數最小？','Which number is the smallest?'],o:[['`1`',0],['`−9`',1],['`−2`',0]],ex:['`−9` 在最左，所以最小。','`−9` is furthest left, so it is the smallest.',NL([-9,-2,1],1)]}}],
+ note:['每次由溫習開始，沒有提示。答錯或按「不知道」，會先看到數線，再看到標好數字的數線。','Recall starts with nothing showing. After a wrong answer or “I don’t know”, a number line appears, then one with the numbers marked.']},
+{s:0,h:['還記得嗎？','Do you remember?'],steps:[{sk:'pown',q:['`7²` 是甚麼意思？','What does `7²` mean?'],o:[['`7×2`',0,'pow',['`²` 告訴你有多少個 `7` 相乘。','The `²` tells you how many `7`s are multiplied.']],['`7×7`',1],['`7+2`',0,'pow',['`²` 不是加 `2`。','The `²` does not mean add `2`.']]],
+ p:[['`7²` 讀作「7 的平方」。想想正方形：每邊都是 7。','`7²` is read “the square of 7” or “7 to the power 2”. Think of a square with 7 on every side.'],['`²` 告訴你有 2 個 `7` 相乘。','The `²` tells you that 2 sevens are multiplied together.']],
+ ex:['`7×7` 是 `7²` 的連乘式：有兩個 `7` 相乘。','`7×7` is the expanded form of `7²`: two `7`s multiplied.'],z:zMean('5²','5×5',['5×2','5+5','5×5'])}]},
+{s:0,h:['還記得嗎？','Do you remember?'],steps:[{sk:'hcf',q:['`12` 和 `18` 的最大公因數（H.C.F.）是多少？','What is the H.C.F. (highest common factor) of `12` and `18`?'],t:'num',a:'6',w:[['36','hcf',['`36` 是最小公倍數（L.C.M.）。因數要能整除 `12` 和 `18`。','`36` is the L.C.M. A factor has to divide into `12` and `18`.']],['3','hcf',['`3` 是公因數，但還有更大的。','`3` is a common factor, but there is a bigger one.']],['2','hcf',['`2` 是公因數，但還有更大的。','`2` is a common factor, but there is a bigger one.']]],
+ p:[['因數是能整除一個數的數。`12` 可以被哪些數整除？','A factor divides a number exactly. Which numbers divide `12`?'],['`12` 的因數：1、2、3、4、6、12。哪些也能整除 `18`？選最大的一個。','Factors of `12`: 1, 2, 3, 4, 6, 12. Which of these also divide `18`? Take the biggest.']],
+ ex:['`12` 的因數：1、2、3、4、6、12。`18` 的因數：1、2、3、6、9、18。兩邊都有而最大的是 `6`。','Factors of `12`: 1, 2, 3, 4, 6, 12. Factors of `18`: 1, 2, 3, 6, 9, 18. The biggest on both lists is `6`.'],
+ z:{q:['`8` 和 `12` 的最大公因數是多少？','What is the H.C.F. of `8` and `12`?'],t:'num',a:'4',w:[],ex:['`8` 的因數：1、2、4、8。當中 `4` 是能整除 `12` 的最大一個。','Factors of `8`: 1, 2, 4, 8. The biggest that also divides `12` is `4`.']}}],
+ note:['學過的舊課題會不時重溫。試試按「不知道」幾次：先有兩個提示，之後才有答案。','Older topics come back in small doses. Tap “I don’t know” a few times: there are two prompts before any answer.']},
+{s:1,ex:1,h:['移動滑桿，看看三個圖案','Move the slider and watch the three patterns'],note:['當 y = 2，三個答案一樣，所以很容易混淆。學生移動滑桿，自己發現分別。','At y = 2 all three match, which is one way these get mixed up. The slider lets students find that out for themselves.']},
+{s:1,h:['看圖想一想','Think about the patterns'],steps:[{sk:'my2',q:['當 `y = 5`，哪一個最大？','When `y = 5`, which is the biggest?'],o:[['`2y`',0,'pow',['`2y` 是 `2×5`。`y²` 是多少？','`2y` is `2×5`. How much is `y²`?']],['`y²`',1],['`y+2`',0,'other',['`5+2` 只有 `7`。','`5+2` is only `7`.']]],
+ p:[['想想三個圖案，哪一個的方格最多？','Picture the three patterns. Which had the most squares?'],['`2y` 是 2 行，每行 5 個。`y²` 是 5 行，每行 5 個。','`2y` is 2 rows of 5. `y²` is 5 rows of 5.']],
+ ex:['`y² = 5×5 = 25`，`2y = 2×5 = 10`，`y+2 = 5+2 = 7`。','`y² = 5×5 = 25`, `2y = 2×5 = 10`, `y+2 = 5+2 = 7`.'],z:{q:['當 `y = 4`，`y²` 是多少？','When `y = 4`, what is `y²`?'],t:'num',a:'16',w:[],ex:['`4×4 = 16`','`4×4 = 16`']}}]},
+{s:1,h:['一步一步做','Do it one step at a time'],p:['`2y+3`','`y = 5`'],steps:[
+ {sk:'sub',q:['`y` 要換成甚麼數？','What number replaces `y`?'],t:'num',a:'5',w:[],p:[['題目說 `y` 等於甚麼？','What does the question say `y` equals?'],['看看題目「當」字後面：`y = `？','Look after the word “when” in the question: `y = `?']],ex:['題目說 `y = 5`。','The question says `y = 5`.'],z:{q:['當 `y = 8`，求 `y+1`。`y` 要換成甚麼數？','Find `y+1` when `y = 8`. What number replaces `y`?'],t:'num',a:'8',w:[],ex:['`y` 換成 `8`。','`y` becomes `8`.']}},
+ st2y(2),
+ {sk:'sub',q:['把數字代入，寫出這一行。','Put the number in and write the line.'],t:'sub',a:'2×5+3',w:[['25+3','side',no.side],['2+5+3','add',no.add],['2×(5+3)','order',no.order]],p:[['把 `y` 換成 `5`，其他照寫，記得寫 ×。','Swap `y` for `5`, keep the rest, and remember to write the ×.'],['`2y` 變成 `2×5`。後面還有甚麼？','`2y` becomes `2×5`. What comes after it?']],ex:['`2×5+3`','`2×5+3`'],z:zSub},
+ {sk:'sub',q:['先算 `2×5`。','Work out `2×5` first.'],t:'num',a:'10',w:[['7','add',no.add]],p:[['2 個 5 是多少？','How much is 2 fives?'],['`5+5` 是多少？','What is `5+5`?']],ex:['`2×5 = 10`','`2×5 = 10`'],z:zAdd('3×5','15')},
+ {sk:'sub',q:['最後答案是多少？','What is the final answer?'],t:'num',a:'13',w:[],p:[['`2×5` 已經算好，再加上甚麼？','You have worked out `2×5`. What still has to be added?'],['`10+3` 是多少？','What is `10+3`?']],ex:['`10+3 = 13`','`10+3 = 13`'],z:zAdd('12+4','16')}],
+ note:['這是新課，所以每一小步都列出來。','This skill is new, so every small step is showing.']},
+{s:2,h:['自己試試，每行都寫出來','Try it yourself, writing every line'],solve:{at:L=>hasVar(L)?0:/^(12\+2|2\+12)$/.test(L)?3:2,line:'3×4+2',e:'3y+2',v:4,x:'y',a:14,w:[[36,'side'],[9,'add'],[18,'order']],p:[['`3y` 是甚麼意思？中間藏着甚麼符號？','What does `3y` mean? Which sign is hidden in the middle?'],['先把 `y` 換成 `4`，並寫出 ×。','Start by swapping `y` for `4`, and write the ×.']],steps:[st2y(3),
+ {sk:'sub',q:['把 `4` 代入，寫出這一行。','Put `4` in and write the line.'],t:'sub',a:'3×4+2',w:[['34+2','side',no.side],['3+4+2','add',no.add],['3×(4+2)','order',no.order]],p:[['把 `y` 換成 `4`，其他照寫，記得寫 ×。','Swap `y` for `4`, keep the rest, and remember to write the ×.'],['`3y` 變成 `3×4`。後面還有甚麼？','`3y` becomes `3×4`. What comes after it?']],ex:['`3×4+2`','`3×4+2`'],z:zSub},
+ {sk:'sub',q:['先算 `3×4`。','Work out `3×4` first.'],t:'num',a:'12',w:[['7','add',no.add]],p:[['3 個 4 是多少？','How much is 3 fours?'],['`4+4+4` 是多少？','What is `4+4+4`?']],ex:['`3×4 = 12`','`3×4 = 12`'],z:zAdd('3×5','15')},
+ {sk:'sub',q:['最後答案是多少？','What is the final answer?'],t:'num',a:'14',w:[],p:[['`3×4` 已經算好，再加上甚麼？','You have worked out `3×4`. What still has to be added?'],['`12+2` 是多少？','What is `12+2`?']],ex:['`12+2 = 14`','`12+2 = 14`'],z:zAdd('15+4','19')}]},
+ note:['試試輸入 3 × 4 + 2，再輸入 14：答案對，但跳了一步，所以會請學生補回。試試 10 + 4：數值對，但不是由上一行得來。試試 34 + 2，看看真正做錯時會怎樣。','Try 3 × 4 + 2 and then 14: right, but it skips a step, so the lesson asks for the smaller one. Try 10 + 4: the right total, but it does not follow from the line above. Try 34 + 2 for a real mistake.']},
+{s:2,h:['再試一題','One more'],solve:{at:L=>/^36/.test(L)?(/−12$/.test(L)?3:2):hasVar(L)?0:1,line:'6²−2×6',e:'y²−2y',v:6,x:'y',a:24,w:[[0,'pow'],[10,'side'],[28,'add'],[204,'order']],p:[['`y²` 和 `2y` 有甚麼分別？想想剛才的圖案。','How are `y²` and `2y` different? Think of the patterns.'],['先把每個 `y` 換成 `6`。`y²` 是兩個 `y` 相乘。','Start by swapping every `y` for `6`. `y²` is two `y`s multiplied.']],steps:[
+ {sk:'my2',q:['`y²` 是甚麼意思？','What does `y²` mean?'],o:[['`2×y`',0,'pow',no.pow],['`y+2`',0,'pow',['`²` 不是加 `2`。','The `²` does not mean add `2`.']],['`y×y`',1]],p:[['想想圖案：`y²` 是一個正方形。','Think of the pattern: `y²` made a square.'],['`7²` 是 `7×7`。把 `7` 換成 `y`。','`7²` is `7×7`. Now use `y` instead of `7`.']],ex:['`y² = y×y`，`y×y` 是 `y²` 的連乘式。','`y² = y×y`. The expanded form of `y²` is `y×y`.'],z:zMean('n²','n×n',['n×n','2×n','n+n'])},
+ {sk:'my2',q:['`y = 6`，`y²` 是多少？','`y = 6`. What is `y²`?'],t:'num',a:'36',w:[['12','pow',no.pow],['62','side',no.pow]],p:[['`y²` 是 `y×y`。把兩個 `y` 都換成 `6`。','`y²` is `y×y`. Swap both `y`s for `6`.'],['`6×6` 是多少？','What is `6×6`?']],ex:['`6×6 = 36`','`6×6 = 36`'],z:{q:['`y = 3`，`y²` 是多少？','`y = 3`. What is `y²`?'],t:'num',a:'9',w:[],ex:['`3×3 = 9`','`3×3 = 9`']}},
+ {sk:'m2y',q:['`y = 6`，`2y` 是多少？','`y = 6`. What is `2y`?'],t:'num',a:'12',w:[['26','side',no.side],['8','add',no.add],['36','pow',['`2y` 是 `2×y`，不是 `y×y`。','`2y` is `2×y`, not `y×y`.']]],p:[['`2y` 中間藏着甚麼符號？','Which sign is hidden inside `2y`?'],['`2×6` 是多少？','What is `2×6`?']],ex:['`2×6 = 12`','`2×6 = 12`'],z:{q:['`y = 8`，`2y` 是多少？','`y = 8`. What is `2y`?'],t:'num',a:'16',w:[],ex:['`2×8 = 16`','`2×8 = 16`']}},
+ {sk:'sub',q:['最後答案是多少？','What is the final answer?'],t:'num',a:'24',w:[],p:[['`y²−2y`：用第一個結果減去第二個。','`y²−2y`: take the second result away from the first.'],['`36−12` 是多少？','What is `36−12`?']],ex:['`36−12 = 24`','`36−12 = 24`'],z:zAdd('25−10','15')}]},
+ note:['這題特意把 y² 和 2y 放在一起。試試 12 − 12，或直接跳到 36 − 12。','This one mixes y² and 2y on purpose. Try 12 − 12, or jump straight to 36 − 12.']},
+{s:2,prac:1,h:['想多練習嗎？數字每次不同','Want more practice? New numbers each time']},
+{s:3,h:['先用中文做一題','First, a problem in Chinese'],story:['一盒有 `y` 枝筆。小明買了 2 盒，再多買 3 枝。一共有多少枝筆？','A box has `y` pens. Ming buys 2 boxes and 3 more pens. How many pens is that altogether?'],steps:[
+ {sk:'wzh',q:['題目要我們求甚麼？','What does the problem ask us to find?'],o:[[['每盒有多少枝筆','Pens in each box'],0,'word',['這是 `y`，題目已經給了。','That is `y`, which we already have.']],[['小明一共有多少枝筆','How many pens Ming has altogether'],1],[['小明買了多少盒','How many boxes Ming bought'],0,'word',['題目已說是 2 盒。','We already know it is 2 boxes.']]],
+  p:[['再讀一次最後一句，即是有問號的那句。','Read the last sentence again, the one with the question mark.'],['留意「一共」這兩個字。它說的是一部分，還是全部？','Look at the word “altogether”. Does it mean one part, or everything?']],
+  ex:['求小明一共有多少枝筆。','We want all of Ming’s pens.'],z:{q:['一包有 `n` 塊餅乾。阿美買了 3 包，吃了 1 塊。還剩多少塊？這題要求甚麼？','A pack has `n` biscuits. May buys 3 packs and eats 1. How many are left? What does this ask us to find?'],o:[[['剩下的餅乾','The biscuits left'],1],[['每包的餅乾','The biscuits in each pack'],0],[['吃了的餅乾','The biscuits eaten'],0]],ex:['「還剩」是問剩下多少。','“Left” asks how many remain.']}},
+ {sk:'wzh',q:['用 `y` 寫出筆的總數。','Write the total number of pens using `y`.'],t:'expr',x:'y',a:'2y+3',w:[['5y','like',no.like],['2+y+3','add',['2 盒，每盒 `y` 枝，是 `2×y`。','2 boxes with `y` in each is `2×y`.']],['2(y+3)','order',['只多買了 3 枝，不是每盒多 3 枝。','He buys 3 extra pens once, not 3 for each box.']],['2y−3','word',['「再多買」是加還是減？','Does “3 more” mean add or subtract?']]],
+  p:[['先想 2 盒有多少枝。如果每盒有 10 枝，你會怎樣算？','First think about the 2 boxes. If each box had 10 pens, how would you work it out?'],['2 盒是 `2y`。多買的 3 枝，要加還是減？','2 boxes is `2y`. For the 3 extra pens, do you add or subtract?']],
+  ex:['2 盒是 `2y`，再加 `3`，即 `2y+3`。','2 boxes is `2y`, plus `3` more: `2y+3`.'],z:{q:['一袋有 `y` 個橙。小明買了 4 袋，再多買 1 個。用 `y` 寫出總數。','A bag has `y` oranges. Ming buys 4 bags and 1 more orange. Write the total using `y`.'],t:'expr',x:'y',a:'4y+1',w:[],ex:['`4y+1`','`4y+1`']}},
+ {sk:'sub',q:['如果每盒有 12 枝，一共有多少枝？','If each box has 12 pens, how many altogether?'],t:'num',a:'27',w:[['215','side',no.side],['17','add',no.add],['30','order',no.order]],p:[['在 `2y+3` 中，把 `y` 換成 `12`。','In `2y+3`, swap `y` for `12`.'],['`2×12 = 24`。還要加多少？','`2×12 = 24`. How many more to add?']],ex:['`2×12+3 = 27`','`2×12+3 = 27`'],z:{q:['當 `y = 10`，`2y+3` 是多少？','When `y = 10`, what is `2y+3`?'],t:'num',a:'23',w:[],ex:['`2×10+3 = 23`','`2×10+3 = 23`']}}]},
+{s:4,h:['為甚麼？','Why?'],steps:[
+ {sk:'my2',q:['`y = 5` 時，為甚麼 `y²` 和 `2y` 不同？','When `y = 5`, why are `y²` and `2y` different?'],o:[[['因為 `y²` 是 5 個 5，`2y` 只是 2 個 5','Because `y²` is 5 fives, but `2y` is only 2 fives'],1],[['因為 `y²` 的 2 寫得比較小','Because the 2 in `y²` is written smaller'],0,'other',['寫法不同，但意思有甚麼不同？','It is written differently, but what does it mean?']],[['它們其實一樣','They are actually the same'],0,'pow',['試試代入 `y = 5`。','Try putting in `y = 5`.']]],
+  p:[['試試把 `y = 5` 代入兩個式。','Try putting `y = 5` into both.'],['`y²` 是 `5×5`，`2y` 是 `2×5`。各有多少個 5？','`y²` is `5×5` and `2y` is `2×5`. How many fives in each?']],
+  ex:['`5×5 = 25`，`2×5 = 10`。','`5×5 = 25` and `2×5 = 10`.'],z:{q:['當 `y = 3`，`y²` 是多少個 3？','When `y = 3`, how many threes make `y²`?'],t:'num',a:'3',w:[],ex:['`y² = 3×3`，即 3 個 3。','`y² = 3×3`, which is 3 threes.']}},
+ {sk:'m2y',q:['`6ab` 是甚麼意思？','What does `6ab` mean?'],o:[['`6+a+b`',0,'add',no.add],['`6×a×b`',1],['`6×(a+b)`',0,'add',no.add]],p:[['`2y` 是 `2×y`。這裏也是並排寫的。','`2y` is `2×y`. These are written side by side too.'],['每兩個並排的中間都藏着一個 ×。這裏藏着多少個？','There is a hidden × between each pair. How many are hidden here?']],ex:['並排寫的都是相乘。','Everything written side by side is multiplied.'],z:zMean('4xy','4×x×y',['4+x+y','4×x×y','4×x+y'])}],
+ note:['學生要選出原因，因為只看答案對錯，未必看得出是否真正明白。','Students pick the reason, because a right answer alone can hide a gap.']},
+{s:4,end:1,h:['今天完成了','Done for today'],bye:['你今天練習了 `2y`、`y²` 和 `y+2`。','Today you worked on `2y`, `y²` and `y+2`.']},
+{s:5,h:['還記得嗎？','Do you remember?'],steps:[
+ {sk:'m2y',q:['`4y` 是甚麼意思？','What does `4y` mean?'],o:[['`4+y`',0,'add',no.add],['`4×y`',1],['`y×y×y×y`',0,'pow',['那是 4 個 `y` 相乘。`4y` 是 4 個 `y` 加起來。','That is four `y`s multiplied. `4y` is four `y`s added up.']]],p:[['想想昨天的圖：`2y` 有 2 行。','Think of yesterday’s pattern: `2y` was 2 rows.'],['`4y` 中間藏着一個符號。是哪一個？','There is a sign hidden inside `4y`. Which one?']],ex:['`4y` 即是 `4×y`。','`4y` means `4×y`.'],z:zMean('5y','5×y',['5+y','5×y','5−y'])}],
+ note:['先快速溫習一題，再學新東西。','One quick question from the day before, then something new.']},
+{s:6,ex:1,words:1,h:['生字：今天的 3 個字','Words: three for today'],
+ note:['今天只學 3 個生字，沒有數學。這些日常用字會改變題目的意思。下一頁會把它們收起來。','The only new thing today is three words, with no math. They are everyday words that change what a problem means. The next screen hides them.']},
+{s:7,h:['生字：憑記憶回答','Words: from memory'],steps:[
+ {sk:'wv',q:['「3 sweets are **left**」中，left 是甚麼意思？','In “3 sweets are **left**”, what does “left” mean?'],o:[['左邊',0,'voc',['left 也可以解作左邊，但這句說的是糖果的數量，不是位置。','“Left” can also mean the left side, but this sentence is about how many sweets, not where they are.']],['剩下',1],['一共',0,'voc',['「一共」是把全部加起來。這句說吃了一些之後的情況。','That means everything put together. This sentence is about what happens after some are eaten.']]],
+  p:[['想想剛才的例子：我有 5 粒，吃了 2 粒。','Think of the example: I have 5 and I eat 2.'],['吃了 2 粒之後，還有 3 粒。這 3 粒是甚麼？','After eating 2, there are still 3. What do we call those 3?']],ex:['left ＝ 剩下','left = 剩下'],
+  z:{q:['「2 pens are left」是甚麼意思？','What does “2 pens are left” mean?'],o:[['一共有 2 枝筆',0],['剩下 2 枝筆',1],['每人有 2 枝筆',0]],ex:['2 pens are left ＝ 剩下 2 枝筆','2 pens are left = 剩下 2 枝筆']}},
+ {sk:'wv',q:['「每個」的英文是哪一個？','Which English word means 每個?'],o:[['altogether',0,'voc',['altogether 說的是全部加起來，不是逐個說。','“Altogether” is about everything together, not one at a time.']],['left',0,'voc',['left 是剩下。','“Left” is what remains.']],['each',1]],
+  p:[['想想：3 個袋，袋袋都有 2 粒糖。','Think of 3 bags, with 2 sweets in every one.'],['句子是「___ bag has 2 sweets」。','The sentence was “___ bag has 2 sweets”.']],ex:['每個 ＝ each','每個 = each'],
+  z:{q:['「每個盒有 6 枝筆」的英文是哪一句？','Which sentence means 每個盒有 6 枝筆?'],o:[['Each box has 6 pens.',1],['The boxes have 6 pens altogether.',0],['6 boxes are left.',0]],ex:['Each box has 6 pens.','Each box has 6 pens.']}},
+ {sk:'wv',q:['「一共」的英文是哪一個？','Which English word means 一共?'],o:[['each',0,'voc',['each 是逐個說。','“Each” is about them one at a time.']],['altogether',1],['left',0,'voc',['left 是剩下。','“Left” is what remains.']]],
+  p:[['想想：2 枝筆，再加 3 枝筆，全部放在一起。','Think of 2 pens and 3 pens, all put together.'],['這個字裏面有「all」，即是全部。','The word starts with “al”, like “all”.']],ex:['一共 ＝ altogether','一共 = altogether'],
+  z:{q:['「How many altogether?」問甚麼？','What does “How many altogether?” ask?'],o:[['還剩多少？',0],['每個有多少？',0],['一共有多少？',1]],ex:['altogether 問一共有多少。','“Altogether” asks for everything together.']}}],
+ note:['學生要憑記憶回答，中譯英和英譯中都有。試試為「left」選「左邊」。測驗中的字按住也不會顯示中文。','Students recall each word from memory, in both directions. Try 左邊 for “left”. Holding a word that is being tested doesn’t give away its Chinese.']},
+{s:8,end:1,h:['今天完成了','Done for today'],bye:['你今天學了 3 個英文字：each、altogether 和 left。','Today you learned three English words: each, altogether and left.']},
+{s:9,h:['還記得這些字嗎？','Do you remember the words?'],steps:[
+ {sk:'wv',q:['「剩下」的英文是哪一個？','Which English word means 剩下?'],o:[['each',0,'voc',['each 是每個。','“Each” means every one.']],['left',1],['altogether',0,'voc',['altogether 是一共。','“Altogether” means everything together.']]],p:[['想想：我有 5 粒，吃了 2 粒。','Think: I have 5 and I eat 2.'],['句子是「3 are ___」。','The sentence was “3 are ___”.']],ex:['剩下 ＝ left','剩下 = left'],z:{q:['「4 pens are left」是甚麼意思？','What does “4 pens are left” mean?'],o:[['剩下 4 枝筆',1],['一共 4 枝筆',0],['每人 4 枝筆',0]],ex:['剩下 4 枝筆','剩下 4 枝筆']}},
+ {sk:'wv',q:['「**Each** bag has 5 sweets」中，each 是甚麼意思？','In “**Each** bag has 5 sweets”, what does “each” mean?'],o:[['一共',0,'voc',['「一共」是 altogether。','That is “altogether”.']],['剩下',0,'voc',['「剩下」是 left。','That is “left”.']],['每個',1]],p:[['想想那 3 個袋的圖。','Think of the picture with 3 bags.'],['袋袋都有 5 粒。','Every single bag has 5.']],ex:['each ＝ 每個','each = 每個'],z:{q:['「每盒有 6 枝筆」的英文是哪一句？','Which sentence means 每盒有 6 枝筆?'],o:[['6 boxes are left.',0],['Each box has 6 pens.',1]],ex:['Each box has 6 pens.','Each box has 6 pens.']}}],
+ note:['生字先重溫一次，才放進故事裏。','The words come back once more before they appear in a story.']},
+{s:10,h:['閱讀：5 步讀懂題目，不用計算','Reading: five steps, no calculating'],tale:'Mei has 4 bags. Each bag has 5 sweets. She eats 3 sweets. How many sweets are left?',steps:[
+ {sk:'wr',q:['第 1 步：找出問題。題目問甚麼？','Step 1: find the question. What is it asking?'],o:[[['剩下多少粒糖','How many sweets are left'],1],[['每袋有多少粒糖','How many sweets are in a bag'],0,'rd',['這是 5。再看最後一句。','That is the 5. Read the last sentence again.']],[['Mei 吃了多少粒糖','How many sweets Mei eats'],0,'rd',['她吃了 3 粒，題目已經說了。','She eats 3; we already know that.']]],
+  p:[['找出有問號的一句，按住不懂的字看中文。','Find the sentence with the question mark, and hold down any word you don’t know for the Chinese.'],['「How many」是「多少」。後面的「left」是甚麼意思？','“How many” means 多少. What does “left” mean?']],
+  ex:['「left」即是「剩下」。','“Left” means what remains.'],z:{q:['「Tom has 5 pens and loses 2. How many pens are left?」這題問甚麼？','“Tom has 5 pens and loses 2. How many pens are left?” What is this asking?'],o:[[['Tom 不見了多少枝筆','How many pens Tom loses'],0],[['還有多少枝筆','How many pens remain'],1],[['Tom 原本有多少枝筆','How many pens Tom had at first'],0]],ex:['「left」問剩下多少。','“Left” asks how many remain.']}},
+ {sk:'wr',q:['第 2 步：想像。哪一幅圖和故事一樣？✕ 代表吃掉了。','Step 2: picture it. Which picture matches the story? ✕ means eaten.'],o:[[['圖 A','Picture A'],0,'rd',['圖 A 是每袋都吃了 3 粒。她一共吃了多少粒？','In picture A she eats 3 from every bag. How many does she eat in total?'],PIC(0),'3 eaten from every bag'],[['圖 B','Picture B'],0,'rd',['圖 B 是多了 3 粒。故事中她是買還是吃？','Picture B has 3 extra sweets. Does she buy or eat them?'],PIC(1),'3 extra sweets'],[['圖 C','Picture C'],1,'','',PIC(2)]],
+  p:[['先數袋：有多少個？每幅圖的袋一樣嗎？','Count the bags first. Are they the same in every picture?'],['她一共只吃了 3 粒。哪一幅圖只有 3 個 ✕？','She eats only 3 sweets in total. Which picture has just 3 ✕ marks?']],ex:['4 袋，每袋 5 粒，一共吃了 3 粒：圖 C。','4 bags of 5, and 3 eaten in total: picture C.'],
+  z:{q:['「Each bag has 5 sweets. Mei eats 1 sweet from each bag.」哪一句對？','“Each bag has 5 sweets. Mei eats 1 sweet from each bag.” Which is true?'],o:[[['她一共只吃了 1 粒','She eats only 1 sweet in total'],0],[['她每袋都吃了 1 粒','She eats 1 from every bag'],1]],ex:['「from each bag」是每袋都有。','“From each bag” means every bag.']}},
+ {sk:'wr',q:['第 3 步：找資料。故事中的 5 說的是甚麼？','Step 3: sort the facts. What is the 5 in the story counting?'],o:[[['有多少袋','How many bags'],0,'rd',['第一句說有多少袋。那是哪個數字？','The first sentence says how many bags. Which number is that?']],[['每袋有多少粒糖','How many sweets are in each bag'],1],[['一共有多少粒糖','How many sweets there are altogether'],0,'rd',['看看 5 前面的字：「Each bag has」。','Look at the words before the 5: “Each bag has”.']]],
+  p:[['找出有 5 的那一句，再讀一次。','Find the sentence with the 5 and read it again.'],['「Each bag has 5 sweets」。each 是甚麼意思？','“Each bag has 5 sweets.” What does “each” mean?']],ex:['每袋有 5 粒糖。','There are 5 sweets in each bag.'],
+  z:{q:['「Each box has 6 pens. Tom has 2 boxes.」6 說的是甚麼？','“Each box has 6 pens. Tom has 2 boxes.” What is the 6 counting?'],o:[[['有多少盒','How many boxes'],0],[['每盒有多少枝筆','How many pens are in each box'],1]],ex:['每盒有 6 枝筆。','There are 6 pens in each box.']}},
+ {sk:'wen',q:['第 4 步：變成算式。哪一條和故事一樣？不用計算。','Step 4: turn it into math. Which one matches the story? No need to work it out.'],o:[['`4×5+3`',0,'word',['「eats 3」後，糖會多了還是少了？','After she eats 3, are there more sweets or fewer?']],['`4+5−3`',0,'add',['4 袋，每袋 5 粒，是 4 個 5。','4 bags with 5 in each is 4 lots of 5.']],['`4×5−3`',1]],
+  p:[['先想 4 袋一共有多少粒，再想吃掉的。','First think about all 4 bags, then the ones she eats.'],['4 袋是 `4×5`。吃掉 3 粒，要加還是減？','4 bags is `4×5`. For the 3 she eats, do you add or subtract?']],ex:['4 袋是 `4×5`，吃了 3 粒，即 `4×5−3`。','4 bags is `4×5`; she eats 3, so `4×5−3`.'],
+  z:{q:['「Each box has 6 pens. Tom has 2 boxes. He gives 1 pen to Mei.」哪一條對？','“Each box has 6 pens. Tom has 2 boxes. He gives 1 pen to Mei.” Which one matches?'],o:[['`2×6−1`',1],['`2×6+1`',0],['`2+6−1`',0]],ex:['`2×6−1`','`2×6−1`']}},
+ {sk:'wr',q:['第 5 步：檢查。`4×5−3 = 17`。哪一句回答了問題？','Step 5: check. `4×5−3 = 17`. Which sentence answers the question?'],o:[['17 bags are left.',0,'rd',['17 說的是袋還是糖？看看題目問甚麼。','Is 17 counting bags or sweets? Look at what the question asks.']],['17 sweets are left.',1],['Mei eats 17 sweets.',0,'rd',['故事說她吃了多少粒？','How many does the story say she eats?']]],
+  p:[['再讀一次有問號的那句。答案要說的是甚麼東西？','Read the question sentence again. What thing should the answer be about?'],['題目問「How many sweets are left?」。答案要有 sweets 和 left。','It asks “How many sweets are left?” The answer needs “sweets” and “left”.']],ex:['剩下 17 粒糖。比原本的 20 粒少，合理。','17 sweets are left. That is fewer than the 20 she had, so it makes sense.'],
+  z:{q:['「How many pens are in each box?」哪一句可以回答？','“How many pens are in each box?” Which sentence could answer it?'],o:[['Each box has 6 pens.',1],['6 boxes are left.',0]],ex:['Each box has 6 pens.','Each box has 6 pens.']}}],
+ note:['今天只學閱讀，生字已學過，數字也簡單。每題都用同樣的 5 步。試試按住任何英文字，看它在這句中的中文意思；再試試選圖 A。','The only new thing today is reading. The words are known and the numbers are easy. Every problem uses the same five steps. Hold down any English word to see what it means in that sentence. Then try picture A.']},
+{s:11,end:1,h:['今天完成了','Done for today'],bye:['你今天讀懂了一個英文故事。','Today you worked out what an English story says.']}
+];
+// ---- practice: new numbers each time, with the small steps and likely mistakes worked out by code
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const make=n=>{const a=rnd(3,6),b=rnd(2,9),v=rnd(4,8),c=rnd(2,3),
+ e=[a+'y+'+b,a+'y−'+rnd(2,9),a+'(y−'+c+')','y²+'+b,b+'+'+a+'y',a+'(y+'+c+')','y²−'+rnd(2,3)+'y'][n%7],k=read(e),ans=route(k,N(ev(e,v)),v).length&&ev(e,v),w=[];
+ const add=(s,why)=>{const r=ev(s,v);if(r!=ans&&!w.some(x=>x[0]==r))w.push([r,why])};
+ if(/\dy/.test(e)){add(e.replace(/(\d)y/,'$1'+v),'side');add(e.replace(/(\d)y/,'($1+'+v+')'),'add')}
+ if(/y²/.test(e))add(e.replace('y²','2×y'),'pow');
+ if(/^\dy[+−]/.test(e))add(e.replace(/y(.*)/,'(y$1)'),'order');if(/^\d\+\dy/.test(e))add(e.replace(/^(\d\+\d)/,'($1)'),'order');
+ if(/\(/.test(e))add(e.replace(/[()]/g,''),'brk');
+ return{e,v,x:'y',a:ans,w,gen:1,p:[/\(/.test(e)?['`'+e[0]+'` 和括號並排寫。中間藏着甚麼符號？','`'+e[0]+'` is written beside a bracket. Which sign is hidden between them?']:/y²/.test(e)?['`y²` 是甚麼意思？它和 `2y` 有甚麼分別？','What does `y²` mean? How is it different from `2y`?']:['字母前的數字是甚麼意思？中間藏着甚麼符號？','What does the number in front of the letter mean? Which sign is hidden?'],['先把 `y` 換成 `'+v+'`，並寫出藏着的 ×。','Start by swapping `y` for `'+v+'`, and write the hidden ×.']]}};
+const opStep=o=>{const {k,a,b}=o,t=k=='add'?(a<0?'−'+-a:a)+(b<0||o.g<0?'−'+Math.abs(b):'+'+b):k=='mul'?a+'×'+b:a+'÷'+b,r=k=='add'?a+(o.g<0?-Math.abs(b):b):k=='mul'?a*b:a/b;return[t,r]};
+const opName=o=>k2(o)[0],k2=opStep;
+const smallSteps=(p,from)=>{const A=read(from),out=[],r=route(A,N(p.a),p.v)||[];
+ for(const o of r){const L=show(o.to);
+  if(o.k=='sub'){const m=from.match(/(\d)y/);
+   if(m)out.push(st2y(m[1]));
+   if(/\(/.test(from))out.push({sk:'m2y',q:['`'+from+'` 中，`'+from[0]+'` 和括號之間藏着甚麼？','In `'+from+'`, what is hidden between `'+from[0]+'` and the bracket?'],o:[['`+`',0,'add',no.add],['`×`',1],['`−`',0,'other',no.other]],p:[['數字和字母並排是相乘。和括號並排也一樣。','A number beside a letter means multiply. Beside a bracket it is the same.'],['`2y` 是 `2×y`。那麼 `2(y+1)` 呢？','`2y` is `2×y`. So what is `2(y+1)`?']],ex:['`'+from[0]+'` 乘以整個括號。','`'+from[0]+'` multiplies the whole bracket.'],z:{q:['`5(y+2)` 中間藏着甚麼？','What is hidden in `5(y+2)`?'],o:[['`×`',1],['`+`',0]],ex:['`5×(y+2)`','`5×(y+2)`']}});
+   if(/y²/.test(from))out.push({sk:'my2',q:['`y²` 是甚麼意思？','What does `y²` mean?'],o:[['`2×y`',0,'pow',no.pow],['`y×y`',1],['`y+2`',0,'pow',no.pow]],p:[['想想圖案：`y²` 是一個正方形。','Think of the pattern: `y²` made a square.'],['`7²` 是 `7×7`。把 `7` 換成 `y`。','`7²` is `7×7`. Now use `y` instead of `7`.']],ex:['`y² = y×y`，`y×y` 是 `y²` 的連乘式。','`y² = y×y`. The expanded form of `y²` is `y×y`.'],z:zMean('n²','n×n',['n×n','2×n','n+n'])});
+   out.push({sk:'sub',q:['把 `'+p.v+'` 代入，寫出這一行。','Put `'+p.v+'` in and write the line.'],t:'sub',a:L,w:m?[[from.replace(/(\d)y/,'$1'+p.v).replace(/y/g,p.v),'side',no.side],[from.replace(/(\d)y/,'$1+'+p.v).replace(/y/g,p.v),'add',no.add]]:[],p:[['把 `y` 換成 `'+p.v+'`，其他照寫。','Swap `y` for `'+p.v+'` and keep everything else.'],['由 `'+from+'` 開始。要寫出藏着的 ×。','Start from `'+from+'`. Write the hidden × as well.']],ex:['`'+L+'`','`'+L+'`'],z:zSub});continue}
+  const [t,res]=opStep(o),A2=Math.abs(o.a),B2=Math.abs(o.b);if(o.k=='dist'||o.k=='rep')continue;
+  out.push({sk:'sub',q:['算出 `'+t+'`。','Work out `'+t+'`.'],t:'num',a:String(res).replace('-','−'),w:o.k=='mul'&&o.a+o.b!=res?[[String(o.a+o.b),'add',no.add]]:[],
+   p:o.k=='mul'?[['`'+t+'` 即是 '+o.a+' 個 '+o.b+'。','`'+t+'` is '+o.a+' lots of '+o.b+'.'],['`'+o.a+'×'+(o.b-1)+' = '+o.a*(o.b-1)+'`，再加一個 '+o.a+'。','`'+o.a+'×'+(o.b-1)+' = '+o.a*(o.b-1)+'`, then one more '+o.a+'.']]:/−/.test(t)?[['由 `'+A2+'` 開始，減去 `'+B2+'`。','Start at `'+A2+'` and take away `'+B2+'`.'],['由 `'+B2+'` 數到 `'+A2+'`，要數多少？','How far is it from `'+B2+'` up to `'+A2+'`?']]:[['由 `'+Math.max(A2,B2)+'` 開始，再加 `'+Math.min(A2,B2)+'`。','Start at `'+Math.max(A2,B2)+'` and count on `'+Math.min(A2,B2)+'` more.'],['在數線上由 `'+Math.max(A2,B2)+'` 向右走 `'+Math.min(A2,B2)+'` 步。','On a number line, go `'+Math.min(A2,B2)+'` to the right from `'+Math.max(A2,B2)+'`.']],
+   ex:['`'+t+' = '+res+'`','`'+t+' = '+res+'`'],z:o.k=='mul'?zAdd('4×7','28'):/−/.test(t)?zAdd('25−10','15'):zAdd('15+4','19')})}
+ return out};
+const SEC=[['溫習','Recall'],['新課','New'],['自己做','Solo'],['中文題','Story'],['總結','Wrap-up'],['溫習','Recall'],['生字','Words'],['憑記憶','Memory'],['總結','Wrap-up'],['溫習','Recall'],['閱讀','Reading'],['總結','Wrap-up']],
+ DAY=[[0,4,'數學','Math',['2y、y² 和 y + 2 有甚麼分別？','What do 2y, y² and y + 2 mean?']],[5,8,'生字','Words',['3 個英文字','Three English words']],[9,11,'閱讀','Reading',['讀懂一個英文故事','Understanding a story in English']]],dayOf=i=>DAY.findIndex(d=>I[i].s<=d[1]);
+
+// ---- example results, used until the lesson has real answers
+const F1=(sk,r,o)=>({sk,r,first:1,...o}),QH='What is the H.C.F. (highest common factor) of 12 and 18?',QP='Step 2: picture it. Which picture matches the story? ✕ means eaten.';
+const EX=[F1('neg','idk',{pr:1,q:'Which number is the smallest?'}),{sk:'neg',r:'help'},F1('pown','ok'),F1('hcf','idk',{pr:1,q:QH}),{sk:'hcf',r:'wrong',typed:'3',cause:'hcf',pr:1,q:QH},{sk:'hcf',r:'idk',q:QH},{sk:'hcf',r:'shown'},{sk:'hcf',r:'sim'},F1('my2','ok'),F1('sub','ok'),F1('m2y','ok'),F1('sub','ok'),F1('sub','ok'),F1('sub','wrong',{typed:'34+2',cause:'side',q:'3y+2, y = 4'}),F1('m2y','ok'),F1('sub','ok'),{sk:'m2y',r:'wrong',typed:'37',cause:'side',q:'y = 7. What is 3y?',conf:'gap',of:'side'},F1('sub','ok'),{sk:'sub',r:'jump',typed:'36−12',from:'6²−2×6',n:2},F1('my2','ok'),F1('wzh','ok'),F1('wzh','ok'),F1('my2','ok'),F1('m2y','ok'),F1('m2y','ok'),F1('wv','ok'),F1('wv','ok'),F1('wv','ok'),F1('wv','ok'),F1('wv','ok'),{r:'look',w:'eats',zh:'吃'},{r:'look',w:'how many',zh:'多少'},{r:'look',w:'eats',zh:'吃'},F1('wr','ok'),F1('wr','ok'),F1('wr','ok'),F1('wr','wrong',{typed:'Picture A: 3 eaten from every bag',cause:'rd',pr:1,q:QP}),{sk:'wr',r:'help'},F1('wen','ok')];
+
+const fresh=()=>({v:5,lv:1,st:0,n:0,i:0,lang:'both',view:'lesson',y:3,buf:'',it:{},log:[],gl:{}});
+let S=fresh();
+const it=()=>{const d=I[S.i];if(!d.prac)return d;const x=g();if(!x.gen){x.gen=make(S.n);if(!S.lv){x.mode='steps';x.guided=1;x.open=x.gen.e}}return{...d,solve:x.gen}};
+const stepsOf=(p,x)=>p.gen?smallSteps(p,x.open||p.e):p.steps;
+const LIM=[1,1,2,99],g=()=>S.it[S.i]??={k:0,s:[],lines:[],mode:'lines'};
+const log=(o)=>S.log.push({t:Date.now(),...o});
+const cur=()=>{ // the step waiting for an answer, or null
+ const d=it(),x=g();if(d.solve){if(x.mode=='steps')return simOr(stepsOf(d.solve,x)[x.k],x);if(x.mode=='conf')return confStep(x);return null}
+ return simOr(d.steps?.[x.k],x)};
+const simOr=(d,x)=>d?(x.sim?{...d.z,sk:d.sk,sim:1}:d):null;
+const confStep=x=>{const c=C[x.cause];return{sk:x.cause=='pow'?'my2':x.cause=='order'||x.cause=='brk'?'sub':'m2y',q:c.q,t:'num',a:c.a,w:c.w.map(w=>[...w,no[w[1]]]),p:[no[x.cause],({side:['3 個 7 是多少？','How much is 3 sevens?'],pow:['`5×5` 是多少？','What is `5×5`?'],brk:['先算 `3+4`。','Work out `3+4` first.'],order:['先算 `2×3`，再加 `4`。','Work out `2×3` first, then add `4`.']})[x.cause=='add'?'side':x.cause]],ex:['`'+c.a+'`','`'+c.a+'`'],conf:1}};
+const finished=()=>{const d=it(),x=g();return d.ex||d.end||(d.solve?x.mode=='done':x.k>=d.steps.length)};
+const typing=()=>S.view=='lesson'&&!finished()&&(it().solve&&g().mode=='lines'||cur()?.a!==undefined);
+const varOf=()=>it().solve?.x||cur()?.x||'y';
+
+const next=(x)=>{x.k++;x.sim=0;if(it().solve&&x.k>=stepsOf(it().solve,x).length)x.mode=C[x.cause]?.q?'conf':'done'};
+const clear=x=>{x.tries=x.pn=x.good=0;x.msg=null;x.out=[]};
+const right=(typed)=>{const d=cur(),x=g(),n=x.tries||0;clear(x);
+ if(d.sim){x.done.at(-1).sim='ok';log({sk:d.sk,r:'sim',ok:1});return next(x)}
+ if(d.conf){if(!x.conf){x.conf='slip';log({sk:d.sk,r:'ok',conf:'slip',of:x.cause})}x.mode='done';return}
+ log({sk:d.sk,r:n?'help':'ok',first:!n});(x.done??=[]).push({r:n?'help':'ok'});next(x)};
+// a miss: small prompt, stronger prompt, then the answer and a similar question
+const miss=(e,hint)=>{const d=cur(),x=g(),q=d.q[1].replace(/`|\*\*/g,''),n=x.tries||0;
+ if(d.sim){clear(x);x.done.at(-1).sim='no';log({sk:d.sk,r:'sim'});return next(x)}
+ const last=n>=2;if(!d.conf)x.miss=(x.miss||0)+1;log({sk:d.sk,q,...e,first:!n&&!d.conf,pr:last?0:1,...(d.conf?{conf:'gap',of:x.cause}:{})});if(d.conf)x.conf='gap';
+ if(!last){x.tries=x.pn=n+1;x.idk=e.r=='idk';x.msg=n?d.p[1]:hint||d.p[0];return}
+ clear(x);if(d.conf){x.mode='done';return}
+ x.gaveUp=1;log({sk:d.sk,r:'shown'});(x.done??=[]).push({r:'shown'});x.sim=1};
+const wrong=(typed,cause,hint)=>miss({r:'wrong',typed,cause:cause||'other'},hint);
+// prompts for a written-out problem follow the last right line
+const linePrompts=(p,x)=>{
+ if(x.pend&&!x.lines.length)return[['`'+x.pend+'` 已經對了。哪一行可以看到 `'+p.x+'` 換成了 `'+p.v+'`？','`'+x.pend+'` is right. Which line would show `'+p.x+'` swapped for `'+p.v+'`?'],['由 `'+p.e+'` 開始，把 `'+p.x+'` 換成 `'+p.v+'`，並寫出藏着的 ×。','Start from `'+p.e+'`, swap `'+p.x+'` for `'+p.v+'`, and write the hidden ×.']];
+ const L=x.lines.at(-1);if(!L)return p.p;
+ const see=['看看你最後一行：`'+L+'`。','Look at your last line: `'+L+'`. '],say=(a,b)=>[see[0]+a,see[1]+b];
+ if(hasVar(L))return[say('還有字母。`'+p.x+'` 是多少？','It still has a letter. What does `'+p.x+'` stand for?'),['把每個 `'+p.x+'` 換成 `'+p.v+'`，並寫出藏着的 ×。','Swap every `'+p.x+'` for `'+p.v+'`, and write the hidden ×.']];
+ const n=L.replace(/([\d)²])\((\d+)\)/g,'$1×$2').replace(/\((\d+)\)/g,'$1');let m;
+ if(m=n.match(/\(([^()]+)\)/))return[say('先算哪一部分？','Which part comes first?'),['先算括號內的 `'+m[1]+'`。','Do the bracket first: `'+m[1]+'`.']];
+ if(m=n.match(/(\d+)²/))return[say('先算平方。它是甚麼意思？','Work out the square first. What does it mean?'),['`'+m[0]+'` 即是 `'+m[1]+'×'+m[1]+'`。是多少？其他照寫。','`'+m[0]+'` means `'+m[1]+'×'+m[1]+'`. How much is that? Keep the rest of the line.']];
+ if(m=n.match(/(\d+)([×÷])(\d+)/))return[say(/[+−]/.test(n)?'先乘除，後加減。要先算哪一部分？':'只剩一步。要做甚麼？',/[+−]/.test(n)?'Multiply before you add or subtract. Which part comes first?':'There is one step left. What is it?'),m[2]=='×'?['`'+m[0]+'` 即是 '+m[1]+' 個 '+m[3]+'。是多少？','`'+m[0]+'` is '+m[1]+' lots of '+m[3]+'. How much is that?']:['`'+m[0]+'` 是多少？','What is `'+m[0]+'`?']];
+ const ops=n.match(/[+−]/g)||[];m=n.match(/^(\d+)([+−])(\d+)/);
+ return[ops.length>1?say('只剩加減。由左至右算。','Only adding and subtracting is left. Work from left to right.'):say('只剩一步。要加還是減？','There is one step left. Do you add or subtract?'),
+  !m?['由左至右，逐步計算。','Go from left to right, one step at a time.']:m[2]=='+'?['由 `'+m[1]+'` 開始，再加 `'+m[3]+'`。','Start at `'+m[1]+'` and count on `'+m[3]+'` more.']:['由 `'+m[1]+'` 開始，減去 `'+m[3]+'`。','Start at `'+m[1]+'` and take away `'+m[3]+'`.']]};
+const openAt=(p,x)=>{clear(x);x.pend=null;x.mode='steps';x.opened=1;x.open=x.lines.at(-1)||p.e;x.k=x.from=!p.gen&&x.lines.length?p.at(x.lines.at(-1)):0};
+const idk=()=>{const d=it(),x=g();S.buf='';
+ if(d.solve&&x.mode=='lines'){const p=d.solve,n=x.tries||0,L=x.lines.at(-1);log({sk:'sub',r:'idk',q:p.e+', '+p.x+' = '+p.v+(L?' (after '+L+')':''),first:!x.helped,pr:n<2?1:0});x.helped=1;x.np=(x.np||0)+1;
+  if(n<2){x.tries=x.pn=n+1;x.msg=linePrompts(p,x)[n];x.idk=1;return}
+  if(x.pend){const path=route(read(L||p.e),read(x.pend),p.v).slice(0,-1).map(o=>show(o.to));clear(x);x.lines.push(...path,x.pend);x.gave=path;x.gaveUp=1;log({sk:'sub',r:'shown'});if(plain(x.pend))x.mode='done';x.pend=null;return}
+  openAt(p,x);
+  if(x.from==stepsOf(p,x).length-1){x.gaveUp=1;log({sk:stepsOf(p,x)[x.k].sk,r:'shown'});x.done=[{r:'shown'}];x.sim=1}
+  return}
+ miss({r:'idk'})};
+// what to hint when a line is right but skips ahead
+const tip=(o,p)=>o.k=='sub'?['提示：先只把 `'+p.x+'` 換成 `'+p.v+'`，其他不變。','Hint: just swap `'+p.x+'` for `'+p.v+'`, and leave the rest as it is.']:o.k=='dist'||o.k=='rep'?['提示：每行只做一個改變。','Hint: change just one thing in each line.']:['提示：先只算 `'+opName(o)+'`，其他照寫。','Hint: work out only `'+opName(o)+'`, and copy anything else as it is.'];
+const jump=(p,x,way,b)=>{const t=tip(way[0],p),n=way.length;x.idk=1;x.good=1;x.msg=['`'+b+'` 是對的！但由上一行到這裏，一次過做了 '+n+' 步，請寫小一點的一步。'+t[0],'`'+b+'` is right! But it takes '+n+' steps from the line above, so write a smaller step in between. '+t[1]]};
+// step size: two problems in a row with no help makes it bigger; a real mistake or two prompts makes it smaller
+const score=()=>{const d=it(),x=g();if(!d.solve||x.mode!='done'||x.sc)return;x.sc=1;const slip=x.bad&&x.conf=='slip'&&!x.gaveUp,
+ bad=!slip&&(x.bad||x.opened||x.gaveUp||x.np>1||x.miss>1),clean=!x.bad&&!x.np&&!x.miss,was=S.lv;
+ if(bad){if(!S.lv&&x.gaveUp){x.res='flag';log({sk:'sub',r:'flag',q:d.solve.e+', y = '+d.solve.v})}S.lv=Math.max(0,S.lv-1);S.st=0}
+ else if(clean){if(++S.st>1&&S.lv<3){S.lv++;S.st=0}}else S.st=0;
+ if(S.lv!=was){x.res=S.lv>was?'up':'down';log({sk:'sub',r:'size',to:S.lv})}else x.res??='same'};
+const lineOk=x=>log({sk:'sub',r:x.helped?'help':'ok',first:!x.helped});
+const submit=()=>{const b=S.buf,d=it(),x=g();if(!b)return;let v;x.pn=x.good=0;
+ const syn=['這一行還未寫完，檢查括號和符號。','This line isn’t finished. Check the brackets and signs.'];
+ if(d.solve&&x.mode=='lines'){const p=d.solve;try{v=ev(b,p.v)}catch{x.msg=syn;return}
+  if(Math.abs(v-p.a)<1e-9){const prev=x.lines.at(-1)||p.e,A=read(prev),B=read(b),lim=LIM[S.lv];x.idk=1;
+   if(b==prev){x.msg=['這行和上一行一樣，試試走多一步。','That is the same as the line above. Take the next step.'];return}
+   const way=route(A,B,p.v),known=!way&&hasVar(b)&&same(b,prev);
+   if(!way&&!known){const back=route(B,A,p.v),nx=route(A,N(p.a),p.v)?.[0];S.buf='';
+    if(back?.length){x.msg=['這行是對的，但它在上一行之前。試試下一步。','That line is right, but it comes before the one you already have. Try the next step.'];return}
+    log({sk:'sub',r:'odd',typed:b,from:prev});x.msg=['`'+b+'` 的數值對，但看不出怎樣由上一行得來。'+(nx?tip(nx,p)[0]:''),'`'+b+'` has the right value, but it doesn’t follow from the line above. '+(nx?tip(nx,p)[1]:'')];return}
+   S.buf='';clear(x);
+   if(way&&way.length>lim&&!(x.pend&&sig(B)==sig(read(x.pend)))){if(!x.pend||!route(B,read(x.pend),p.v))x.pend=b;log({sk:'sub',r:'jump',typed:b,from:prev,n:way.length});return jump(p,x,way,b)}
+   if(x.pend&&sig(B)==sig(read(x.pend))){x.msg=['`'+b+'` 已經記下了。'+tip(way[0],p)[0],'We already have `'+b+'`. '+tip(way[0],p)[1]];return}
+   x.lines.push(b);
+   if(x.pend){const rest=route(B,read(x.pend),p.v);if(!rest)x.pend=null;else if(rest.length>lim){return jump(p,x,rest,x.pend)}else{if(b!=x.pend)x.lines.push(x.pend);x.pend=null}}
+   if(plain(x.lines.at(-1))){x.mode='done';lineOk(x)}
+   return}
+  x.cause=p.w.find(w=>Math.abs(w[0]-v)<1e-9)?.[1]||'other';x.bad=b;S.buf='';const f=!x.helped;x.helped=1;openAt(p,x);
+  log({sk:'sub',r:'wrong',typed:b,cause:x.cause,first:f,q:p.e+', '+p.x+' = '+p.v});return}
+ x.idk=1;const c=cur();x.good=0;try{v=ev(b,7)}catch{x.msg=syn;return}
+ let ok;if(c.t=='expr')ok=same(b,c.a);else{if(hasVar(b)){x.msg=['這一步要寫數字，不用字母。','This step needs numbers, not letters.'];return}
+  ok=Math.abs(v-ev(c.a,0))<1e-9;
+  if(ok&&c.t=='sub'&&plain(b)){x.msg=['對，但請寫出計算的一行，不只是答案。','Yes, but write the working line, not just the answer.'];return}
+  if(ok&&c.t=='sub'&&sig(read(b))!=sig(read(c.a))){x.msg=['數值對，但這一步只需代入數字，其他先不要算。','The value is right, but in this step just put the number in. Don’t work anything out yet.'];return}
+  if(ok&&c.t=='num'&&!plain(b)){x.msg=['對，再算出結果。','Yes. Now work it out.'];return}}
+ S.buf='';if(ok)return right(b);
+ const w=c.w.find(w=>c.t=='expr'?same(b,w[0]):Math.abs(v-ev(w[0],0))<1e-9);wrong(b,w?.[1],w?.[2])};
+
+// ---- drawing the lesson
+const dots=(rows)=>'<div class="dots">'+rows.map(r=>'<div>'+r+'</div>').join('')+'</div>';
+const sq=(n,k)=>('<s'+(k?' class="k"':'')+'></s>').repeat(n);
+const explore=()=>{const y=S.y,one=(m,r,l,p)=>'<div>'+M(m)+dots(r)+'<strong>'+p+'</strong><p>'+M(l)+'</p></div>';
+ const msg=y==2?['`y = 2` 時，三個答案都是 `4`！只試 `2` 會以為它們一樣。','At `y = 2`, all three are `4`! If you only try `2`, they look the same.']:y==1?['`y = 1` 時，`y²` 反而最小。','At `y = 1`, `y²` is the smallest.']:['三個圖案都不同。`y` 越大，`y²` 增加得越快。','Three different patterns. As `y` grows, `y²` grows fastest.'];
+ return '<div class="card"><div class="sl"><button data-a="y-" aria-label="Smaller y">−</button><span class="big">'+M('y = '+y)+'</span><button data-a="y+" aria-label="Bigger y">+</button><input id="ys" type="range" min="1" max="6" value="'+y+'" aria-label="Value of y"></div></div>'+
+ '<div class="trio">'+one('2y',[sq(y),sq(y)],'2×'+y,2*y)+one('y²',Array(y).fill(sq(y)),y+'×'+y,y*y)+one('y+2',[sq(y),sq(2,1)],y+'+2',y+2)+'</div>'+
+ '<div class="msg n">'+T(msg)+'</div><div class="card" style="margin-top:12px"><ul><li>'+T(['`2y`：有 2 行，每行 `y` 個。中間藏着 ×。','`2y`: 2 rows of `y`. There is a hidden ×.'])+'</li><li>'+T(['`y²`：有 `y` 行，每行 `y` 個。','`y²`: `y` rows of `y`.'])+'</li><li>'+T(['`y+2`：有 `y` 個，再多 2 個。','`y+2`: `y`, and 2 more.'])+'</li></ul></div>'};
+const study=()=>{const f=n=>'<s class="f"></s>'.repeat(n),sp='<u></u>';return '<div class="wds">'+[['each','每個','Each bag has 2 sweets.','每袋有 2 粒糖。',[sq(2)+sp+sq(2)+sp+sq(2)]],['altogether','一共','2 pens and 3 pens make 5 altogether.','2 枝筆和 3 枝筆，一共 5 枝。',[sq(2)+sq(3,1)]],['left','剩下','I have 5. I eat 2. 3 are left.','我有 5 粒，吃了 2 粒，剩下 3 粒。',[sq(3)+f(2)]]].map(([e,z,x,y,p])=>'<div class="card"><p class="wd"><strong lang="en">'+e+'</strong> <span lang="zh-HK">'+z+'</span></p>'+dots(p)+'<p lang="en">'+F(x)+'</p><p class="en" lang="zh-HK">'+y+'</p></div>').join('')+'</div>'};
+const G=a=>T(a)+(a[2]||'');
+const doneStep=(d,o)=>{const ok=o.r!='shown';return '<div class="card ok">'+T(d.q)+'<div class="msg '+(ok?'g':'n')+'">'+(ok?'✓ ':'')+G(d.ex)+'</div>'+(o.sim?'<div class="msg '+(o.sim=='ok'?'g':'n')+'">'+(o.sim=='ok'?'✓ '+T(['類似題也做對了！','You got the similar one too!']):T(['類似題：','Similar question:'])+G(d.z.ex)+T(['我們明天再練。','We’ll practice this again tomorrow.']))+'</div>':'')+'</div>'};
+const prompt=x=>x.msg?'<div class="msg '+(x.good?'g':x.idk?'n':'b')+'" role="status">'+(x.pn?'<strong class="pn">'+T(['提示 '+x.pn+' / 2','Prompt '+x.pn+' of 2'])+'</strong>':'')+G(x.msg)+'</div>':'';
+const active=d=>{const x=g();return '<div class="card now" id="now">'+(d.sim?'<p class="simh">'+T(['試一題類似的','Now try a similar one'])+'</p>':'')+T(d.q)+
+ (d.o?'<div class="opts">'+d.o.map((o,j)=>'<button data-o="'+j+'"'+(x.out?.includes(j)?' disabled':'')+'>'+T(o[0])+(o[4]||'')+'</button>').join('')+'</div>':'')+prompt(x)+
+ (d.o?'<div class="row"><button class="pl" data-a="idk">'+T(['我不知道','I don’t know'])+'</button></div>':'')+'</div>'};
+const SIZE=[['每一小步都有指引','Every small step is guided'],['每行只做一步','One step on each line'],['每行最多做兩步','Up to two steps on each line'],['每行做多少步都可以','Any number of steps on each line']];
+const RES={up:['連續兩題不用幫忙！下一題每行可以做多一點。','Two in a row with no help! You can do more in each line now.'],down:['下一題我們用小一點的步。','The next problem will use smaller steps.'],flag:['我們會再用另一個方法教這一步。','We’ll find another way to teach this step.']};
+const lesson=()=>{const d=it(),x=g();let h=(S.i||S.log.length?'':'<div class="card" style="margin-bottom:22px"><p style="margin:0">'+T(['歡迎試用！這是給中一學生的數學課樣本，分 3 個短課：數學、生字、閱讀，約 10 至 15 分鐘。請像學生一樣做，也試試答錯和按「我不知道」。黃色方格是給你的說明，學生不會看到。完成後，請按上面的「意見」。','Welcome! This is a sample math lesson for Secondary 1 students, in three short parts: math, words and reading. It takes about 10 to 15 minutes. Work through it as a student would, and try some wrong answers and “I don’t know” too. The yellow boxes are notes for you; students wouldn’t see them. When you finish, tap Feedback at the top.']).replace(/<\/?w>/g,'')+'</p></div>')+'<h2>'+T(d.h)+'</h2>';
+ if(d.ex)h+=d.words?study():explore();
+ else if(d.end)h+='<div class="card">'+T(d.bye)+' '+T(['明天會先看看你記得多少。','Tomorrow opens by checking what stuck.'])+'<div class="row"><button class="go" data-v="sum">'+T(['看老師的總結','See the teacher’s summary'])+'</button>'+(S.i<I.length-1?'<button class="pl" data-a="next">'+T(['下一天','Next day'])+'</button>':'<button class="go" data-v="fb">'+T(['給意見','Give feedback'])+'</button>')+'<button class="pl" data-a="reset">Start over</button></div></div>';
+ else if(d.solve){const p=d.solve;
+  h+='<div class="card'+(x.mode=='lines'?' now':'')+'"'+(x.mode=='lines'?' id="now"':'')+'><span class="pill sz">'+T(SIZE[S.lv])+'</span><br>'+T(['當 `'+p.x+' = '+p.v+'`，求 `'+p.e+'`。','Find `'+p.e+'` when `'+p.x+' = '+p.v+'`.'])+
+  '<div class="ln">'+M(p.e)+'</div>'+x.lines.map(l=>'<div class="ln"><span>'+'= '+M(l)+'</span><span class="t">✓</span></div>').join('')+
+  (x.pend?'<div class="ln gap">= <span class="t">'+T(['欠一行','a line is missing here'])+'</span></div><div class="ln"><span>= '+M(x.pend)+'</span><span class="t">✓</span></div>':'')+
+  (x.bad?'<div class="ln x"><span>'+'= '+M(x.bad)+'</span></div>':'')+
+  (x.mode=='lines'?(x.pn||(x.idk=1),prompt(x)):'')+
+  (x.gave?'<div class="msg n">'+T(['欠了的是 `'+x.gave.join('`，`')+'`。','The missing step was `'+x.gave.join('`, then `')+'`.'])+'</div>':x.mode=='done'&&!x.bad&&!x.done?'<div class="msg g">✓ '+T(['每一行都對！','Every line is right!'])+'</div>':'')+'</div>';
+  if(x.mode!='lines'&&(x.mode!='done'||x.done)){h+='<div class="msg n" style="margin:0 0 12px">'+T(x.guided?['這一題由小步開始。','This one starts in small steps.']:x.from==stepsOf(p,x).length-1?['不要緊，只差最後一步。','That’s fine. Only the last step is left.']:x.lines.length?['不要緊，由你做對的一行開始，逐小步做。','That’s fine. Let’s go on in small steps from your last correct line.']:['不要緊，我們把同一題拆成小步。','That’s fine. Let’s break the same problem into small steps.'])+'</div>';
+   h+=stepsOf(p,x).slice(x.from||0,x.k+(x.sim?1:0)).map((s,j)=>doneStep(s,x.done[j])).join('');
+   if(x.mode=='conf')h+='<div class="msg n" style="margin:0 0 12px">'+T(['快速再試一題','One quick check'])+'</div>';
+   if(x.mode!='done')h+=active(cur());
+   else if(x.conf)h+='<div class="msg '+(x.conf=='slip'?'g':'n')+'">'+T(x.conf=='slip'?['對！剛才可能只是一時看錯。','Right! The first one was probably just a slip.']:['我們明天再練這一點。','We’ll practice this one again tomorrow.'])+' '+T(['答案是 `'+C[x.cause].a+'`。','The answer is `'+C[x.cause].a+'`.'])+'</div>'}}
+ if(d.solve&&RES[x.res])h+='<div class="msg '+(x.res=='up'?'g':'n')+'">'+T(RES[x.res])+'</div>';
+ if(!d.ex&&!d.end&&!d.solve){if(d.p)h+='<div class="card">'+T(['當 '+'`'+d.p[1].replace(/`/g,'')+'`，求 '+d.p[0]+'。','Find '+d.p[0]+' when '+d.p[1]+'.'])+'</div>';
+  if(d.story)h+='<div class="card"><p class="story">'+T(d.story)+'</p></div>';
+  if(d.tale)h+='<div class="card"><p class="story" lang="en">'+F(d.tale)+'</p><p class="en" style="margin:8px 0 0">'+T(['不懂哪個字？按住它，看中文。','Don’t know a word? Hold it down to see it in Chinese.'])+'</p></div>';
+  h+=d.steps.slice(0,x.k+(x.sim?1:0)).map((s,j)=>doneStep(s,x.done[j])).join('');if(cur())h+=active(cur())}
+ h+='<div class="row">'+(S.i?'<button class="pl" data-a="back">'+T(['上一題','Back'])+'</button>':'')+(finished()&&!d.end?'<button class="go" id="next" data-a="next">'+T(['下一題','Next']).replace('class="en"','class="en" style="color:inherit"')+'</button>':'')+(d.prac&&!finished()?'<button class="pl" data-a="next">'+T(['今天夠了，下一題','Enough for today, move on'])+'</button>':'')+(d.prac&&finished()?'<button class="go" data-a="more">'+T(['再做一題','Another one']).replace('class="en"','class="en" style="color:inherit"')+'</button>':'')+'</div>';
+ if(d.solve)h+='<div class="tip"><strong>'+T(['給試用者','For reviewers'])+'</strong><br>'+(d.prac?T(['步的大小會按表現調整：連續兩題不用幫忙就變大，做錯或用了兩個提示就變小。','The step size follows the student: two problems in a row with no help makes it bigger, and a real mistake or two prompts makes it smaller.']).replace(/<\/?w>/g,'')+'<br>':'')+T(['你可以自己設定，比較一下：','Set it yourself to compare:']).replace(/<\/?w>/g,'')+'<div class="row">'+[['指引','Guided'],['一步','One'],['兩步','Two'],['不限','Any']].map((l,i)=>'<button class="pl" data-z="'+i+'" aria-pressed="'+(S.lv==i)+'">'+T(l)+'</button>').join('')+'</div></div>';
+ if(d.note)h+='<div class="tip"><strong>'+T(['給試用者','For reviewers'])+'</strong><br>'+T(d.note).replace(/<\/?w>/g,'')+'</div>';
+ return h};
+
+// ---- the summary, worked out from the answers
+const summary=()=>{let skr;const real=S.log.length>0,all=real?S.log:EX,X=['jump','odd','size','flag','look'],L=all.filter(e=>!X.includes(e.r)),of=k=>all.filter(e=>e.r==k);if(!L.length)L.push({t:0});
+ const tot=L.filter(e=>e.first),firsts=tot.filter(e=>e.r=='ok'),prs=L.filter(e=>e.pr).length,shown=L.filter(e=>e.r=='shown').length;
+ const pc=k=>L.filter(e=>e.sk==k&&e.pr).length;
+ const stat=k=>{const a=L.filter(e=>e.sk==k);if(!a.length)return['','Not checked'];if(a.some(e=>e.conf=='gap'))return['b','Needs reteaching'];if(a.some(e=>e.r=='sim'&&!e.ok)||a.at(-1).r=='shown')return['b','Not learned yet'];if(a.some(e=>'wrong idk help shown'.includes(e.r)))return['y','Learning'];return['g','Right today']};
+ const ks=Object.keys(K),st=Object.fromEntries(ks.map(k=>[k,stat(k)])),weak=ks.filter(k=>st[k][0]=='b'),mid=ks.filter(k=>st[k][0]=='y'),good=ks.filter(k=>st[k][0]=='g');
+ const miss=L.reduce((a,e)=>{const p=a.at(-1);if(e.r=='wrong'||e.r=='idk'){if(p&&p.q==e.q&&!p.end)p.x.push(e);else a.push({q:e.q,x:[e]})}else if(p&&!p.end)p.end=e.r;return a},[]),cs={};for(const e of L)if(e.cause&&e.cause!='other'&&!e.conf)(cs[e.cause]??={n:0}).n++;for(const e of L)if(e.conf&&cs[e.of])cs[e.of].c=e.conf;
+ const min=real?Math.max(1,Math.round(L.reduce((a,e,i)=>a+(i?Math.min(18e4,e.t-L[i-1].t):0),0)/6e4)):41,low=k=>K[k][0]=='H'?K[k]:K[k][0].toLowerCase()+K[k].slice(1),names=a=>a.map(low).join('; ').replace(/\.$/,'');
+ const E3=['wv','wr','wen'],bad=k=>st[k][0]=='b'||st[k][0]=='y',seen=k=>st[k][0],lk=Object.values(of('look').reduce((a,e)=>((a[e.w+'|'+e.zh]??={w:e.w,zh:e.zh,n:0}).n++,a),{})).sort((a,b)=>b.n-a.n),
+ why=!E3.some(seen)?'':bad('wv')&&bad('wr')?'Both the words and the reading need work. Words come first, because the reading depends on them.':bad('wv')?'The words are what’s missing'+(seen('wr')?'. Once the words were clear, the story was understood':'')+'.':bad('wr')?'The student knew today’s words, but had trouble following the story. The next step is reading short problems without calculating, not more vocabulary.':bad('wen')?(seen('wr')?'The story was understood, but writing it as math was hard. ':'Writing the problem as math was hard. ')+(st.wzh[0]=='g'?'It went well in Chinese, so practice linking the English story to the math.':'Check the same kind of problem in Chinese.'):E3.every(seen)?'No trouble with today’s words, reading or English problems.':'No trouble so far.';
+ return '<div class="sum" lang="en">'+(real?'':'<p class="tip" style="margin:0 0 16px">These are example results. Answer some of the lesson and this page switches to your answers.</p>')+
+ '<p class="key">'+firsts.length+' of '+tot.length+' answers right the first time, with no prompts</p><p>'+prs+' prompt'+(prs==1?'':'s')+' needed, and '+shown+' answer'+(shown==1?'':'s')+' shown. About '+min+' minute'+(min>1?'s':'')+' of work. '+(weak.length?'Main gap'+(weak.length>1?'s':'')+': '+esc(names(weak))+'.':mid.length?'No major gaps today.':'No mistakes so far.')+'</p>'+
+ '<div class="card" style="margin-top:16px"><h2>Skills today</h2>'+ks.filter(k=>!E3.includes(k)).map(skr=k=>'<div class="sk"><span>'+esc(K[k])+(pc(k)?'<span class="en">'+pc(k)+' prompt'+(pc(k)>1?'s':'')+'</span>':'')+'</span><span class="pill '+st[k][0]+'">'+st[k][1]+'</span></div>').join('')+'<p class="en" style="margin-top:10px">Nothing is marked solid after one day. A skill has to be right again one week and three weeks later.</p></div>'+
+ '<div class="card"><h2>English: words, reading or math?</h2>'+E3.map(skr).join('')+(why?'<p style="margin-top:10px">'+why+'</p>':'')+(lk.length?'':'')+'</div>'+
+ (lk.length?'<div class="card"><h2>Words the student looked up</h2>'+lk.map(e=>'<div class="sk"><span><strong>'+esc(e.w)+'</strong> '+(esc(e.zh)||'<span class="en">No Chinese saved yet, so add it</span>')+'</span><span class="pill">'+(e.n>1?e.n+' times':'once')+'</span></div>').join('')+'<p class="en" style="margin-top:10px">The Chinese is the meaning in that sentence, so a word used in two ways is listed twice. Looking up a word never counts as a mistake.</p></div>':'')+
+ (Object.keys(cs).length?'<div class="card"><h2>Likely reasons for mistakes</h2><ul>'+Object.entries(cs).map(([k,v])=>'<li>'+esc(C[k].en)+'. '+(v.c=='gap'?'<strong>Happened again on a similar question, so treat it as a real gap.</strong>':v.c=='slip'?'Got a similar question right, so probably a slip.':'Seen '+(v.n>1?v.n+' times':'once')+', not confirmed yet.')+'</li>').join('')+'</ul></div>':'')+
+ (of('jump').length+of('odd').length+of('size').length+of('flag').length||S.log.some(e=>e.r=='size')?'<div class="card"><h2>Size of the steps</h2><p>'+(real?'Now: '+SIZE[S.lv][1].toLowerCase():'Now: one step on each line')+'.</p><ul>'+of('size').map(e=>'<li>Changed to: '+SIZE[e.to][1].toLowerCase()+'.</li>').join('')+of('jump').map(e=>'<li>Right, but skipped ahead: '+M(e.from)+' to '+M(e.typed)+' ('+e.n+' steps at once). Not counted as a mistake.</li>').join('')+of('odd').map(e=>'<li>Worth a look: '+M(e.typed)+' has the right value but doesn’t follow from '+M(e.from)+'. Ask how the student got it.</li>').join('')+of('flag').map(e=>'<li><strong>Still stuck on the smallest steps:</strong> '+esc(e.q)+'. This may need to be taught another way.</li>').join('')+'</ul></div>':'')+
+ (miss.length?'<div class="card"><h2>Exactly what the student entered</h2>'+miss.map(m=>'<div class="sk"><span>'+esc(m.q||'')+'</span><span class="ans">'+m.x.map(e=>e.r=='idk'?'I don’t know':/^[\d\sa-z²()+−×÷]+$/.test(e.typed)&&!/[a-z]{3}/.test(e.typed)?M(e.typed):esc(e.typed)).join('<br>')+(m.end=='help'?'<br><span class="en">then right</span>':m.end=='shown'?'<br><span class="en">answer shown</span>':'')+'</span></div>').join('')+'</div>':'')+
+ '<div class="card"><h2>What happens next</h2><ul><li>Tomorrow’s recall: '+esc(names([...weak,...mid].slice(0,3))||'a mix of today’s skills')+'.</li>'+(lk.length?'<li>Next words to practice: '+lk.slice(0,3).map(e=>esc(e.w)).join(', ')+'.</li>':'')+(bad('wv')?'<li>English words: the ones missed come back tomorrow.</li>':bad('wr')?'<li>Reading: two short stories tomorrow, with questions but no calculating.</li>':'')+
+ '<li>This weekend: '+(weak.length?'ask the student to explain '+esc(low(weak[0]))+' in their own words, then try one question on paper.':'ask the student to explain why 2y and y² are different, using y = 5.')+'</li>'+(good.length?'<li>Build on: '+esc(names(good.slice(0,3)))+'.</li>':'')+'</ul></div>'+
+ '<div class="card" lang="zh-HK"><h2>家長看到的<span class="en">What a parent sees</span></h2><p>'+(real&&!S.it[I.findIndex(x=>x.end&&x.s==DAY[dayOf(S.i)][1])]?'今天：未完成<span class="en">Today: not finished</span>':'今天：已完成 ✓<span class="en">Today: done ✓</span>')+'</p><p>本星期：練習了 1 天<span class="en">This week: 1 day of practice</span></p></div></div>'};
+
+const render=(move)=>{if(S.view=='lesson')score();document.body.className='L-'+S.lang+(sum0()?' sumv':'');$('pop').hidden=true;const fbk=S.view=='fb',sum=S.view!='lesson',D=DAY[dayOf(S.i)];
+ $('views').innerHTML=[['lesson','課堂 Lesson'],['sum','總結 Summary'],['fb','意見 Feedback']].map(([k,l])=>'<button data-v="'+k+'" aria-pressed="'+(S.view==k)+'">'+l+'</button>').join('');
+ $('langs').hidden=sum;$('langs').style.display=sum?'none':'';
+ $('langs').innerHTML=[['zh','中文'],['both','中 + Eng'],['en','English']].map(([k,l])=>'<button data-l="'+k+'" aria-pressed="'+(S.lang==k)+'">'+l+'</button>').join('');
+ $('head').innerHTML=fbk?'<h1>你的意見<small>Your feedback</small></h1>':sum?'<h1>After the lesson<small>What a teacher or tutor would see each day</small></h1>':'<div class="seg days">'+DAY.map((d,n)=>'<button data-s="'+I.findIndex(x=>x.s==d[0])+'" aria-pressed="'+(dayOf(S.i)==n)+'">'+({zh:'第 '+(n+1)+' 天：'+d[2],en:'Day '+(n+1)+': '+d[3],both:(n+1)+' '+d[2]+' '+d[3]})[S.lang]+'</button>').join('')+'</div><h1>'+(S.lang=='en'?F(D[4][1]):D[4][0]+(S.lang=='both'?'<small>'+F(D[4][1])+'</small>':''))+'</h1><nav style="grid-template-columns:repeat('+(D[1]-D[0]+1)+',minmax(0,1fr))" aria-label="Lesson parts">'+SEC.map((s,n)=>{if(n<D[0]||n>D[1])return '';const a=I.map((d,i)=>i).filter(i=>I[i].s==n),f=a.filter(i=>i<S.i).length/a.length;return '<button data-s="'+a[0]+'"'+(it().s==n?' aria-current="step"':'')+'><b><i style="width:'+f*100+'%"></i></b>'+(S.lang=='en'?s[1]:s[0]+(S.lang=='both'?'<span style="display:block;font-size:13px">'+s[1]+'</span>':''))+'</button>'}).join('')+'</nav>';
+ if(it().end)g();
+ $('app').innerHTML=fbk?feedback():sum?summary():lesson();
+ const t=typing();$('dock').hidden=!t;document.body.classList.toggle('dock',t);
+ if(t){$('scr').innerHTML=(it().solve&&g().mode=='lines'?'<span>=</span>':'')+M(S.buf)+'<button class="pl" data-a="idk">'+({en:'I don’t know',zh:'我不知道',both:'不知道<span class="en">Don’t know</span>'})[S.lang]+'</button>';
+  $('keys').innerHTML=['7','8','9','(',')','4','5','6','×','÷','1','2','3','+','−','0',varOf(),'²','⌫','ok'].map(k=>k=='ok'?'<button class="go" data-k="ok">'+({en:'Check',zh:'檢查',both:'檢查<span class="en" style="color:inherit">Check</span>'})[S.lang]+'</button>':'<button data-k="'+k+'"'+(/[a-z]/.test(k)?' class="v"':'')+(k=='⌫'?' aria-label="Delete"':'')+'>'+(/[a-z]/.test(k)?M(k):k)+'</button>').join('')}
+ try{localStorage.setItem('mathSample',JSON.stringify(S))}catch{}
+ if(move=='top')scrollTo(0,0);else if(move){const e=$('now')||$('next');if(e){const r=e.getBoundingClientRect(),d=t?$('dock').getBoundingClientRect().top:0,b=d>0?d:innerHeight;if(r.bottom>b-8||r.top<8)scrollBy({top:Math.min(r.bottom-b+20,r.top-12)})}}};
+const key=k=>{const x=g();if(k=='ok'){submit();return render(1)}if(k=='⌫')S.buf=S.buf.slice(0,-1);else if(S.buf.length<18)S.buf+=k;
+ $('scr').querySelector('.m').outerHTML=M(S.buf)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;
+ if(q.k)return key(q.k);if(q.v){S.view=q.v;return render('top')}if(q.f){const [i,j]=q.f.split('-').map(Number),a=(S.fb??={})[i]??={};a.o=a.o===j?null:j;save();b.parentNode.querySelectorAll('button').forEach((x,n)=>x.setAttribute('aria-pressed',a.o===n));return}if(q.a=='copy')return copyFb();if(q.a=='share')return navigator.share({text:fbText()}).catch(e=>{if(e.name!='AbortError')copyFb()});if(q.l){S.lang=q.l;return render()}
+ if(q.s){S.i=+q.s;S.buf='';return render('top')}
+ if(q.o){const d=cur(),o=d.o[q.o],x=g();if(o[1])right();else{const lab=typeof o[0]=='string'?o[0].replace(/`/g,''):o[0][1].replace(/`/g,'');wrong(lab+(o[5]?': '+o[5]:''),o[2],o[3]);if(x.tries&&!d.sim)(x.out??=[]).push(+q.o)}return render(1)}
+ if(q.a=='idk'){idk();return render(1)}
+ if(q.z){S.lv=+q.z;S.st=0;const x=g();if(it().prac&&!x.sc){delete S.it[S.i]}else if(x.pend){x.pend=null;clear(x)}S.buf='';return render()}
+ if(q.a=='more'){delete S.it[S.i];S.n++;S.buf='';return render('top')}
+ if(q.a=='next'){S.i++;S.buf='';return render('top')}if(q.a=='back'){S.i--;S.buf='';return render('top')}
+ if(q.a=='y-'||q.a=='y+'){S.y=Math.min(6,Math.max(1,S.y+(q.a=='y+'?1:-1)));return render()}
+ if(q.a=='reset'){S={...fresh(),lang:S.lang,fb:S.fb};render('top')}});
+const sum0=()=>S.view!='lesson';
+const FB=[
+ {q:['你是？','Who are you?'],o:[['老師或補習老師','Teacher or tutor'],['家長','Parent'],['學生','Student'],['其他','Other']]},
+ {q:['中文對香港學生來說自然嗎？','Does the Chinese sound natural for Hong Kong students?'],o:[['自然','Yes'],['有些地方奇怪','Some of it is odd'],['不自然','No']],t:['哪些字句要改？請寫出原文和你的建議。','Which words would you change? Please give the original and your suggestion.']},
+ {q:['對基礎較弱的中一學生，程度如何？','How is the level for a Secondary 1 student who is behind?'],o:[['太淺','Too easy'],['剛好','About right'],['太深','Too hard']]},
+ {q:['每天的份量如何？','How is the amount in each day?'],o:[['太少','Too little'],['剛好','About right'],['太多','Too much']]},
+ {q:['有沒有地方看不明白，或者用不到？','Was anything confusing, or did anything not work?'],t:['請寫出是哪一頁。','Please say which screen.']},
+ {q:['還有甚麼可以幫助學生真正明白？','What else would help a student really understand?'],t:['可以留空。','You can leave this blank.']}];
+const fbText=()=>'數學課試用版：意見 Sample math lesson: feedback\n'+FB.map((f,i)=>{const a=S.fb?.[i]||{},v=[a.o!=null?f.o[a.o].join(' / '):'',(a.t||'').trim()].filter(Boolean).join('\n   ');return (i+1)+'. '+f.q.join(' ')+'\n   '+(v||'—')}).join('\n');
+const feedback=()=>'<div class="card"><p style="margin:0">'+['多謝你試用！回答 6 題，約 3 分鐘。答案只會留在你的裝置上，直到你把它傳給給你連結的人。','Thank you for trying it. There are 6 questions, about 3 minutes. Your answers stay on this device until you send them to the person who gave you the link.'].map((x,i)=>i?'<span class="en">'+x+'</span>':x).join('')+'</p></div>'+
+ FB.map((f,i)=>{const a=S.fb?.[i]||{};return '<div class="card"><p style="margin:0" id="fq'+i+'">'+(i+1)+'. '+f.q[0]+'<span class="en" lang="en">'+f.q[1]+'</span></p>'+(f.o?'<div class="opts" role="group" aria-labelledby="fq'+i+'">'+f.o.map((o,j)=>'<button data-f="'+i+'-'+j+'" aria-pressed="'+(a.o===j)+'">'+o[0]+' <span class="en" style="display:inline;margin-left:6px" lang="en">'+o[1]+'</span></button>').join('')+'</div>':'')+
+  (f.t?'<label class="fl" for="ft'+i+'">'+f.t[0]+'<span class="en" lang="en">'+f.t[1]+'</span></label><textarea id="ft'+i+'" data-t="'+i+'" rows="3">'+esc(a.t||'')+'</textarea>':'')+'</div>'}).join('')+
+ '<div class="row">'+(navigator.share?'<button class="go" data-a="share">傳送意見<span class="en" style="color:inherit">Send my feedback</span></button>':'')+'<button class="'+(navigator.share?'pl':'go')+'" data-a="copy">複製意見<span class="en" style="color:inherit">Copy my feedback</span></button></div><p id="fst" role="status" class="en" style="margin-top:10px">'+(navigator.share?'按「傳送」，選 WhatsApp、訊息或電郵。 Tap Send, then pick WhatsApp, Messages or email.':'複製後，貼到訊息或電郵。 Copy it, then paste it into a message or email.')+'</p><textarea id="fout" rows="8" readonly hidden></textarea>';
+const say=t=>{$('fst').textContent=t};
+const copyFb=async()=>{const t=fbText();try{await navigator.clipboard.writeText(t);say('已複製，可以貼到訊息或電郵。 Copied. Paste it into a message or email.')}catch{const o=$('fout');o.hidden=false;o.value=t;o.focus();o.select();say('請在下面選取全部文字，再複製。 Select all the text below and copy it.')}};
+document.addEventListener('input',e=>{const i=e.target.dataset?.t;if(i!=null){((S.fb??={})[i]??={}).t=e.target.value;save()}});
+const save=()=>{try{localStorage.setItem('mathSample',JSON.stringify(S))}catch{}};
+let hold,held=0,at=[0,0],gone;
+const PH=Object.keys(DICT).filter(k=>/[ -]/.test(k)).sort((a,b)=>b.length-a.length);
+const lookup=el=>{ // the meaning for this sentence, then the longest known phrase around the word, then the word alone
+ const t=el.closest('p,.en,button,li,.msg,small,h2,.card')||el.parentElement,a=[...t.querySelectorAll('w')],i=a.indexOf(el),low=e=>e.textContent.toLowerCase(),word=low(el);
+ const part=(x,y)=>{const r=document.createRange();r.setStart(...x);r.setEnd(...y);return r.toString().toLowerCase().replace(/\s+/g,' ')},n=[...el.parentNode.childNodes].indexOf(el);
+ const line=part([t,0],[el.parentNode,n]).split(/[.?!:]”? /).at(-1)+'['+word+']'+part([el.parentNode,n+1],[t,t.childNodes.length]).split(/[.?!]/)[0];
+ for(const [r,zh] of SENSE[word]||[])if(new RegExp(r).test(line.replace(/^[“ ]+/,'')))return[word,zh];
+ for(const p of PH){const q=p.split(/[ -]/);for(let k=0;k<q.length;k++)if(i-k>=0&&q.every((x,n)=>a[i-k+n]&&low(a[i-k+n])==x&&(!n||/^[\s-]*$/.test(gapText(a[i-k+n-1],a[i-k+n])))))return[p,DICT[p]]}
+ return[word,DICT[word]]};
+const gapText=(a,b)=>{const r=document.createRange();r.setStartAfter(a);r.setEndBefore(b);return r.toString()};
+const showWord=el=>{held=1;const [k,zh]=lookup(el),test=cur()?.sk=='wv',tested=test&&/^(left|each|altogether|are left)$/.test(k);
+ if(!tested){log({r:'look',w:k,zh:zh||''});save()}
+ const p=$('pop');p.innerHTML=tested?'先試試回想！<small>Try to remember this one first.</small>':zh?esc(zh)+(/ /.test(k)?'<small lang="en">'+esc(k)+'</small>':''):'記下了，稍後補上<small>Saved. No Chinese for this one yet.</small>';p.lang='zh-HK';p.hidden=false;
+ const r=el.getBoundingClientRect(),W=p.offsetWidth,H=p.offsetHeight,x=Math.max(8,Math.min(document.documentElement.clientWidth-W-8,r.left+r.width/2-W/2)),y=r.top-H-8<4?r.bottom+8:r.top-H-8;
+ p.style.left=x+'px';p.style.top=y+scrollY+'px';p.classList.remove('fade');void p.offsetWidth;p.classList.add('fade');clearTimeout(gone);gone=setTimeout(()=>p.hidden=true,5000);
+ document.querySelectorAll('w.on').forEach(e=>e.classList.remove('on'));el.classList.add('on');setTimeout(()=>el.classList.remove('on'),5000)};
+document.addEventListener('pointerdown',e=>{held=0;clearTimeout(hold);if(S.view!='lesson'||!e.isPrimary||e.button)return;const el=e.target.closest?.('w');if(!el)return;at=[e.clientX,e.clientY];hold=setTimeout(()=>showWord(el),450)});
+document.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-at[0],e.clientY-at[1])>10)clearTimeout(hold)});
+for(const t of ['pointerup','pointercancel','scroll'])addEventListener(t,()=>clearTimeout(hold),true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest?.('w')&&S.view=='lesson')e.preventDefault()});
+// letting go after a long press must not also press the button underneath
+document.addEventListener('click',e=>{if(held){held=0;e.stopImmediatePropagation();e.preventDefault()}},true);
+document.addEventListener('input',e=>{if(e.target.id=='ys'){S.y=+e.target.value;render();$('ys').focus()}});
+document.addEventListener('keydown',e=>{if(!typing()||e.ctrlKey||e.metaKey||e.altKey)return;const m={'*':'×',x:'×','/':'÷','-':'−','^':'²',Enter:'ok',Backspace:'⌫'}[e.key]||e.key;
+ if(m=='ok'&&e.target.closest?.('button'))return;if(/^[0-9()+−×÷²⌫]$/.test(m)||m=='ok'||m==varOf()){e.preventDefault();key(m)}});
+const fix=o=>{for(const i in o.it){const x=o.it[i];if(I[i]?.solve&&x.mode=='lines'&&x.tries){x.helped=1;clear(x)}else x.pn=x.tries||0}o.v=3;return fix4(o)};
+const fix4=o=>{const t={};for(const i in o.it){const x=o.it[i];if(I[i]?.solve&&x.mode=='lines'){if(x.final)continue;x.msg=null;x.tries=x.pn=0}if(I[i]?.solve&&x.gave==1)x.gave=[I[i].solve.line];if(x.mode=='done')x.sc=1;t[+i>7?+i+1:i]=x}return Object.assign(o,{it:t,i:o.i>7?o.i+1:o.i,lv:1,st:0,n:0,v:4})};
+const fix5=o=>{const m=i=>i<10?i:i==10?9:i-1,t={};for(const i in o.it)if(+i!=10)t[m(+i)]=o.it[i];return Object.assign(o,{it:t,i:m(o.i),gl:{},v:5})};
+const up=o=>{if(o.v==2)o=fix(o);else if(o.v==3)o=fix4(o);return o.v==4?fix5(o):o};
+const start=d=>{if(d?.v>=2)S=up(d);else try{const o=JSON.parse(localStorage.getItem('mathSample'));if(o?.it)S={...fresh(),...up(o)}}catch{}render()};
+start();
+}
+</script></body></html>
