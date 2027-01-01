@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-HK"><head><meta charset="utf-8">
+<title>第一週練習 Week 1 practice</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light;--top:#2340d9;--ink:#12183a;--soft:#525a80;--line:#ccd3f0;--mango:#ffb000;--tint:#eef1ff;--good:#0b6e4f;--goodbg:#e2f6ee;--bad:#a3231b;--badbg:#fdeceb;--note:#fff3d1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 -apple-system,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+#wrap{min-height:100%;min-height:100dvh;display:flex;flex-direction:column}
+body.test{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+header{background:var(--top);color:#fff;padding:max(10px,env(safe-area-inset-top)) 16px 12px}
+header>div,main,#foot>div{width:100%;max-width:560px;margin:0 auto}
+.hr{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.hr button{background:none;border:1px solid #ffffff90;border-radius:10px;min-height:40px;padding:0 14px;font-size:15px}
+.prog{height:7px;border-radius:4px;background:#ffffff40;margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;background:var(--mango)}
+main{flex:1;padding:14px 16px 12px}
+#foot{position:sticky;bottom:0;background:var(--tint);border-top:1.5px solid var(--line);padding:10px 12px max(12px,env(safe-area-inset-bottom))}
+#foot:empty{display:none}
+.en{display:block;color:var(--soft);font-size:15px;line-height:1.4;font-weight:400}
+.q{font-size:21px;line-height:1.45;font-weight:600;margin:0 0 10px}
+.big{font-size:34px;margin:6px 0 10px}
+.m{font-family:"STIX Two Text","Times New Roman",serif;font-size:1.12em;white-space:nowrap;font-weight:500}
+.m i{font-style:italic}.m sup{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.85em}.fr b{font-weight:500;border-bottom:1.5px solid;padding:0 4px}.fr u{text-decoration:none;padding:0 4px}
+.story{font-size:19px;line-height:1.55;margin:0 0 10px;padding:8px 14px;background:var(--tint);border-radius:12px}
+w{border-bottom:1.5px dotted #8b96cf;cursor:pointer}w.on{background:var(--mango);border-radius:4px}
+.hint{font-size:14px;color:var(--soft);margin:-4px 0 10px}
+.opts{display:grid;gap:9px}
+.opts button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:52px;padding:8px 14px;font-size:19px}
+.opts button[aria-pressed=true]{border-color:var(--top);background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--top)}
+.go{background:var(--top);color:#fff;border:0;border-radius:12px;min-height:52px;padding:6px 20px;font-weight:600;line-height:1.2}
+.go:disabled{background:#c3c9e4;cursor:default}
+.pl{background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:52px;padding:6px 14px;line-height:1.2}
+.act{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.act small,.wide small,.opts small{display:block;font-weight:400;font-size:13px}
+.wide{width:100%;margin-top:12px}
+.scr{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--top);border-radius:12px;min-height:50px;padding:2px 14px;font-size:23px;margin-bottom:8px;overflow-x:auto}
+.scr .m::after{content:"";display:inline-block;width:2px;height:1em;background:var(--top);margin-left:2px;vertical-align:-.12em}
+.keys{display:grid;gap:6px;margin-bottom:8px}
+.keys button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:21px;padding:0}
+.keys .v{background:var(--mango);border:0}.keys .nl{font-size:15px;line-height:1.15;background:#fff;border:1.5px solid var(--top);color:var(--top);font-weight:600}
+.lines{font-size:23px;margin:4px 0}.lines div{padding:3px 0;border-bottom:1px solid var(--line)}
+.warn{background:var(--note);border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+#pop{position:absolute;z-index:9;background:var(--ink);color:#fff;border-radius:10px;padding:6px 14px;font-size:21px;font-weight:600;pointer-events:none;max-width:calc(100vw - 16px)}
+.word{font-size:36px;font-weight:700;line-height:1.2;margin:4px 0}.ctx{font-size:18px;color:var(--soft);margin:0 0 16px}
+.opts .go,.opts .pl{text-align:center;color:inherit}.opts .go{background:var(--top);color:#fff;border:0}
+.hold{touch-action:none;display:block;margin:44px auto 0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--soft);font-size:14px;min-height:48px;padding:6px 16px;position:relative;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hold::before{content:"";position:absolute;inset:0;background:var(--mango);opacity:.5;transform:scaleX(0);transform-origin:left}.hold.on::before{transform:none;transition:transform 2s linear}
+.hold span{position:relative}
+h1{font-size:28px;line-height:1.25;margin:10px 0 12px}h2{font-size:21px;line-height:1.3;margin:28px 0 8px}
+ul{margin:8px 0;padding-left:22px}li{margin:7px 0}
+.sk{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sk small{display:block;color:var(--soft);font-size:14px}
+.pill{flex:none;border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600;white-space:nowrap;background:var(--tint)}
+.pill.g{background:var(--goodbg);color:var(--good)}.pill.b{background:var(--badbg);color:var(--bad)}.pill.y{background:var(--note);color:#6a4a00}
+.top{background:var(--tint);border-radius:12px;padding:12px 16px}.top p{margin:6px 0}
+.a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}.a p{margin:3px 0}.a .r{font-weight:600}.g1{color:var(--good)}.b1{color:var(--bad)}
+textarea{width:100%;height:150px;font-size:16px;margin-top:10px}
+b{font-weight:700}.c{text-align:center}
+#foot .msg{border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:17px;max-height:38vh;overflow:auto}
+.msg.g{background:var(--goodbg);color:var(--good)}.msg.b{background:var(--note);color:#4a3500}.msg .en{color:inherit;opacity:.85}
+.opts button:disabled{background:#f3f3f6;color:#8a8fa8;border-color:transparent;text-decoration:line-through}
+.opts button.r{border-color:var(--good);background:var(--goodbg);opacity:1;color:var(--ink);text-decoration:none}
+.opts small{color:var(--soft)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:9px;margin-top:6px}
+.chips button{min-height:54px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:22px}
+.chips button[aria-pressed=true]{border-color:var(--top);background:var(--top);color:#fff}.chips button.r{background:var(--good);border-color:var(--good);color:#fff}
+.keys.sp{grid-template-columns:repeat(auto-fit,minmax(40px,1fr))}.keys .v{background:#fff;border:1px solid var(--line)}
+.wd0{font-size:38px;font-weight:700;line-height:1.1;margin:2px 0 0}.wd0 span{font-size:24px;margin-left:12px}
+.enl{font-size:1.06em;line-height:1.6}
+.bx{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.bx>div{border:2px solid var(--top);border-radius:10px;min-width:66px;height:56px;padding:0 10px;display:flex;gap:6px;align-items:center;justify-content:center;background:#fff}
+.opts .bx{margin:2px 0;gap:6px}.opts .bx>div{min-width:44px;height:44px;padding:0 6px;gap:4px}
+s{display:inline-block;width:6px;height:32px;border-radius:3px;background:var(--mango)}s.r{width:15px;height:15px;border-radius:50%}.opts s{height:26px;width:5px}.opts s.r{width:10px;height:10px}.opts .bx:has(s.r){gap:5px}.opts .bx:has(s.r)>div{min-width:0;padding:0 4px;gap:2px}
+.rw{margin:12px 0}.rw>div{display:flex;align-items:center;gap:12px;margin:8px 0}.rw b{width:48px}.rw span{display:flex;gap:10px}.rw i{display:flex;gap:6px;border:2px solid var(--line);border-radius:10px;padding:9px}
+.tall{display:flex;gap:28px;align-items:flex-end;margin:12px 0 12px 10px}.tall div{text-align:center}.tall u{display:block;width:44px;border-radius:22px 22px 6px 6px;background:var(--top);margin:0 auto 4px}
+.fl{margin:10px 0 14px}.fl>div{display:flex;gap:10px;margin:8px 0;align-items:flex-start}.fl b{flex:none;width:44px;height:38px;line-height:38px;text-align:center;border-radius:10px;background:var(--ink);color:#fff}
+.fl span,.chs{display:flex;flex-wrap:wrap;gap:6px}.fl i,.chs i{font-style:normal;min-width:38px;height:38px;line-height:35px;text-align:center;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:0 5px}.fl .h,.chs .h{background:var(--mango);border-color:var(--mango);font-weight:700}
+.chs{margin:10px 0}.chs em{font-style:normal;align-self:center}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pairs span{background:var(--tint);border-radius:10px;padding:8px 14px;font-size:20px;white-space:nowrap}
+.lr>div{margin:10px 0}.lr small{font-size:14px;color:var(--soft)}.lr .chs{margin:4px 0}
+.abc,.two{display:flex;gap:10px;margin:12px 0}.abc>div,.two>div{flex:1;background:var(--tint);border-radius:12px;padding:10px 6px;text-align:center}.abc b{font-size:30px;line-height:1.1;display:block}.abc span{font-size:15px;line-height:1.35;display:block}.two b{display:block;font-size:21px}.two span{display:block}.two em{font-style:normal;font-size:30px;line-height:1.2}
+.sq{display:grid;gap:4px;justify-content:start;margin:12px 0;min-height:150px;align-content:start}.sq u{width:22px;height:22px;border-radius:5px;background:var(--top)}.sq u.x{background:var(--mango)}
+.found{min-height:42px}
+.story span{display:block;padding:2px 0;color:var(--soft)}.story .new{color:var(--ink);font-weight:600}
+.day{display:flex;width:100%;align-items:center;gap:14px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;min-height:66px;margin:9px 0;line-height:1.3}.day .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-weight:700}
+.day .tx{flex:1}.day .tx small{display:block;color:var(--soft);font-size:14px}.day.now{border-color:var(--top);box-shadow:inset 0 0 0 1px var(--top)}.day.now .n{background:var(--top);color:#fff}.day.done .n{background:var(--goodbg);color:var(--good)}.day:disabled{opacity:.6;cursor:default}
+.hr .tg{display:flex;gap:8px}.rv{background:var(--note);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4;margin:0 0 14px}.rv button{border:1px solid #cbb27a;background:#fff;border-radius:8px;min-height:40px;padding:0 12px;margin:6px 6px 0 0}
+body:not(.sh) .en{display:none}body:not(.sh) .show .en{display:block}
+.sgrid td,.sgrid th{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);font-size:16px}.sgrid{border-collapse:collapse;width:100%}
+@media(max-height:700px){.keys button{min-height:42px}.q{font-size:19px}main{padding-top:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.keys [data-k="⌫"]{grid-column:span 2}.keys.sp [data-k="⌫"]{grid-column:auto}
+.go .en{color:inherit}
+.hr button{white-space:nowrap}.hr>span:first-child{line-height:1.25}.go small,.opts .go small{color:inherit}.msg>div+div{margin-top:6px}
+</style></head><body><div id="wrap"><header id="hd"></header><main id="app"></main><div id="foot"></div></div><div id="pop" role="status" hidden></div>
+<script>
+'use strict';
+// Sends lesson answers to the results database. Can only add rows, never read them.
+// The key below is the publishable one and is meant to be public. Never put a secret key here.
+// Use:  const run = Results.start('w1d1');            // once per lesson start
+//       Results.add(run, 'q3', {ok:true, ans:'2y'});  // after each finished question (data under 4 KB)
+//       Results.waiting()                             // rows not yet saved online (0 = all saved)
+//       addEventListener('results', e => e.detail.waiting)   // fires whenever that number changes
+const Results = (() => {
+  const URL_ = 'https://dqerzytyyhhzoutiofee.supabase.co/rest/v1/answers';
+  const KEY = 'sb_publishable_DCSBb8lQ83ztra7sxkdi_Q_K91vG4IQ';
+  const QK = 'rq', UK = 'ru';
+  let mem = [], busy = false, again = false, wait = 0, timer;
+  const load = () => { try { return JSON.parse(localStorage.getItem(QK)) || [] } catch (e) { return mem } };
+  const save = q => { mem = q; try { localStorage.setItem(QK, JSON.stringify(q)) } catch (e) {} dispatchEvent(new CustomEvent('results', { detail: { waiting: q.length } })) };
+  const uuid = () => { const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+    return [...b].map((x, i) => ([4, 6, 8, 10].includes(i) ? '-' : '') + x.toString(16).padStart(2, '0')).join('') };
+  // ?u=code in the link says who is learning; remembered on the device. No code = "test".
+  let who = new URLSearchParams(location.search).get('u');
+  if (who && /^[a-z0-9]{1,16}$/.test(who)) { try { localStorage.setItem(UK, who) } catch (e) {} }
+  else { try { who = localStorage.getItem(UK) } catch (e) { who = null } who = who || 'test' }
+  const later = () => { clearTimeout(timer); wait = Math.min(wait ? wait * 2 : 5000, 300000); timer = setTimeout(flush, wait) };
+  async function flush() {
+    if (busy) { again = true; return } busy = true;
+    try {
+      for (let q; (q = load()).length;) {
+        const r = await fetch(URL_, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(q[0]) });
+        // 409 = already saved earlier. A 400 row can never be accepted, so it is dropped rather than blocking the rest.
+        if (!r.ok && r.status != 409 && r.status != 400) throw Error(r.status);
+        if (r.status == 400) { const t = await r.text(); if (t.includes('daily limit')) throw Error('limit'); console.warn('result refused', t) }
+        save(load().filter(x => x.id != q[0].id)); wait = 0;
+      }
+    } catch (e) { later() }
+    busy = false; if (again) { again = false; flush() }
+  }
+  addEventListener('online', flush);
+  document.addEventListener('visibilitychange', flush);
+  setTimeout(flush, 0);
+  return {
+    start(lesson) { const run = { lesson, run: uuid(), seq: 0 }; this.add(run, 'start'); return run },
+    add(run, item, data = {}) { save([...load(), { id: uuid(), learner: who, lesson: run.lesson, run: run.run, seq: run.seq++, item, data }]); flush() },
+    waiting: () => load().length, flush
+  };
+})();
+// ===== LESSON CONTENT =====
+// Text is [Chinese, English]. `math` goes in backticks; «English sentences» can be tapped for a translation.
+// o: choices, the RIGHT ONE FIRST (shuffled on screen): text, cause, hint. a: typed answer. w: known wrong answers {answer:[cause,hint]}.
+// p: two prompts, small then stronger. ex: explanation. z: a similar question after the answer had to be shown. sub: small steps opened instead.
+// one:1 = a recheck: one try, no prompts. wd: the English word being tested.
+// If a question or its choices change after someone has answered it, give it a NEW id, so old results still read correctly.
+const V=1;
+const C={
+ mix:'Mixes up factor and multiple',
+ small:'Thinks any smaller number is a factor',
+ rem:'Picks a number that leaves a remainder',
+ miss:'Does not find all of them',
+ tab:'Times table slip',
+ add:'Adds instead of multiplying',
+ op:'Uses the wrong operation',
+ lcm:'Gives a common multiple instead of the H.C.F.',
+ notbest:'Finds a common factor, but not the highest',
+ one:'Looks at only one of the two numbers',
+ all:'Reads “each” as “all”',
+ second:'Reads “twice” as “second” or just “two”',
+ then:'Mixes up “than” and “then”',
+ who:'Swaps who has more in a “than” sentence',
+ goods:'Reads “product” as goods, not as the result of multiplying',
+ frac:'Mixes up “factor” and “fraction”',
+ comp:'Does not know “simplify” yet',
+ word:'Mixes up two of the English words',
+ like:'Does not combine like terms correctly',
+ ask:'Misreads what the story is asking for',
+ story:'Misreads what happens in the story',
+ why:'Gives a reason that does not explain it',
+ spell:'Spelling'};
+const SK=[['tb','Times tables and dividing'],['fm','Factors and multiples'],['hcf','H.C.F.'],['w1','Words: each, twice, than'],['w2','Words: factor, product, simplify'],['rd','Reading a story'],['ren','Turning words into math']];
+
+// ---- pictures
+const pens=(n,c='')=>('<s class="'+c+'"></s>').repeat(n);
+const BX=(l,alt,c)=>'<div class="bx" role="img" aria-label="'+alt+'">'+l.map(n=>'<div>'+pens(n,c)+'</div>').join('')+'</div>';
+const ROW=(l)=>'<div class="rw">'+l.map(([name,g])=>'<div><b>'+name+'</b><span>'+g.map(n=>'<i>'+pens(n,'r')+'</i>').join('')+'</span></div>').join('')+'</div>';
+const TALL=l=>'<div class="tall">'+l.map(([n,h])=>'<div><u style="height:'+h+'px"></u><b>'+n+'</b></div>').join('')+'</div>';
+const LIST=(a,b,hi=[])=>'<div class="fl">'+[a,b].map(n=>'<div><b>'+n+'</b><span>'+fac(n).map(x=>'<i'+(hi.includes(x)?' class="h"':'')+'>'+x+'</i>').join('')+'</span></div>').join('')+'</div>';
+const CH=(l,hi=[],end='')=>'<div class="chs">'+l.map(x=>'<i'+(hi.includes(x)?' class="h"':'')+'>'+x+'</i>').join('')+end+'</div>';
+const fac=n=>Array.from({length:n},(_,i)=>i+1).filter(x=>n%x==0);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+
+// ---- question makers
+const facs=(n,g,x={})=>({sk:'fm',pick:['f',n],g,q:['點選 `'+n+'` 的**所有**因數。','Tap **all** the factors of `'+n+'`.'],ex:['`'+n+'` 的因數：'+fac(n).join('、')+'。','Factors of `'+n+'`: '+fac(n).join(', ')+'.'],...x});
+const both=(a,b,x={})=>({sk:'hcf',pick:['c',a,b],g:[...new Set([...fac(a),...fac(b)])].sort((x,y)=>x-y),pic:LIST(a,b),q:['哪些數在**兩行**都有？全部選出來。','Which numbers are in **both** rows? Tap them all.'],ex:['`'+a+'` 和 `'+b+'` 的公因數：'+fac(gcd(a,b)).join('、')+'。','Common factors of `'+a+'` and `'+b+'`: '+fac(gcd(a,b)).join(', ')+'.'],...x});
+const grid=n=>{const s=new Set(fac(n));for(const x of [3,4,5,7,8,9])if(x<n)s.add(x);s.add(2*n);return[...s].sort((a,b)=>a-b)};
+const hcfW=(a,b)=>{const h=gcd(a,b),w={};for(const f of fac(h))if(f!=h)w[f]=['notbest',['`'+f+'` 是公因數，但還有更大的。','`'+f+'` is a common factor, but there is a bigger one.']];
+ for(const n of [a,b])if(n!=h)w[n]=['one',['`'+n+'` 能整除 `'+(n==a?b:a)+'` 嗎？兩個數都要除得盡。','Does `'+n+'` divide `'+(n==a?b:a)+'` exactly? It has to divide both.']];
+ const big=['lcm',['這個數比 `'+Math.min(a,b)+'` 大。因數可以比原本的數大嗎？','That is bigger than `'+Math.min(a,b)+'`. Can a factor be bigger than the number?']];
+ for(let k=1;k<=6;k++)for(const n of [a,b])if(!w[n*k]&&n*k!=h)w[n*k]=big;return w};
+const hcf=(a,b,x={})=>({sk:'hcf',q:['`'+a+'` 和 `'+b+'` 的 H.C.F. 是多少？','What is the H.C.F. of `'+a+'` and `'+b+'`?'],a:String(gcd(a,b)),w:hcfW(a,b),
+ p:[['想一想 H.C.F. 三個字母：**最大**的、**公**有的、**因數**。可以先在紙上寫出兩個數的因數。','Think of the three letters: **highest**, **common**, **factor**. Try writing both lists of factors on paper.'],['先寫 `'+a+'` 的因數，再看看哪些也能整除 `'+b+'`，選最大的一個。','Write the factors of `'+a+'`, see which also divide `'+b+'`, then take the biggest.']],
+ ex:['公因數有 '+fac(gcd(a,b)).join('、')+'，最大的是 `'+gcd(a,b)+'`。','The common factors are '+fac(gcd(a,b)).join(', ')+'. The highest is `'+gcd(a,b)+'`.'],
+ sub:[facs(a,grid(a),{q:['第 1 步：點選 `'+a+'` 的所有因數。','Step 1: tap all the factors of `'+a+'`.']}),facs(b,grid(b),{q:['第 2 步：點選 `'+b+'` 的所有因數。','Step 2: tap all the factors of `'+b+'`.']}),both(a,b,{q:['第 3 步：哪些數在兩行都有？','Step 3: which numbers are in both rows?']}),
+  {sk:'hcf',pic:LIST(a,b,fac(gcd(a,b))),q:['第 4 步：公因數已標出。最大的是哪一個？','Step 4: the common factors are marked. Which is the biggest?'],a:String(gcd(a,b)),w:{},p:[['看看有顏色的數字。','Look at the coloured numbers.'],['在有顏色的數字中，選最右的一個。','Of the coloured numbers, take the one furthest right.']],ex:['最大的公因數是 `'+gcd(a,b)+'`。','The highest common factor is `'+gcd(a,b)+'`.']}],...x});
+
+const no={
+ mixF:n=>['這個數比 `'+n+'` 大，是它的倍數。因數要能整除 `'+n+'`。','That is bigger than `'+n+'`: it is a multiple. A factor has to divide `'+n+'`.'],
+ mixM:n=>['這是 `'+n+'` 的因數。倍數是 `'+n+'` 乘出來的數。','That is a factor of `'+n+'`. Multiples are what you get by multiplying `'+n+'`.'],
+ rem:(n,x)=>['`'+n+'÷'+x+'` 有餘數，除不盡。','`'+n+'÷'+x+'` leaves a remainder.']};
+
+// ---- the questions
+const Q={
+// ===== Day 1: factors and multiples =====
+'1w1':{sk:'tb',q:['`4×8` 是多少？','What is `4×8`?'],a:'32',w:{'24':['tab',['`24` 是 `3×8`。再多一個 8 是多少？','`24` is `3×8`. What is one more 8?']],'36':['tab',['`36` 是 `4×9`。少一個 4 是多少？','`36` is `4×9`. What is one 4 less?']],'28':['tab',['`28` 是 `4×7`。再多一個 4 是多少？','`28` is `4×7`. What is one more 4?']],'12':['add',['你用了加法。這裏是 4 個 8。','That is adding. This is 4 lots of 8.']]},p:[['`2×8 = 16`。再加倍呢？','`2×8 = 16`. Now double it.'],['`16+16` 是多少？','What is `16+16`?']],ex:['`4×8 = 32`','`4×8 = 32`'],z:{q:['`3×8` 是多少？','What is `3×8`?'],a:'24',ex:['`3×8 = 24`','`3×8 = 24`']}},
+'1w2':{sk:'tb',q:['`24÷6` 是多少？','What is `24÷6`?'],a:'4',w:{'18':['op',['你用了減法。這裏是除。','That is subtracting. This is dividing.']]},p:[['6 乘多少是 24？','6 times what is 24?'],['`6×3 = 18`。再多一個 6 呢？','`6×3 = 18`. And one more 6?']],ex:['`6×4 = 24`，所以 `24÷6 = 4`。','`6×4 = 24`, so `24÷6 = 4`.'],z:{q:['`30÷6` 是多少？','What is `30÷6`?'],a:'5',ex:['`6×5 = 30`','`6×5 = 30`']}},
+'1w3':{sk:'tb',q:['哪一條**除得盡**（沒有餘數）？','Which one divides **exactly** (no remainder)?'],o:[['`20÷5`'],['`20÷6`','rem',['`6×3 = 18`，還剩 2。','`6×3 = 18`, with 2 left over.']],['`20÷3`','rem',['`3×6 = 18`，還剩 2。','`3×6 = 18`, with 2 left over.']]],p:[['想想乘數表：哪一個數的乘數表有 20？','Think of the times tables. Which one has 20 in it?'],['`5×4` 是多少？','What is `5×4`?']],ex:['`5×4 = 20`，剛好分完。','`5×4 = 20`, with nothing left over.'],z:{q:['哪一條除得盡？','Which one divides exactly?'],o:[['`18÷6`'],['`18÷5`'],['`18÷4`']],ex:['`6×3 = 18`','`6×3 = 18`']}},
+'1t1':{t:'rows',h:['把 12 個方格排成長方形','Arrange 12 squares in a rectangle'],b:['選每行放多少個。哪些數字**剛好排完**，沒有剩下？試最少 4 個數。','Choose how many go in each row. Which numbers **use them all up**? Try at least 4.']},
+'1t2':{t:'show',h:['因數（factor）','Factor'],b:['剛好排完的數，就是 12 的**因數**。因數能**整除** 12，沒有餘數。','The numbers that fit exactly are the **factors** of 12. A factor **divides** 12 with nothing left over.'],pic:'<div class="pairs"><span>1 × 12</span><span>2 × 6</span><span>3 × 4</span></div>',b2:['因數是一對一對的。12 的因數是 1、2、3、4、6、12。','Factors come in pairs. The factors of 12 are 1, 2, 3, 4, 6, 12.']},
+'1a1':{sk:'fm',q:['`5` 是 `12` 的因數嗎？','Is `5` a factor of `12`?'],o:[[['不是，因為 `12÷5` 有餘數','No, because `12÷5` leaves a remainder']],[['是，因為 5 比 12 小','Yes, because 5 is less than 12'],'small',['比 12 小還不夠，還要剛好除得盡。','Being less than 12 is not enough. It has to divide exactly.']],[['不是，因為 5 是單數','No, because 5 is odd'],'why',['3 也是單數，但 3 是 12 的因數。','3 is odd too, but 3 is a factor of 12.']]],p:[['想想剛才的方格：每行 5 個，剛好排完嗎？','Think of the squares: with 5 in each row, did they all fit?'],['`5×2 = 10`，還剩 2 個。','`5×2 = 10`, with 2 left over.']],ex:['`12÷5` 剩下 2，所以 5 不是 12 的因數。','`12÷5` leaves 2, so 5 is not a factor of 12.'],z:{q:['`4` 是 `10` 的因數嗎？','Is `4` a factor of `10`?'],o:[[['不是，有餘數','No, there is a remainder']],[['是，因為 4 比 10 小','Yes, because 4 is less than 10']]],ex:['`10÷4` 剩下 2，所以不是。','`10÷4` leaves 2, so it is not.']}},
+'1a2':{sk:'fm',q:['哪一個是 `10` 的因數？','Which one is a factor of `10`?'],o:[['`5`'],['`20`','mix',no.mixF(10)],['`4`','rem',no.rem(10,4)]],p:[['因數要能整除 10。逐個試試。','A factor has to divide 10 exactly. Try each one.'],['`10÷5`、`10÷20`、`10÷4`，哪一條除得盡？','`10÷5`, `10÷20`, `10÷4`: which one works out exactly?']],ex:['`10÷5 = 2`，除得盡。','`10÷5 = 2`, exactly.'],z:{q:['哪一個是 `14` 的因數？','Which one is a factor of `14`?'],o:[['`7`'],['`28`'],['`4`']],ex:['`14÷7 = 2`，除得盡。','`14÷7 = 2`, exactly.']}},
+'1a3':{sk:'fm',q:['3 是 18 的因數。它的另一半是甚麼？ `18 = 3×?`','3 is a factor of 18. What is its partner? `18 = 3×?`'],a:'6',w:{'15':['op',['不是減。3 乘多少是 18？','Not subtracting. 3 times what is 18?']]},p:[['數一數：3、6、9⋯⋯ 數到 18 要多少個 3？','Count in 3s: 3, 6, 9… How many 3s reach 18?'],['`3×5 = 15`。再多一個 3 呢？','`3×5 = 15`. And one more 3?']],ex:['`3×6 = 18`，所以 3 和 6 都是 18 的因數。','`3×6 = 18`, so 3 and 6 are both factors of 18.'],z:{q:['`20 = 4×?`','`20 = 4×?`'],a:'5',ex:['`4×5 = 20`','`4×5 = 20`']}},
+'1a4':facs(18,[1,2,3,4,5,6,8,9,12,18,36]),
+'1t3':{t:'show',h:['倍數（multiple）','Multiple'],b:['6 的**倍數**，就是 6 的乘數表：','The **multiples** of 6 are the 6 times table:'],pic:CH([6,12,18,24,30,36],[],'<em>⋯⋯</em>'),b2:['倍數越來越大，沒有盡頭。','Multiples keep getting bigger and never end.']},
+'1b1':{sk:'fm',q:['哪一個是 `6` 的倍數？','Which one is a multiple of `6`?'],o:[['`24`'],['`3`','mix',no.mixM(6)],['`16`','rem',['6 的乘數表：6、12、18⋯⋯ 有沒有 16？','The 6 times table: 6, 12, 18… Is 16 in it?']]],p:[['由 6 開始，每次加 6。','Start at 6 and keep adding 6.'],['6、12、18，下一個是甚麼？','6, 12, 18, and next?']],ex:['`6×4 = 24`，所以 24 是 6 的倍數。','`6×4 = 24`, so 24 is a multiple of 6.'],z:{q:['哪一個是 `7` 的倍數？','Which one is a multiple of `7`?'],o:[['`21`'],['`1`'],['`17`']],ex:['`7×3 = 21`','`7×3 = 21`']}},
+'1b2':{sk:'fm',pick:['m',4],g:[1,2,4,8,10,12,14,20,22,28],q:['點選 `4` 的**所有**倍數。','Tap **all** the multiples of `4`.'],ex:['這裏 4 的倍數：4、8、12、20、28。','The multiples of 4 here: 4, 8, 12, 20, 28.']},
+'1t4':{t:'show',h:['怎樣分辨？','How do you tell them apart?'],b:['看看 18 的左右兩邊：','Look on either side of 18:'],pic:'<div class="lr"><div><small>因數 factors</small>'+CH([1,2,3,6,9])+'</div><div><small>這個數</small>'+CH([18],[18])+'</div><div><small>倍數 multiples</small>'+CH([36,54,72],[],'<em>⋯⋯</em>')+'</div></div>',b2:['**因**數不會比 18 大。**倍**數不會比 18 小。18 自己兩樣都是。','A factor is never bigger than 18. A multiple is never smaller than 18. And 18 is both.']},
+'1c1':{sk:'fm',q:['`36` 是 `18` 的甚麼？','What is `36` to `18`?'],o:[[['倍數','A multiple']],[['因數','A factor'],'mix',['36 比 18 大。因數不會比原本的數大。','36 is bigger than 18. A factor is never bigger.']],[['兩樣都不是','Neither'],'why',['試試 `18×2`。','Try `18×2`.']]],p:[['36 比 18 大還是小？','Is 36 bigger or smaller than 18?'],['`18×2 = 36`。乘出來的數叫甚麼？','`18×2 = 36`. What do we call a number you get by multiplying?']],ex:['`18×2 = 36`，所以 36 是 18 的倍數。','`18×2 = 36`, so 36 is a multiple of 18.'],z:{q:['`30` 是 `10` 的甚麼？','What is `30` to `10`?'],o:[[['倍數','A multiple']],[['因數','A factor']]],ex:['`10×3 = 30`，是倍數。','`10×3 = 30`, a multiple.']}},
+'1c2':{sk:'fm',q:['`9` 是 `18` 的甚麼？','What is `9` to `18`?'],o:[[['因數','A factor']],[['倍數','A multiple'],'mix',['9 比 18 小。倍數不會比原本的數小。','9 is smaller than 18. A multiple is never smaller.']],[['兩樣都不是','Neither'],'why',['試試 `18÷9`。','Try `18÷9`.']]],p:[['9 比 18 大還是小？','Is 9 bigger or smaller than 18?'],['`18÷9` 除得盡嗎？','Does `18÷9` work out exactly?']],ex:['`18÷9 = 2`，除得盡，所以 9 是因數。','`18÷9 = 2`, exactly, so 9 is a factor.'],z:{q:['`8` 是 `24` 的甚麼？','What is `8` to `24`?'],o:[[['因數','A factor']],[['倍數','A multiple']]],ex:['`24÷8 = 3`，是因數。','`24÷8 = 3`, a factor.']}},
+'1c3':{sk:'fm',q:['哪一個是 `20` 的因數？','Which one is a factor of `20`?'],o:[['`10`'],['`40`','mix',no.mixF(20)],['`8`','rem',no.rem(20,8)],['`60`','mix',no.mixF(20)]],p:[['因數不會比 20 大。','A factor is never bigger than 20.'],['剩下的數，哪一個能整除 20？','Of the ones left, which divides 20 exactly?']],ex:['`20÷10 = 2`，除得盡。','`20÷10 = 2`, exactly.'],z:{q:['哪一個是 `16` 的因數？','Which one is a factor of `16`?'],o:[['`4`'],['`32`'],['`6`']],ex:['`16÷4 = 4`','`16÷4 = 4`']}},
+'1c4':{sk:'fm',q:['哪一個是 `5` 的倍數？','Which one is a multiple of `5`?'],o:[['`35`'],['`1`','mix',no.mixM(5)],['`12`','rem',['5 的倍數，個位是 0 或 5。','Multiples of 5 end in 0 or 5.']]],p:[['想想 5 的乘數表。','Think of the 5 times table.'],['5、10、15、20⋯⋯ 個位是甚麼？','5, 10, 15, 20… What is the last digit?']],ex:['`5×7 = 35`','`5×7 = 35`'],z:{q:['哪一個是 `8` 的倍數？','Which one is a multiple of `8`?'],o:[['`40`'],['`4`'],['`18`']],ex:['`8×5 = 40`','`8×5 = 40`']}},
+'1c5':{sk:'fm',q:['選出對的一句。','Pick the true sentence.'],o:[[['5 是 20 的因數，20 是 5 的倍數','5 is a factor of 20, and 20 is a multiple of 5']],[['5 是 20 的倍數，20 是 5 的因數','5 is a multiple of 20, and 20 is a factor of 5'],'mix',['剛好相反了。小的能整除大的，小的叫甚麼？','That is the wrong way round. The small one divides the big one. What is it called?']],[['5 和 20 都是對方的因數','5 and 20 are factors of each other'],'mix',['20 能整除 5 嗎？','Does 20 divide 5 exactly?']]],p:[['`5×4 = 20`。哪個數能整除另一個？','`5×4 = 20`. Which number divides the other?'],['`20÷5 = 4`，所以 5 是 20 的⋯⋯','`20÷5 = 4`, so 5 is a … of 20.']],ex:['`5×4 = 20`：5 是因數，20 是倍數。','`5×4 = 20`: 5 is the factor, 20 is the multiple.'],z:{q:['`3×7 = 21`。哪一句對？','`3×7 = 21`. Which is true?'],o:[[['7 是 21 的因數','7 is a factor of 21']],[['7 是 21 的倍數','7 is a multiple of 21']]],ex:['7 能整除 21，所以是因數。','7 divides 21, so it is a factor.']}},
+'1c6':facs(24,[1,2,3,4,5,6,7,8,9,12,16,24,48]),
+'1d1':{sk:'fm',q:['有 24 個蛋糕，每盒放一樣多，不可以有剩下。每盒**不可以**放多少個？','24 cakes go into boxes, the same number in each, with none left over. Which number **can’t** go in each box?'],o:[['`9`'],['`8`','op',['`24÷8 = 3`，剛好 3 盒，可以。','`24÷8 = 3`: exactly 3 boxes, so 8 works.']],['`6`','op',['`24÷6 = 4`，剛好 4 盒，可以。','`24÷6 = 4`: exactly 4 boxes, so 6 works.']],['`12`','op',['`24÷12 = 2`，剛好 2 盒，可以。','`24÷12 = 2`: exactly 2 boxes, so 12 works.']]],p:[['沒有剩下，即是除得盡。哪些數是 24 的因數？','None left over means it divides exactly. Which are factors of 24?'],['試試 `24÷9`。','Try `24÷9`.']],ex:['`24÷9` 剩下 6。9 不是 24 的因數。','`24÷9` leaves 6, so 9 is not a factor of 24.']},
+'1d2':{sk:'fm',q:['為甚麼 `36` **不是** `18` 的因數？','Why is `36` **not** a factor of `18`?'],o:[[['因為 36 不能整除 18，它比 18 大','Because 36 does not divide 18; it is bigger than 18']],[['因為 36 是雙數','Because 36 is even'],'why',['2 也是雙數，但 2 是 18 的因數。','2 is even too, but 2 is a factor of 18.']],[['因為 36 和 18 沒有關係','Because 36 and 18 are unrelated'],'why',['`18×2 = 36`，其實有關係。','`18×2 = 36`, so they are related.']]],p:[['因數要做到甚麼？','What does a factor have to do?'],['因數要能整除 18。36 可以嗎？','A factor has to divide 18. Can 36 do that?']],ex:['因數能整除這個數，所以不會比它大。','A factor divides the number, so it is never bigger.']},
+'1d3':{sk:'fm',q:['寫出 `7` 的一個倍數，要在 30 和 40 之間。','Write a multiple of `7` between 30 and 40.'],a:'35',w:{'28':['tab',['28 是 7 的倍數，但比 30 小。下一個呢？','28 is a multiple of 7, but less than 30. What is next?']]},p:[['7 的乘數表：7、14、21⋯⋯ 繼續數。','The 7 times table: 7, 14, 21… Keep going.'],['`7×4 = 28`。再加 7 呢？','`7×4 = 28`. Add one more 7.']],ex:['`7×5 = 35`','`7×5 = 35`'],z:{q:['寫出 `9` 的一個倍數，要在 20 和 30 之間。','Write a multiple of `9` between 20 and 30.'],a:'27',ex:['`9×3 = 27`','`9×3 = 27`']}},
+
+// ===== Day 2: each, twice, than =====
+'2r1':{sk:'fm',q:['哪一個是 `16` 的因數？','Which one is a factor of `16`?'],o:[['`8`'],['`32`','mix',no.mixF(16)],['`6`','rem',no.rem(16,6)]],p:[['昨天的方格：因數要剛好排完。','Yesterday’s squares: a factor uses them all up.'],['因數不會比 16 大，還要能整除 16。','A factor is never bigger than 16, and it divides 16.']],ex:['`16÷8 = 2`，除得盡。','`16÷8 = 2`, exactly.'],z:{q:['哪一個是 `15` 的因數？','Which one is a factor of `15`?'],o:[['`3`'],['`30`'],['`4`']],ex:['`15÷3 = 5`','`15÷3 = 5`']}},
+'2r2':{sk:'fm',q:['哪一個是 `9` 的倍數？','Which one is a multiple of `9`?'],o:[['`27`'],['`3`','mix',no.mixM(9)],['`19`','rem',['9、18、27⋯⋯ 有沒有 19？','9, 18, 27… Is 19 there?']]],p:[['倍數就是乘數表上的數。','Multiples are the numbers in the times table.'],['由 9 開始，每次加 9。','Start at 9 and keep adding 9.']],ex:['`9×3 = 27`','`9×3 = 27`'],z:{q:['哪一個是 `4` 的倍數？','Which one is a multiple of `4`?'],o:[['`32`'],['`2`'],['`18`']],ex:['`4×8 = 32`','`4×8 = 32`']}},
+'2r3':facs(16,[1,2,3,4,6,8,10,16,32]),
+'2t1':{t:'show',word:'each',h:['每一（個）','every single one'],b:['«There are 3 pens in each box.» 每一盒都有 3 枝筆。','«There are 3 pens in each box.» Every box has 3 pens.'],pic:BX([3,3,3],'3 boxes with 3 pens in every box'),b2:['**each** 是**逐個**說：這盒 3 枝、那盒 3 枝。它**不是**「所有」。所有的筆是 9 枝。','**each** talks about them **one at a time**. It does **not** mean “all”. All the pens together make 9.']},
+'2a1':{sk:'w1',wd:'each',q:['哪一幅圖是「«There are 4 pens in each box.»」？','Which picture shows “«There are 4 pens in each box.»”?'],o:[[BX([4,4,4],'4 pens in every box')],[BX([1,1,2],'4 pens in total'),'all',['這幅圖**一共**才有 4 枝。each 是每一盒。','Here there are only 4 pens **in total**. “Each” means every box.']],[BX([4,0,0],'4 pens in one box only'),'all',['只有一盒有 4 枝。其他盒呢？','Only one box has 4. What about the others?']]],raw:1,p:[['逐盒看：第一盒有多少？第二盒呢？','Look box by box. How many in the first? The second?'],['每一盒都要有 4 枝。','Every box needs 4 pens.']],ex:['each box ＝ 每一盒，所以每盒都有 4 枝。','each box = every box, so they all have 4.'],z:{q:['有 2 個袋，«There are 3 sweets in each bag.» 哪一句對？','There are 2 bags. «There are 3 sweets in each bag.» Which is true?'],o:[[['每袋 3 粒','3 in every bag']],[['兩袋加起來 3 粒','3 in both bags together']]],ex:['each bag ＝ 每一袋','each bag = every bag']}},
+'2a2':{sk:'ren',wd:'each',q:['有 3 個小朋友。«Each child has 2 sweets.» 他們**一共**有多少粒糖？','There are 3 children. «Each child has 2 sweets.» How many sweets **altogether**?'],a:'6',w:{'2':['all',['2 粒只是一個小朋友的。有 3 個小朋友。','2 is for one child only. There are 3 children.']],'5':['add',['每人 2 粒，有 3 人。是 3 個 2。','2 for every child, 3 children: that is 3 lots of 2.']]},p:[['畫出 3 個小朋友，每人手上有 2 粒。','Draw 3 children with 2 sweets in every hand.'],['`2+2+2` 是多少？','What is `2+2+2`?']],ex:['每人 2 粒，3 人：`3×2 = 6`。','2 for every child, 3 children: `3×2 = 6`.'],z:{q:['有 4 個盒。«There are 5 pens in each box.» 一共有多少枝？','There are 4 boxes. «There are 5 pens in each box.» How many altogether?'],a:'20',ex:['`4×5 = 20`','`4×5 = 20`']}},
+'2t2':{t:'show',word:'twice',h:['兩倍','two times as much'],b:['«Ben has 3 apples. Amy has twice as many.» Amy 的蘋果是 Ben 的**兩倍**。','«Ben has 3 apples. Amy has twice as many.» Amy has **two times** as many as Ben.'],pic:ROW([['Ben',[3]],['Amy',[3,3]]]),b2:['twice ＝ `×2`。「第二」是 second，不是 twice。','twice = `×2`. 第二 is “second”, which is a different word.']},
+'2b1':{sk:'ren',wd:'twice',q:['«Tom has 4 pens. Amy has twice as many.» Amy 有多少枝筆？','«Tom has 4 pens. Amy has twice as many.» How many pens does Amy have?'],a:'8',w:{'6':['second',['你加了 2。twice 是兩倍，即是 `×2`。','You added 2. “Twice” means two times, `×2`.']],'2':['second',['twice 不是「2 枝」。是 Tom 的兩倍。','“Twice” is not “2 pens”. It is two times Tom’s.']],'4':['second',['4 枝是 Tom 的。Amy 有兩倍。','4 is Tom’s. Amy has two times that.']]},p:[['想想那幅圖：Amy 有兩行，每行和 Ben 一樣多。','Think of the picture: Amy had two groups the same as Ben’s.'],['兩個 4 是多少？','How much is two 4s?']],ex:['`2×4 = 8`','`2×4 = 8`'],z:{q:['«Ben has 5 books. Lily has twice as many.» Lily 有多少本？','«Ben has 5 books. Lily has twice as many.» How many does Lily have?'],a:'10',ex:['`2×5 = 10`','`2×5 = 10`']}},
+'2t3':{t:'show',word:'than',h:['比','compared with'],b:['«Amy is taller than Ben.» Amy **比** Ben 高。','«Amy is taller than Ben.» Amy is the tall one.'],pic:TALL([['Amy',92],['Ben',62]]),b2:['th**a**n ＝ 比。th**e**n ＝ 然後。只差一個字母，要看清楚。','th**a**n compares two things. th**e**n means what happens next. Only one letter is different, so look closely.']},
+'2c1':{sk:'w1',wd:'than',q:['«Ben is taller than Amy.» 誰較高？','«Ben is taller than Amy.» Who is taller?'],o:[['Ben'],['Amy','who',['逐個字換成中文：Ben／較高／比／Amy。','Swap it word by word: Ben / taller / compared with / Amy.']],[['一樣高','The same'],'who',['than 是比較，兩人不一樣高。','“Than” compares them, so they are not the same.']]],p:[['than ＝ 比。把整句說成中文。','“Than” compares two people. Say the whole sentence in Chinese.'],['Ben 比 Amy 高。','Ben, compared with Amy, is tall.']],ex:['Ben 比 Amy 高。','Ben is the taller one.'],z:{q:['«Tom is older than Lily.» 誰年紀較大？','«Tom is older than Lily.» Who is older?'],o:[['Tom'],['Lily']],ex:['Tom 比 Lily 大。','Tom is older.']}},
+'2c2':{sk:'w1',wd:'than',q:['«Lily has more pens than Jack.» 誰的筆較**少**？','«Lily has more pens than Jack.» Who has **fewer**?'],o:[['Jack'],['Lily','who',['Lily 的筆比 Jack 多。那誰較少？','Lily has more than Jack. So who has fewer?']],[['一樣多','The same'],'who',['more than 是「比⋯⋯多」，所以不一樣多。','“More than” means they are not the same.']]],p:[['先說成中文：Lily 的筆比 Jack⋯⋯','Say it in Chinese first: Lily’s pens, compared with Jack’s…'],['Lily 較多，所以另一個人較少。','Lily has more, so the other one has fewer.']],ex:['Lily 比 Jack 多，所以 Jack 較少。','Lily has more, so Jack has fewer.'],z:{q:['«Amy has more books than Tom.» 誰的書較多？','«Amy has more books than Tom.» Who has more?'],o:[['Amy'],['Tom']],ex:['Amy 比 Tom 多。','Amy has more.']}},
+'2d1':{sk:'w1',wd:'each',q:['「«3 pens in each box»」的 **each** 是甚麼意思？','What does **each** mean in “«3 pens in each box»”?'],o:[['每一（個）'],['所有','all',['「所有」是 all。each 是逐個說。','所有 is “all”. “Each” goes one at a time.']],['其中一個','all',['不只是一個。每個都是。','Not just one of them. Every one.']],['比','word',['「比」是 than。','比 is “than”.']]],p:[['想想 3 個盒的圖。','Think of the picture with 3 boxes.'],['這盒 3 枝、那盒 3 枝、另一盒也是 3 枝。','3 in this box, 3 in that box, 3 in the other one too.']],ex:['each ＝ 每一（個）','each = 每一（個）'],z:{q:['「每個小朋友」的英文是哪一個？','Which one means 每個小朋友?'],o:[['each child'],['all children']],ex:['each child ＝ 每個小朋友','each child = 每個小朋友']}},
+'2d2':{sk:'w1',wd:'than',q:['「比」的英文是哪一個？','Which word means 比?'],o:[['than'],['then','then',['then 是「然後」。看清楚中間的字母。','“Then” means 然後. Look at the middle letter.']],['twice','word',['twice 是兩倍。','“Twice” means two times.']],['each','word',['each 是每一個。','“Each” means every one.']]],p:[['想想：«taller ___ Ben»','Think: «taller ___ Ben»'],['有兩個字很相似。「比」的中間是 a。','Two of them look alike. The one for 比 has an “a”.']],ex:['than ＝ 比','than = 比'],z:{q:['「然後」的英文是哪一個？','Which word means 然後?'],o:[['then'],['than']],ex:['then ＝ 然後，than ＝ 比','then = 然後, than = 比']}},
+'2d3':{sk:'w1',wd:'twice',q:['「兩倍」的英文是哪一個？','Which word means 兩倍?'],o:[['twice'],['second','second',['second 是「第二」。','“Second” means 第二.']],['two','second',['two 只是數字 2。','“Two” is just the number 2.']],['than','word',['than 是「比」。','“Than” means 比.']]],p:[['想想：Amy 的蘋果是 Ben 的兩倍。','Think of Amy’s apples and Ben’s.'],['這個字由 tw 開始，有 5 個字母。','It starts with “tw” and has 5 letters.']],ex:['twice ＝ 兩倍','twice = 兩倍'],z:{q:['「第二」的英文是哪一個？','Which word means 第二?'],o:[['second'],['twice']],ex:['second ＝ 第二，twice ＝ 兩倍','second = 第二, twice = 兩倍']}},
+'2d4':{sk:'w1',wd:'twice',q:['「«twice as many»」是甚麼意思？','What does “«twice as many»” mean?'],o:[['多一倍，即是兩倍'],['第二多','second',['「第二」是 second。','第二 is “second”.']],['多 2 個','second',['不是加 2，是乘 2。','Not plus 2, but times 2.']],['一半','word',['剛好相反。一半是除以 2。','The opposite. Half is dividing by 2.']]],p:[['Ben 有 3 個，Amy 有 6 個。6 是 3 的⋯⋯','Ben has 3, Amy has 6. 6 is … of 3.'],['twice ＝ `×2`','twice = `×2`']],ex:['twice as many ＝ 兩倍','twice as many = two times as many'],z:{q:['10 的 twice 是多少？','What is twice 10?'],o:[['`20`'],['`12`'],['`5`']],ex:['`2×10 = 20`','`2×10 = 20`']}},
+'2e1':{sk:'w1',wd:'each',q:['選一個字填空：«There are 5 pens in ___ bag.»（每袋有 5 枝筆。）','Fill the gap: «There are 5 pens in ___ bag.» (Every bag has 5 pens.)'],o:[['each'],['than','word',['than 是「比」。這裏沒有比較。','“Than” compares. Nothing is compared here.']],['twice','word',['twice 是「兩倍」。','“Twice” means two times.']]],p:[['中文是「**每**袋」。','The Chinese says **每**袋.'],['「每一個」是哪個字？','Which word means 每一個?']],ex:['in each bag ＝ 在每一袋裏','in each bag = 在每一袋裏']},
+'2e2':{sk:'w1',wd:'than',q:['選一個字填空：«Amy is older ___ Tom.»（Amy 比 Tom 大。）','Fill the gap: «Amy is older ___ Tom.» (Amy 比 Tom 大。)'],o:[['than'],['then','then',['then 是「然後」。這裏要「比」。','“Then” means 然後. Here we need 比.']],['each','word',['each 是「每一個」。','“Each” means every one.']]],p:[['中文有「比」字。','The Chinese has 比 in it.'],['th_n：中間是 a 還是 e？','th_n: is the middle letter a or e?']],ex:['older than Tom ＝ 比 Tom 大','older than Tom = 比 Tom 大']},
+'2e3':{sk:'w1',wd:'twice',q:['選一個字填空：«Ben has 2 pens. Lily has 4 pens. Lily has ___ as many.»','Fill the gap: «Ben has 2 pens. Lily has 4 pens. Lily has ___ as many.»'],o:[['twice'],['second','second',['second 是「第二」。','“Second” means 第二.']],['than','word',['than 是「比」。','“Than” means 比.']]],p:[['2 和 4，是多少倍？','From 2 to 4 is how many times?'],['`2×2 = 4`。「兩倍」是哪個字？','`2×2 = 4`. Which word means 兩倍?']],ex:['4 是 2 的兩倍：twice as many。','4 is two times 2: twice as many.']},
+'2e4':{sk:'w1',wd:'each',q:['「每袋有 6 個橙」是哪一句？','Which sentence means 每袋有 6 個橙?'],o:[['«There are 6 oranges in each bag.»'],['«There are 6 oranges altogether.»','all',['altogether 是一共。','“Altogether” means the total.']],['«There are 6 bags.»','story',['這句說有 6 個袋。','This one says there are 6 bags.']]],p:[['找「每一個」的英文字。','Look for the English word for 每一個.'],['in each bag ＝ 在每一袋裏','in each bag = 在每一袋裏']],ex:['in each bag ＝ 每袋','in each bag = in every bag']},
+'2f1':{sk:'w1',wd:'than',spell:'aehnt',q:['用字母拼出「比」：«Amy is taller ___ Ben.»','Spell the word for 比: «Amy is taller ___ Ben.»'],a:'than',w:{then:['then',['then 是「然後」。改一個字母就對了。','“Then” means 然後. Change one letter.']]},p:[['由 th 開始。','It starts with “th”.'],['th_n：中間是 a 還是 e？','th_n: a or e in the middle?']],ex:['than ＝ 比','than = 比']},
+'2f2':{sk:'w1',wd:'each',spell:'acehl',q:['用字母拼出「每一個」：«3 pens in ___ box»','Spell the word for 每一個: «3 pens in ___ box»'],a:'each',w:{all:['all',['all 是「所有」。','“All” means 所有.']]},p:[['由 ea 開始，有 4 個字母。','It starts with “ea” and has 4 letters.'],['ea_h','ea_h']],ex:['each ＝ 每一（個）','each = 每一（個）']},
+'2f3':{sk:'w1',wd:'twice',spell:'ceiotw',q:['用字母拼出「兩倍」：«___ as many»','Spell the word for 兩倍: «___ as many»'],a:'twice',w:{two:['second',['two 是數字 2。「兩倍」還要長一點。','“Two” is the number 2. The word for 兩倍 is longer.']]},p:[['由 tw 開始，有 5 個字母。','It starts with “tw” and has 5 letters.'],['tw_ce','tw_ce']],ex:['twice ＝ 兩倍','twice = 兩倍']},
+
+// ===== Day 3: H.C.F. =====
+'3r1':{sk:'fm',q:['哪一句對？','Which one is true?'],o:[[['6 是 30 的因數','6 is a factor of 30']],[['30 是 6 的因數','30 is a factor of 6'],'mix',['因數不會比原本的數大。','A factor is never bigger than the number.']],[['6 是 30 的倍數','6 is a multiple of 30'],'mix',['倍數不會比原本的數小。','A multiple is never smaller than the number.']]],p:[['`6×5 = 30`。哪個數能整除另一個？','`6×5 = 30`. Which number divides the other?'],['能整除別人的，叫因數。','The one that divides is the factor.']],ex:['`30÷6 = 5`，所以 6 是 30 的因數。','`30÷6 = 5`, so 6 is a factor of 30.'],z:{q:['`4×9 = 36`。哪一句對？','`4×9 = 36`. Which is true?'],o:[[['36 是 9 的倍數','36 is a multiple of 9']],[['36 是 9 的因數','36 is a factor of 9']]],ex:['`9×4 = 36`，是倍數。','`9×4 = 36`, a multiple.']}},
+'3r2':{sk:'w1',wd:'twice',q:['«Jack has 6 books. Amy has twice as many.» Amy 有多少本書？','«Jack has 6 books. Amy has twice as many.» How many books does Amy have?'],a:'12',w:{'8':['second',['你加了 2。twice 是 `×2`。','You added 2. “Twice” is `×2`.']],'2':['second',['twice 不是 2 本，是 Jack 的兩倍。','“Twice” is not 2 books. It is two times Jack’s.']],'6':['second',['6 本是 Jack 的。','6 is Jack’s number.']]},p:[['twice 是甚麼意思？','What does “twice” mean?'],['兩個 6 是多少？','How much is two 6s?']],ex:['twice ＝ 兩倍：`2×6 = 12`。','twice = two times: `2×6 = 12`.'],z:{q:['7 的兩倍是多少？','What is twice 7?'],a:'14',ex:['`2×7 = 14`','`2×7 = 14`']}},
+'3r3':{sk:'w1',wd:'than',q:['«Tom has more sweets than Ben.» 誰的糖較多？','«Tom has more sweets than Ben.» Who has more?'],o:[['Tom'],['Ben','who',['說成中文：Tom 的糖比 Ben 多。','In Chinese: Tom 的糖比 Ben 多。']],[['不知道誰先','It is about who is first'],'then',['你可能想到 then（然後）。這裏是 than。','You may be thinking of “then”. This is “than”.']]],p:[['than ＝ 甚麼？','What does “than” mean?'],['Tom 的糖，**比** Ben 的多。','Tom’s sweets, **compared with** Ben’s, are more.']],ex:['Tom 比 Ben 多。','Tom has more.']},
+'3r4':facs(12,[1,2,3,4,5,6,8,9,12,24]),
+'3a1':both(12,18),
+'3t1':{t:'show',h:['公因數和最大公因數','Common factors and the highest one'],b:['兩行都有的數，叫**公因數**。最大的一個，就是**最大公因數**。','Numbers in both rows are **common factors**. The biggest is the **highest common factor**.'],pic:LIST(12,18,[1,2,3,6])+'<div class="abc"><div><b>H</b><span>Highest<br>最大</span></div><div><b>C</b><span>Common<br>公有</span></div><div><b>F</b><span>Factor<br>因數</span></div></div>',b2:['12 和 18 的公因數是 1、2、3、6，所以 H.C.F. 是 **6**。','The common factors of 12 and 18 are 1, 2, 3, 6, so the H.C.F. is **6**.']},
+'3a2':{sk:'hcf',q:['H.C.F. 的 **H** 是甚麼意思？','What does the **H** in H.C.F. mean?'],o:[[['最大','Highest']],[['最小','Lowest'],'notbest',['想想：High 是高。','Think: high.']],[['一半','Half'],'word',['一半是 half。這裏是 Highest。','“Half” starts with H too, but here it is “Highest”.']]],p:[['H.C.F. ＝ 最 ___ 公因數','H.C.F. = the … common factor'],['我們在 1、2、3、6 中選了哪一個？','Which one did we take from 1, 2, 3, 6?']],ex:['H ＝ Highest ＝ 最大','H = Highest']},
+'3b1':facs(8,[1,2,3,4,6,8,16],{q:['一起做：找 `8` 和 `20` 的 H.C.F.。第 1 步：點選 `8` 的所有因數。','Let’s find the H.C.F. of `8` and `20`. Step 1: tap all the factors of `8`.']}),
+'3b2':facs(20,[1,2,4,5,8,10,15,20,40],{q:['第 2 步：點選 `20` 的所有因數。','Step 2: tap all the factors of `20`.']}),
+'3b3':both(8,20,{q:['第 3 步：哪些數在兩行都有？','Step 3: which numbers are in both rows?']}),
+'3b4':{sk:'hcf',pic:LIST(8,20,[1,2,4]),q:['第 4 步：`8` 和 `20` 的 H.C.F. 是多少？','Step 4: what is the H.C.F. of `8` and `20`?'],a:'4',w:hcfW(8,20),p:[['在公因數中，選最大的一個。','Of the common factors, take the biggest.'],['1、2、4，哪一個最大？','1, 2, 4: which is the biggest?']],ex:['公因數是 1、2、4，最大是 `4`。','The common factors are 1, 2, 4. The highest is `4`.']},
+'3c1':hcf(15,20),
+'3c2':hcf(18,24),
+'3c3':hcf(6,12,{ex:['6 能整除 12，也能整除自己，所以 H.C.F. 就是 `6`。','6 divides 12 and also itself, so the H.C.F. is `6`.']}),
+'3d1':{sk:'hcf',q:['有人說：「18 和 24 的 H.C.F. 是 72。」你不用計算也知道他錯，為甚麼？','Someone says the H.C.F. of 18 and 24 is 72. How can you tell it is wrong without working it out?'],o:[[['因為因數不會比 18 大','Because a factor is never bigger than 18']],[['因為 72 是雙數','Because 72 is even'],'why',['6 也是雙數，但 6 是對的。','6 is even too, and 6 is right.']],[['他沒有錯','It is not wrong'],'lcm',['72 能整除 18 嗎？','Does 72 divide 18?']]],p:[['72 比 18 大還是小？','Is 72 bigger or smaller than 18?'],['H.C.F. 是一個**因數**。因數可以比原本的數大嗎？','The H.C.F. is a **factor**. Can a factor be bigger than the number?']],ex:['H.C.F. 是因數，所以不會比兩個數中較小的一個大。','The H.C.F. is a factor, so it is never bigger than the smaller number.']},
+'3d2':{sk:'hcf',q:['有 12 枝筆和 18 本簿，平均分給小朋友，全部分完。**最多**可以分給多少個小朋友？','12 pens and 18 notebooks are shared equally among some children, with none left over. What is the **most** children there can be?'],a:'6',w:{...hcfW(12,18),'30':['add',['不用把筆和簿加起來。小朋友的數目要能整除 12，也能整除 18。','No need to add pens and notebooks. The number of children has to divide 12 and also 18.']]},p:[['分完沒有剩下，即是人數能整除 12，也能整除 18。','None left over means the number of children divides 12 and also 18.'],['即是找 12 和 18 的最大公因數。','So it is the H.C.F. of 12 and 18.']],ex:['12 和 18 的 H.C.F. 是 `6`。每人 2 枝筆和 3 本簿。','The H.C.F. of 12 and 18 is `6`. Everyone gets 2 pens and 3 notebooks.']},
+'3e1':hcf(10,25),
+
+// ===== Day 4: factor, product, simplify =====
+'4r1':hcf(12,20),
+'4r2':{sk:'w1',wd:'each',q:['有 2 個盒。«There are 7 pens in each box.» 一共有多少枝筆？','There are 2 boxes. «There are 7 pens in each box.» How many pens altogether?'],a:'14',w:{'7':['all',['7 枝只是一盒的。','7 is only one box.']],'9':['add',['每盒 7 枝，2 盒是 2 個 7。','7 in every box: 2 boxes is 2 lots of 7.']]},p:[['each box 是甚麼意思？','What does “each box” mean?'],['第一盒 7 枝，第二盒也是 7 枝。','7 in the first box, and 7 in the second.']],ex:['each box ＝ 每一盒：`2×7 = 14`。','each box = every box: `2×7 = 14`.']},
+'4r3':{sk:'w1',wd:'than',spell:'aehntw',q:['用字母拼出「比」：«7 is more ___ 5.»','Spell the word for 比: «7 is more ___ 5.»'],a:'than',w:{then:['then',['then 是「然後」。','“Then” means 然後.']]},p:[['由 th 開始。','It starts with “th”.'],['th_n：a 還是 e？','th_n: a or e?']],ex:['than ＝ 比','than = 比']},
+'4r4':{sk:'w1',wd:'twice',q:['**twice** 是甚麼意思？','What does **twice** mean?'],o:[['兩倍'],['第二','second',['「第二」是 second。','第二 is “second”.']],['比','word',['「比」是 than。','比 is “than”.']],['每一個','word',['「每一個」是 each。','每一個 is “each”.']]],p:[['Ben 有 3 個，Amy 有 6 個。','Ben has 3 and Amy has 6.'],['twice ＝ `×2`','twice = `×2`']],ex:['twice ＝ 兩倍','twice = 兩倍']},
+'4t1':{t:'show',word:'factor',h:['因數','a number that divides exactly'],b:['你已經會因數了，今天學它的英文。«3 is a factor of 12.» 3 是 12 的因數。','You know the idea already. Today is its English name. «3 is a factor of 12.»'],pic:'<div class="two"><div><b>factor</b><span>因數</span><em>3</em></div><div><b>fraction</b><span>分數</span><em>½</em></div></div>',b2:['factor 和 fraction 很相似，不要看錯。','“Factor” and “fraction” look alike, so read carefully.']},
+'4a1':{sk:'w2',wd:'factor',q:['「«a factor of 20»」是甚麼意思？','What does “«a factor of 20»” mean?'],o:[['20 的因數'],['20 的倍數','mix',['倍數是 multiple。','倍數 is “multiple”.']],['20 的分數','frac',['分數是 fraction。','分數 is “fraction”.']]],p:[['factor 還是 fraction？','“Factor” or “fraction”?'],['H.C.F. 的 F 就是 factor。','The F in H.C.F. is “factor”.']],ex:['factor ＝ 因數','factor = 因數'],z:{q:['「分數」的英文是哪一個？','Which word means 分數?'],o:[['fraction'],['factor']],ex:['fraction ＝ 分數，factor ＝ 因數','fraction = 分數, factor = 因數']}},
+'4a2':{sk:'w2',wd:'factor',q:['«Which one is a factor of 12?»','«Which one is a factor of 12?»'],o:[['`4`'],['`24`','mix',['24 是 12 的倍數。factor 是甚麼？','24 is a multiple of 12. What is a factor?']],['`1/2`','frac',['這是分數（fraction）。題目是 factor。','That is a fraction. The question says factor.']],['`5`','rem',no.rem(12,5)]],p:[['factor 是甚麼意思？','What does “factor” mean?'],['哪一個能整除 12？','Which one divides 12 exactly?']],ex:['`12÷4 = 3`，所以 4 是 12 的 factor。','`12÷4 = 3`, so 4 is a factor of 12.'],z:{q:['«Which one is a factor of 9?»','«Which one is a factor of 9?»'],o:[['`3`'],['`18`'],['`2`']],ex:['`9÷3 = 3`','`9÷3 = 3`']}},
+'4t2':{t:'show',word:'product',h:['積（相乘的結果）','the answer when you multiply'],b:['在商店，product 是「產品」。在**數學**，product 是**積**。','In a shop, a product is something you buy. In **math**, it is the answer when you **multiply**.'],pic:'<p class="big c">`3×5 = 15`</p>',b2:['«The product of 3 and 5 is 15.» 看到 product，想 ×。','«The product of 3 and 5 is 15.» When you see “product”, think ×.']},
+'4b1':{sk:'w2',wd:'product',q:['«Find the product of 4 and 6.»','«Find the product of 4 and 6.»'],a:'24',w:{'10':['add',['你把它們加起來。product 是相乘。','You added them. “Product” means multiply.']],'2':['op',['你把它們相減。product 是相乘。','You subtracted. “Product” means multiply.']]},p:[['在數學，product 是哪一種計算？','In math, which operation does “product” mean?'],['product ＝ 積，即是 `4×6`。','product = multiply: `4×6`.']],ex:['`4×6 = 24`','`4×6 = 24`'],z:{q:['«Find the product of 2 and 9.»','«Find the product of 2 and 9.»'],a:'18',ex:['`2×9 = 18`','`2×9 = 18`']}},
+'4b2':{sk:'ren',wd:'product',q:['「«the product of 4 and n»」是哪一個？','Which one is “«the product of 4 and n»”?'],o:[['`4n`'],['`4+n`','add',['這是相加。product 是相乘。','That is adding. “Product” means multiply.']],['`4−n`','op',['這是相減。product 是相乘。','That is subtracting. “Product” means multiply.']]],p:[['4 和 `n` 要加還是乘？','Do 4 and `n` get added or multiplied?'],['`4×n` 可以怎樣寫得短一點？','What is a shorter way to write `4×n`?']],ex:['`4×n` 寫成 `4n`。','`4×n` is written `4n`.'],z:{q:['「«the product of 7 and y»」是哪一個？','Which one is “«the product of 7 and y»”?'],o:[['`7y`'],['`7+y`']],ex:['`7×y = 7y`','`7×y = 7y`']}},
+'4t3':{t:'show',word:'simplify',h:['化簡','write it in a shorter way'],b:['**simplify** 是把式子寫得短一點，但數值不變。','To **simplify** is to write it shorter, without changing its value.'],pic:'<p class="big c">`2a+3a` → `5a`</p>',b2:['「2 個 `a`」加「3 個 `a`」，是「5 個 `a`」。看到 simplify，不是比較，是化簡。','2 lots of `a` and 3 lots of `a` make 5 lots of `a`. It does not ask you to compare them.']},
+'4c1':{sk:'w2',wd:'simplify',q:['«Simplify» `4a+2a`','«Simplify» `4a+2a`'],o:[['`6a`'],['`8a`','op',['這裏是加，不是乘。','This is adding, not multiplying.']],['`4a>2a`','comp',['這是比較。simplify 是化簡，寫得短一點。','That is comparing. “Simplify” means write it shorter.']],['`6a²`','like',['只是加起來，`a` 不用變成 `a²`。','They are only added, so `a` stays `a`.']]],p:[['simplify 是叫你做甚麼？','What does “simplify” tell you to do?'],['4 個 `a` 加 2 個 `a`，是多少個 `a`？','4 lots of `a` plus 2 lots of `a` is how many?']],ex:['`4a+2a = 6a`','`4a+2a = 6a`'],z:{q:['«Simplify» `3x+x`','«Simplify» `3x+x`'],o:[['`4x`'],['`3x²`'],['`3x`']],ex:['`x` 即是 1 個 `x`，所以是 `4x`。','`x` is one `x`, so it is `4x`.']}},
+'4c2':{sk:'w2',wd:'simplify',q:['«Simplify» `7y−2y`','«Simplify» `7y−2y`'],o:[['`5y`'],['`5`','like',['`y` 不會消失。7 個 `y` 拿走 2 個 `y`。','The `y` does not disappear. Take 2 lots of `y` from 7 lots of `y`.']],['`9y`','op',['看清楚：是減。','Look again: it is subtracting.']]],p:[['7 個 `y`，拿走 2 個 `y`。','7 lots of `y`, take away 2 lots of `y`.'],['`7−2 = 5`。是 5 個甚麼？','`7−2 = 5`. 5 lots of what?']],ex:['`7y−2y = 5y`','`7y−2y = 5y`']},
+'4d1':{sk:'w2',wd:'factor',q:['「因數」的英文是哪一個？','Which word means 因數?'],o:[['factor'],['fraction','frac',['fraction 是「分數」。','“Fraction” means 分數.']],['product','word',['product 是「積」。','“Product” is the result of multiplying.']]],p:[['H.C.F. 的 F。','The F in H.C.F.'],['有兩個字很相似。「因數」較短。','Two look alike. The one for 因數 is shorter.']],ex:['factor ＝ 因數','factor = 因數']},
+'4d2':{sk:'w2',wd:'product',q:['在數學題中，**product** 是甚麼意思？','In a math question, what does **product** mean?'],o:[['積（相乘的結果）'],['產品','goods',['在商店才是「產品」。在數學呢？','That is its meaning in a shop. And in math?']],['和（相加的結果）','add',['product 是乘，不是加。','“Product” is multiplying, not adding.']],['差（相減的結果）','op',['差是 difference。','差 is “difference”.']]],p:[['3 和 5 的 product 是 15。','The product of 3 and 5 is 15.'],['`3×5 = 15`。相乘的結果叫甚麼？','`3×5 = 15`. What is the result of multiplying called?']],ex:['product ＝ 積','product = 積'],z:{q:['3 和 4 的 product 是多少？','What is the product of 3 and 4?'],o:[['`12`'],['`7`'],['`1`']],ex:['`3×4 = 12`','`3×4 = 12`']}},
+'4d3':{sk:'w2',wd:'simplify',q:['**simplify** 是叫你做甚麼？','What does **simplify** tell you to do?'],o:[['化簡'],['比較','comp',['比較是 compare。','比較 is “compare”.']],['代入','comp',['simplify 不用代入數字。','“Simplify” doesn’t put numbers in.']],['找因數','word',['因數是 factor。','因數 is “factor”.']]],p:[['`2a+3a` 變成了 `5a`。長了還是短了？','`2a+3a` became `5a`. Longer or shorter?'],['寫得簡單一點，中文叫⋯⋯','Writing it in a simpler way is…']],ex:['simplify ＝ 化簡','simplify = 化簡']},
+'4e1':{sk:'w2',wd:'product',q:['選一個字填空：«15 is the ___ of 3 and 5.»','Fill the gap: «15 is the ___ of 3 and 5.»'],o:[['product'],['factor','word',['factor 是因數。15 是 3 和 5 相乘的結果。','“Factor” is 因數. 15 is what you get by multiplying.']],['simplify','word',['simplify 是化簡。','“Simplify” is 化簡.']]],p:[['`3×5 = 15`。15 是 3 和 5 的⋯⋯','`3×5 = 15`. So 15 is the … of 3 and 5.'],['「積」是哪個字？','Which word means 積?']],ex:['`3×5 = 15`：15 是積（product）。','`3×5 = 15`: 15 is the product.']},
+'4e2':{sk:'w2',wd:'factor',q:['選一個字填空：«5 is a ___ of 15.»','Fill the gap: «5 is a ___ of 15.»'],o:[['factor'],['product','word',['product 是積。5 能整除 15。','“Product” is the result of multiplying. 5 divides 15.']],['fraction','frac',['fraction 是分數。','“Fraction” is 分數.']]],p:[['`15÷5 = 3`，除得盡。','`15÷5 = 3`, exactly.'],['「因數」是哪個字？','Which word means 因數?']],ex:['5 是 15 的因數（factor）。','5 is a factor of 15.']},
+'4e3':{sk:'ren',wd:'product',q:['哪一個是這句的意思？「«Add 2 to the product of 3 and n.»」','Which one matches? “«Add 2 to the product of 3 and n.»”'],o:[['`3n+2`'],['`3+n+2`','add',['product 是相乘。3 和 `n` 要乘。','“Product” means multiply. 3 and `n` get multiplied.']],['`3(n+2)`','story',['先找出 product，再加 2。2 不用乘 3。','Find the product first, then add 2. The 2 is not multiplied.']],['`2n+3`','story',['product 說的是哪兩個數？','Which two things is the product of?']]],p:[['先找「«the product of 3 and n»」。','First find “the product of 3 and n”.'],['the product of 3 and `n` 是 `3n`。再加 2。','The product of 3 and `n` is `3n`. Then add 2.']],ex:['3 和 `n` 的積是 `3n`，再加 2：`3n+2`。','The product is `3n`. Add 2: `3n+2`.'],z:{q:['「«Add 5 to the product of 2 and y.»」','“«Add 5 to the product of 2 and y.»”'],o:[['`2y+5`'],['`2+y+5`'],['`5y+2`']],ex:['`2×y` 再加 5：`2y+5`。','`2×y`, then add 5: `2y+5`.']}},
+'4f1':{sk:'w2',wd:'factor',spell:'acfiort',q:['用字母拼出「因數」。','Spell the word for 因數.'],a:'factor',w:{},p:[['由 fac 開始，有 6 個字母。','It starts with “fac” and has 6 letters.'],['fact__','fact__']],ex:['factor ＝ 因數','factor = 因數']},
+'4f2':{sk:'w2',wd:'product',spell:'cdoprtu',q:['用字母拼出「積」（相乘的結果）。','Spell the word for 積 (the result of multiplying).'],a:'product',w:{},p:[['由 pro 開始，有 7 個字母。','It starts with “pro” and has 7 letters.'],['prod___','prod___']],ex:['product ＝ 積','product = 積']},
+
+// ===== Day 5: recheck, then a story =====
+'5t0':{t:'show',h:['先看看記得多少','First, see what you remember'],b:['下面 10 題是這星期學過的。每題只答一次，沒有提示。不記得就按「不知道」，這樣我們才知道要再練甚麼。','The next 10 questions are from this week. One try each, no prompts. If you don’t remember, tap “I don’t know”, so we can see what to practice again.']},
+'5r1':{sk:'fm',one:1,q:['哪一個是 `28` 的因數？','Which one is a factor of `28`?'],o:[['`7`'],['`56`','mix'],['`8`','rem'],['`84`','mix']],ex:['`28÷7 = 4`，除得盡。因數不會比 28 大。','`28÷7 = 4`, exactly. A factor is never bigger than 28.']},
+'5r2':{sk:'fm',one:1,q:['哪一個是 `6` 的倍數？','Which one is a multiple of `6`?'],o:[['`42`'],['`2`','mix'],['`3`','mix'],['`20`','rem']],ex:['`6×7 = 42`','`6×7 = 42`']},
+'5r3':{...hcf(12,30),sub:null,one:1},
+'5r4':{sk:'w1',wd:'each',one:1,q:['「«2 books on each desk»」的 **each** 是甚麼意思？','What does **each** mean in “«2 books on each desk»”?'],o:[['每一（個）'],['所有','all'],['其中一個','all'],['另一個','word']],ex:['each desk ＝ 每一張書桌','each desk = every desk']},
+'5r5':{sk:'w1',wd:'twice',one:1,q:['「«twice as long»」的 **twice** 是甚麼意思？','What does **twice** mean in “«twice as long»”?'],o:[['兩倍'],['第二','second'],['一半','word'],['兩個','second']],ex:['twice as long ＝ 長度是兩倍','twice as long = two times the length']},
+'5r6':{sk:'w1',wd:'than',one:1,q:['「«older than Lily»」的 **than** 是甚麼意思？','What does **than** mean in “«older than Lily»”?'],o:[['比'],['然後','then'],['和','word'],['像','word']],ex:['older than Lily ＝ 比 Lily 大','older than Lily = 比 Lily 大']},
+'5r7':{sk:'w2',wd:'factor',one:1,q:['「«a factor of 30»」的 **factor** 是甚麼意思？','What does **factor** mean in “«a factor of 30»”?'],o:[['因數'],['倍數','mix'],['分數','frac'],['小數','frac']],ex:['factor ＝ 因數','factor = 因數']},
+'5r8':{sk:'w2',wd:'product',one:1,q:['「«the product of 6 and 7»」的 **product** 是甚麼意思？','What does **product** mean in “«the product of 6 and 7»”?'],o:[['積（相乘的結果）'],['產品','goods'],['和（相加的結果）','add'],['差（相減的結果）','op']],ex:['product ＝ 積：`6×7 = 42`','product = multiply: `6×7 = 42`']},
+'5r9':{sk:'w2',wd:'simplify',one:1,q:['「«simplify»」`5b+b` 是叫你做甚麼？','What does **simplify** `5b+b` ask you to do?'],o:[['化簡'],['比較','comp'],['展開','comp'],['代入','comp']],ex:['simplify ＝ 化簡：`5b+b = 6b`','simplify = 化簡: `5b+b = 6b`']},
+'5r10':{sk:'ren',wd:'product',one:1,q:['「«Add 4 to the product of 5 and k.»」是哪一個？','Which one is “«Add 4 to the product of 5 and k.»”?'],o:[['`5k+4`'],['`5+k+4`','add'],['`5(k+4)`','story'],['`4k+5`','story']],ex:['5 和 `k` 的積是 `5k`，再加 4。','The product of 5 and `k` is `5k`. Then add 4.']},
+'5t1':{t:'show',h:['讀一個英文故事','Read a story in English'],b:['字你都學過，數字也簡單。我們**一句一句**讀，不用急。','You know the words, and the numbers are easy. We’ll read it **one sentence at a time**.'],b2:['不記得的字，按一下就有中文，按多少次都可以。','Tap any word to see it in Chinese, as often as you like.']},
+'5s1':{sk:'rd',s:[1,5],q:['第 1 步：先看最後一句。題目問甚麼？','Step 1: read the last sentence first. What is it asking?'],o:[[['Amy 現在有多少粒糖','How many sweets Amy has now']],[['Ben 有多少粒糖','How many sweets Ben has'],'ask',['看看最後一句是誰的名字。','Look at whose name is in the last sentence.']],[['Amy 給了 Tom 多少粒糖','How many sweets Amy gives Tom'],'ask',['這個故事已經說了：4 粒。','The story already tells us that: 4.']]],p:[['找有問號的一句。','Find the sentence with the question mark.'],['How many ＝ 多少。now ＝ 現在。誰？','How many = 多少, now = 現在. Who?']],ex:['How many sweets does Amy have now? ＝ Amy 現在有多少粒糖？','It asks how many sweets Amy has now.']},
+'5s2':{sk:'rd',wd:'each',s:[1,2],raw:1,q:['第 2 步：想像。哪一幅圖是 Ben 的糖？','Step 2: picture it. Which picture shows Ben’s sweets?'],o:[[BX([5,5,5],'3 bags with 5 in every bag','r')],[BX([3,3,3,3,3],'5 bags with 3 in every bag','r'),'story',['先數袋。故事說有多少個袋？','Count the bags. How many does the story say?']],[BX([2,2,1],'3 bags with 5 in total','r'),'all',['這裏一共才 5 粒。each bag 是甚麼意思？','Here there are only 5 in total. What does “each bag” mean?']]],p:[['先數袋，再看一袋有多少粒。','Count the bags first, then look inside one.'],['3 個袋，每袋 5 粒。','3 bags, 5 in every bag.']],ex:['3 bags，每袋 5 粒。','3 bags, 5 in each.']},
+'5s3':{sk:'rd',wd:'each',s:[1,2],q:['Ben 一共有多少粒糖？','How many sweets does Ben have altogether?'],a:'15',w:{'8':['add',['每袋 5 粒，有 3 袋，是 3 個 5。','5 in every bag and 3 bags: 3 lots of 5.']],'5':['all',['5 粒只是一袋的。','5 is only one bag.']]},p:[['想想那幅圖：3 袋，每袋 5 粒。','Think of the picture: 3 bags of 5.'],['`5+5+5` 是多少？','What is `5+5+5`?']],ex:['`3×5 = 15`','`3×5 = 15`']},
+'5s4':{sk:'rd',wd:'twice',s:[1,3],q:['Ben 有 15 粒。Amy **一開始**有多少粒？','Ben has 15. How many does Amy have **at first**?'],a:'30',w:{'17':['second',['你加了 2。twice 是兩倍。','You added 2. “Twice” is two times.']],'15':['second',['這是 Ben 的數目。','That is Ben’s number.']],'10':['story',['是 Ben **全部**糖的兩倍，不是一袋的兩倍。','It is two times **all** of Ben’s sweets, not one bag.']],'2':['second',['twice 不是 2 粒，是兩倍。','“Twice” is not 2 sweets. It is two times.']]},p:[['第 3 句的 twice 是甚麼意思？','What does “twice” in sentence 3 mean?'],['15 的兩倍，即是 `15+15`。','Two times 15 is `15+15`.']],ex:['twice ＝ 兩倍：`2×15 = 30`。','twice = two times: `2×15 = 30`.']},
+'5s5':{sk:'rd',s:[1,4],q:['第 4 句發生了甚麼事？Amy 的糖⋯⋯','What happens in sentence 4? Amy’s sweets…'],o:[[['少了 4 粒','go down by 4']],[['多了 4 粒','go up by 4'],'story',['gives to Tom ＝ 給 Tom。Amy 的會多還是少？','She gives them to Tom. Does Amy end up with more or fewer?']],[['只剩 4 粒','are now only 4'],'story',['4 粒是給了 Tom 的。','4 is what Tom gets.']]],p:[['gives 是甚麼意思？按一下看看。','What does “gives” mean? Tap it to see.'],['Amy 給 Tom 4 粒，自己的就⋯⋯','Amy gives Tom 4, so her own…']],ex:['Amy 給了 Tom 4 粒，所以少了 4 粒。','Amy gives 4 away, so she has 4 fewer.']},
+'5s6':{sk:'ren',s:[1,5],q:['第 3 步：哪一條算式和 Amy 的故事一樣？','Step 3: which one matches Amy’s story?'],o:[['`2×15−4`'],['`15+2−4`','add',['twice 是加 2，還是乘 2？','Is “twice” plus 2 or times 2?']],['`2×15+4`','story',['她把糖給了別人，會多還是少？','She gives sweets away. More or fewer?']],['`15−4`','story',['這是由 Ben 的數目減。Amy 有多少？','That starts from Ben’s number. What is Amy’s?']]],p:[['先寫 Amy 一開始的數目，再寫發生了甚麼事。','Start with what Amy had, then what happened.'],['一開始是 `2×15`，之後少了 4。','She starts with `2×15`, then has 4 fewer.']],ex:['`2×15` 再減 4。','`2×15`, then take away 4.']},
+'5s7':{sk:'rd',s:[1,5],q:['Amy 現在有多少粒糖？','How many sweets does Amy have now?'],a:'26',w:{'34':['story',['她給了別人 4 粒，要減。','She gives 4 away, so subtract.']],'30':['story',['這是一開始的數目。之後發生了甚麼事？','That is what she had at first. What happened next?']],'11':['story',['這是由 Ben 的 15 粒減。','That starts from Ben’s 15.']]},p:[['`2×15 = 30`。然後呢？','`2×15 = 30`. And then?'],['`30−4` 是多少？','What is `30−4`?']],ex:['`2×15−4 = 26`','`2×15−4 = 26`']},
+'5s8':{sk:'rd',s:[1,5],q:['第 4 步：檢查。哪一句回答了問題？','Step 4: check. Which sentence answers the question?'],o:[['«Amy has 26 sweets now.»'],['«Amy gives 26 sweets to Tom.»','story',['她給了 Tom 多少粒？','How many does she give Tom?']],['«Ben has 26 sweets.»','ask',['題目問的是誰？','Who is the question about?']]],p:[['再看一次最後一句。','Read the last sentence again.'],['答案要有 Amy、sweets 和 now。','The answer needs Amy, sweets and now.']],ex:['Amy 現在有 26 粒糖。','Amy has 26 sweets now.']},
+'5u1':{sk:'rd',wd:'than',s:[2,4],q:['這次自己試試。可以用紙。答案是多少元？','Now try one yourself. Paper is fine. How many dollars?'],a:'24',w:{'18':['who',['這是 Tom 的筆的價錢。題目問誰？','That is the cost of Tom’s pens. Who is the question about?']],'36':['second',['2 more 是多 2 枝，不是兩倍。','“2 more” means plus 2, not two times.']],'11':['add',['8 枝筆，每枝 3 元，是 8 個 3。','8 pens at 3 dollars each is 8 lots of 3.']],'12':['who',['than 是「比」。Lily 比 Tom 多 2 枝。','“Than” compares: Lily has 2 more than Tom.']],'8':['ask',['8 枝是 Lily 的筆。題目問多少元？','8 is how many pens Lily has. The question asks for the cost.']]},p:[['一句一句讀。先找 Lily 有多少枝筆。','Go one sentence at a time. First find how many pens Lily has.'],['Lily 有 `6+2` 枝。每枝 3 元。','Lily has `6+2` pens. Each costs 3 dollars.']],ex:['Lily 有 8 枝，`8×3 = 24`。','Lily has 8 pens, `8×3 = 24`.'],
+ sub:[{sk:'rd',wd:'than',s:[2,2],q:['小步 1：誰的筆較多？','Small step 1: who has more pens?'],o:[['Lily'],['Tom','who',['Lily 的筆**比** Tom 多 2 枝。','Lily has 2 more, compared with Tom.']]],p:[['than ＝ 比','“Than” compares.'],['Lily 比 Tom 多。','Lily has more.']],ex:['Lily 比 Tom 多 2 枝。','Lily has 2 more than Tom.']},
+  {sk:'rd',s:[2,2],q:['小步 2：Lily 有多少枝筆？','Small step 2: how many pens does Lily have?'],a:'8',w:{'12':['second',['2 more 是多 2 枝，不是兩倍。','“2 more” is plus 2, not two times.']]},p:[['Tom 有 6 枝。Lily 多 2 枝。','Tom has 6. Lily has 2 more.'],['`6+2` 是多少？','What is `6+2`?']],ex:['`6+2 = 8`','`6+2 = 8`']},
+  {sk:'rd',wd:'each',s:[2,4],q:['小步 3：每枝 3 元，8 枝一共多少元？','Small step 3: at 3 dollars each, what do 8 pens cost?'],a:'24',w:{'11':['add',['是 8 個 3，要乘。','It is 8 lots of 3, so multiply.']]},p:[['8 個 3。','8 lots of 3.'],['`4×3 = 12`，再加倍。','`4×3 = 12`. Now double it.']],ex:['`8×3 = 24`','`8×3 = 24`']}]},
+'5u2':{sk:'ren',wd:'twice',s:[3,2],q:['Amy 有多少粒糖？用 `n` 表示。','How many sweets does Amy have? Use `n`.'],o:[['`2n`'],['`n+2`','second',['這是多 2 粒。twice 是兩倍。','That is 2 more. “Twice” is two times.']],['`n²`','op',['這是 `n×n`。兩倍是 `2×n`。','That is `n×n`. Two times is `2×n`.']]],p:[['如果 `n` 是 15，Amy 有 30。你怎樣算的？','If `n` were 15, Amy would have 30. How did you get that?'],['兩倍即是 `2×n`。','Two times is `2×n`.']],ex:['twice ＝ 兩倍：`2×n = 2n`。','twice = two times: `2×n = 2n`.']}
+};
+const STORY={1:['Ben has 3 bags.','There are 5 sweets in each bag.','Amy has twice as many sweets as Ben.','Amy gives 4 sweets to Tom.','How many sweets does Amy have now?'],
+ 2:['Tom has 6 pens.','Lily has 2 more pens than Tom.','Each pen costs 3 dollars.','How many dollars do Lily’s pens cost altogether?'],
+ 3:['Ben has n sweets.','Amy has twice as many.']};
+
+// ---- the days: sections of question ids
+const DAYS=[
+ {t:['因數和倍數','Factors and multiples'],new:['因數和倍數（數學）','Factors and multiples (math, taught in Chinese)'],bye:['你今天分清了因數和倍數。','Today you told factors and multiples apart.'],
+  l:[['熱身','Warm-up','1w1 1w2 1w3'],['新課','New','1t1 1t2 1a1 1a2 1a3 1a4 1t3 1b1 1b2 1t4'],['自己做','On your own','1c1 1c2 1c3 1c4 1c5 1c6 1d1 1d2 1d3']]},
+ {t:['3 個英文字','Three English words'],new:['each、twice、than（英文字）','each, twice, than (words only; the numbers are easy)'],bye:['你今天學了 3 個字：each、twice 和 than。','Today you learned three words: each, twice and than.'],
+  l:[['溫習','Recall','2r1 2r2 2r3'],['生字','Words','2t1 2a1 2a2 2t2 2b1 2t3 2c1 2c2'],['憑記憶','From memory','2d1 2d2 2d3 2d4'],['用出來','Use them','2e1 2e2 2e3 2e4 2f1 2f2 2f3']]},
+ {t:['最大公因數 H.C.F.','H.C.F.'],new:['最大公因數（數學）','H.C.F. (math, taught in Chinese, built on day 1)'],bye:['你今天學會了找 H.C.F.。','Today you learned to find the H.C.F.'],
+  l:[['溫習','Recall','3r1 3r2 3r3 3r4'],['新課','New','3a1 3t1 3a2'],['一起做','Together','3b1 3b2 3b3 3b4'],['自己做','On your own','3c1 3c2 3c3 3d1 3d2 3e1']]},
+ {t:['3 個數學英文字','Three math words'],new:['factor、product、simplify（英文字）','factor, product, simplify (names for math already covered)'],bye:['你今天學了 3 個字：factor、product 和 simplify。','Today you learned three words: factor, product and simplify.'],
+  l:[['溫習','Recall','4r1 4r2 4r3 4r4'],['生字','Words','4t1 4a1 4a2 4t2 4b1 4b2 4t3 4c1 4c2'],['憑記憶','From memory','4d1 4d2 4d3'],['用出來','Use them','4e1 4e2 4e3 4f1 4f2']]},
+ {t:['溫習和英文故事','Recheck and a story'],new:['沒有新的字；把這星期學過的合起來','Nothing new: a recheck, then the words used in a story'],bye:['你讀懂了一個英文故事。試試用廣東話，把 Amy 和 Ben 的故事說給家人聽。','You worked through a story in English. Try telling the story of Amy and Ben to someone at home, in Cantonese.'],
+  l:[['看看記得多少','Recheck','5t0 5r1 5r2 5r3 5r4 5r5 5r6 5r7 5r8 5r9 5r10'],['英文故事','Story','5t1 5s1 5s2 5s3 5s4 5s5 5s6 5s7 5s8'],['自己試','On your own','5u1 5u2']]}];
+
+const NAMES=['Amy','Ben','Tom','Jack','Lily','Lily’s'];
+const DICT={there:'有',are:'是／有',is:'是',a:'一個',the:'（這個）',of:'的',in:'在⋯⋯裏',on:'在⋯⋯上',to:'給',and:'和',has:'有',have:'有',does:'（問句用字）',do:'（問句用字）',pens:'筆',pen:'筆',box:'盒',boxes:'盒',bag:'袋',bags:'袋',sweets:'糖果',apples:'蘋果',books:'書',oranges:'橙',desk:'書桌',dollars:'元',child:'小朋友',each:'每一（個）',twice:'兩倍',as:'像⋯⋯一樣',many:'多',more:'多一些',than:'比',taller:'較高',older:'年紀較大',long:'長',gives:'給',how:'多少',now:'現在',altogether:'一共',cost:'價錢是',costs:'價錢是',factor:'因數',product:'積（相乘的結果）',simplify:'化簡',find:'找出',which:'哪一個',one:'一個',add:'加'};
+// ===== ENGINE =====
+// Each finished question is also sent to the results database by send-results.js. Review mode sends nothing.
+const $=id=>document.getElementById(id);
+const P=new URLSearchParams(location.search),REVIEW=P.has('review'),VIEW=location.hash.startsWith('#r='),OPEN=+P.get('day')||0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=s=>'<span class="m">'+esc(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><b>$1</b><u>$2</u></span>').replace(/(<[^>]*>|&#\d+;)|([a-z])/g,(a,t,l)=>t||'<i>'+l+'</i>').replace(/²/g,'<sup>2</sup>').replace(/([+×÷=]|&#62;)/g,(a,o,i,z)=>/[<"a-z]$/.test(z.slice(0,i))&&o=='='?o:' '+o+' ').replace(/([\d)?]|<\/i>)−/g,'$1 − ')+'</span>';
+const X=s=>s.replace(/[A-Za-z]+(?:’s)?/g,w=>NAMES.includes(w)?w:w.length==1&&w!='a'?'<i>'+w+'</i>':'<w>'+w+'</w>');
+const F=s=>s.split('`').map((p,i)=>i%2?M(p):esc(p).replace(/«(.*?)»/g,(a,e)=>'<span class="enl">'+e.split(/(&#\d+;)/).map((x,j)=>j%2?x:X(x)).join('')+'</span>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')).join('');
+const two=a=>typeof a=='string'?F(a):F(a[0])+(a[1]&&a[1]!=a[0]?'<span class="en">'+F(a[1])+'</span>':'');
+const btn=(act,zh,en,cl,x='')=>'<button class="'+cl+'" data-act="'+act+'" '+x+'>'+zh+'<small>'+en+'</small></button>';
+
+// ---- finding a question: 1a2 | 1a2.z similar | 3c1.s0 small step | 1a2.r again at the end | 1a2.c carried to a later day
+const get=ref=>{const [id,x]=ref.split('.'),q=Q[id];if(!q)return null;if(!x)return q;
+ if(x=='z')return{sk:q.sk,wd:q.wd,p:q.p,...q.z,isZ:1};if(x[0]=='s')return q.sub[+x.slice(1)];return{...q,one:q.p||q.pick?0:1}};
+const teach=q=>q.t=='show'||q.t=='rows';
+const secOf=ref=>{const [id,x]=ref.split('.');if(x=='r')return['再試一次','One more go'];if(x=='c')return['溫習','Recall'];for(const d of DAYS)for(const s of d.l)if(s[2].split(' ').includes(id))return s;return['','']};
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const order=(n,ref)=>{const o=[...Array(n).keys()];let h=hash(ref+'k');for(let i=n-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=(h>>>8)%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o};
+const rightSet=q=>{const [k,a,b]=q.pick;return q.g.filter(x=>k=='f'?a%x==0:k=='m'?x%a==0:a%x==0&&b%x==0)};
+
+// ---- state, kept on this device. Review mode has its own, so it never mixes with real answers.
+const KEY=REVIEW?'week1-review':'week1';let S;
+const rid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36);
+const fresh=()=>({v:1,who:rid(),scr:'home',d:1,en:REVIEW,days:{}});
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||S.v!=1)S=fresh();
+if(S.scr!='home'&&S.scr!='end')S.scr='home';
+const save=()=>{if(VIEW)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const D=()=>S.days[S.d];
+const day0=t=>new Date(t).toDateString();
+// a day opens when the one before is finished and a new date has started, or when its own link (?day=3) is used
+const canOpen=n=>REVIEW||n==1||S.days[n]||OPEN>=n||(S.days[n-1]&&S.days[n-1].done&&day0(S.days[n-1].done)!=day0(Date.now()));
+const missed=d=>{const last={};d.log.forEach(l=>{const [id,x]=l.r.split('.');if(x&&x!='r'&&x!='c')return;last[id]=l.k});return Object.keys(last).filter(i=>last[i]>0).sort((a,b)=>last[b]-last[a])};
+function startDay(n){S.d=n;if(!S.days[n]){const q=DAYS[n-1].l.flatMap(s=>s[2].split(' '));
+  if(n>1&&n<5){const c=[];for(let k=n-1;k>0&&c.length<2;k--)if(S.days[k])for(const i of missed(S.days[k]).sort((a,b)=>(b[0]==k)-(a[0]==k)))if(c.length<2&&!c.includes(i))c.push(i);q.splice(DAYS[n-1].l[0][2].split(' ').length,0,...c.map(i=>i+'.c'))}
+  S.days[n]={q,i:0,log:[],began:Date.now()}}
+ S.scr=D().done?'end':'q';save();render(1)}
+
+// ---- time: only while the page is showing; over 2 minutes without a touch counts as away
+let cur,t0=0,act=0,away=0,looks=[],popT;const IDLE=120000;
+function tick(hid){const n=Date.now(),d=n-t0;t0=n;if(hid)away+=d;else{act+=Math.min(d,IDLE);away+=Math.max(0,d-IDLE)}}
+document.addEventListener('visibilitychange',()=>tick(!document.hidden));
+document.addEventListener('pointerdown',()=>tick(),true);
+
+// ---- screens
+const go=s=>{S.scr=s;save();render(1)};
+const ref=()=>D().q[D().i];
+function render(top){
+ if(!VIEW&&S.scr=='q'&&D().at===D().i)return cont(); // already answered before a reload or a break
+ $('pop').hidden=true;const a=$('app'),h=$('hd');$('foot').innerHTML='';
+ document.body.classList.toggle('sh',!!S.en||VIEW);document.body.classList.toggle('test',!VIEW);
+ const inQ=S.scr=='q',sec=inQ?secOf(ref()):0;
+ h.innerHTML='<div><div class="hr"><span>'+(VIEW?'Results':inQ?'第 '+S.d+' 天 · '+sec[0]+(S.en?' '+sec[1]:''):'第一週練習'+(S.en?' Week 1':''))+'</span>'+(VIEW?'':'<span class="tg"><button data-act="en" aria-pressed="'+!!S.en+'" aria-label="Show English help lines">'+(S.en?'只看中文':'中 + EN')+'</button>'+(inQ?'<button data-act="pause">休息</button>':'')+'</span>')+'</div>'+(inQ?'<div class="prog"><i style="width:'+Math.round(100*D().i/D().q.length)+'%"></i></div>':'')+'</div>';
+ if(VIEW)return S.scr=='sum'?summary():gate();
+ if(S.scr=='home')home();
+ if(S.scr=='pause')a.innerHTML='<h1>'+two(['休息一下','Take a break'])+'</h1><p>'+two(['答案已經儲存在這部機。之後用**同一部機**再按同一條連結，就可以繼續。','Your answers are saved on this device. Open the same link on the **same device** to carry on.'])+'</p>'+btn('q','繼續','Continue','go wide')+btn('home','返回主頁','All days','pl wide')+(D().log.length?'<p>'+two(['今天不做了？先傳送已做的部分。','Stopping for today? Send what you have.'])+'</p>'+SEND():'');
+ if(S.scr=='end')end();
+ if(inQ){cur={pick:null,t:'',set:[],out:[],n:0,tries:[],causes:[],msg:null,done:0,rows:0,found:[]};looks=[];t0=Date.now();act=away=0;question()}
+ if(top)scrollTo(0,0);
+}
+const SEND=()=>'<p class="opts">'+btn('send','傳送答案','Send my answers','go')+btn('cplink','複製答案','Copy my answers','pl')+'</p><p id="sm" class="warn" role="status" hidden></p>';
+function home(){
+ const nx=DAYS.findIndex((d,i)=>!(S.days[i+1]&&S.days[i+1].done))+1;
+ $('app').innerHTML=(REVIEW?'<div class="rv"><b>Review version.</b> All five days are open, answers here are kept apart from real ones, and you can skip or go back. Try wrong answers and “I don’t know” to see the prompts. The student’s version hides the English help lines unless the button at the top is tapped.<br><button data-act="reset">Clear my review answers</button></div>':'')+
+ '<h1>'+two(['五天，每天學一樣新東西','Five days, one new thing each day'])+'</h1><p>'+two(['每天先溫習，再學新的。答錯沒關係，會有提示。','Each day starts with recall, then something new. Wrong answers are fine: you get prompts.'])+'</p>'+
+ DAYS.map((d,i)=>{const n=i+1,s=S.days[n],can=canOpen(n),dn=s&&s.done;return'<button class="day'+(dn?' done':n==nx&&can?' now':'')+'" data-day="'+n+'"'+(can?'':' disabled')+'><span class="n">'+(dn?'✓':n)+'</span><span class="tx">'+two(d.t)+(REVIEW?'<small>New: '+esc(d.new[1])+'</small>':'<small>'+(dn?'完成了':s?'未做完，按這裏繼續':can?'可以開始':S.days[n-1]&&S.days[n-1].done?'明天開放':'先完成前一天')+'</small>')+'</span></button>'}).join('')+
+ (REVIEW?'':'<p class="hint">'+two(['答案儲存在這部機。每天請用同一部機。','Answers stay on this device. Please use the same one every day.'])+'</p>')}
+function end(){
+ const d=D(),n=d.log.filter(l=>!/\.(z|s)/.test(l.r)&&l.k==0).length;
+ $('app').innerHTML='<h1>'+two(['第 '+S.d+' 天完成了，做得好！','Day '+S.d+' is done. Well done!'])+'</h1><p class="top">'+two(DAYS[S.d-1].bye)+'</p><p>'+two(['你有 **'+n+'** 題第一次就答對。','You got **'+n+'** right on the first try.'])+'</p>'+(REVIEW?'<p class="warn">Review answers are not saved online. The student sees a “saved automatically” message here.</p>':'<p class="warn" id="sv" role="status"></p>')+'<h2>'+two(['後備方法','Backup'])+'</h2><p>'+two(['如果上面說未儲存，按「傳送答案」，選 WhatsApp 或訊息，傳給給你這條連結的人。','If it says above that answers are not saved, tap “Send my answers”, choose WhatsApp or Messages, and send it to the person who gave you this link.'])+'</p>'+SEND()+(REVIEW?'<p>'+btn('peek','','See the results page for this day','pl wide')+btn('redo','','Do this day again','pl wide')+'</p>':'')+btn('home','返回主頁','All days','pl wide');saved()}
+
+function question(){
+ $('pop').hidden=true;const r=ref(),q=get(r),c=cur;let h='';
+ if(REVIEW)h+='<div class="rv">Question '+(D().i+1)+' of '+D().q.length+(q.one?' · recheck: one try, no prompts':'')+'<br><button data-act="back"'+(D().i?'':' disabled')+'>‹ Back</button><button data-act="skip">Skip ›</button></div>';
+ if(q.h)h+=(q.word?'<p class="wd0">'+q.word+'<span>'+F(q.h[0])+'</span></p><p class="en">'+F(q.h[1])+'</p>':'<h1>'+two(q.h)+'</h1>');
+ if(q.t=='show')h+='<p class="q" style="font-weight:400">'+two(q.b)+'</p>'+(q.pic?q.pic.replace(/`(.*?)`/g,(a,m)=>M(m)):'')+(q.b2?'<p>'+two(q.b2)+'</p>':'');
+ if(q.t=='rows'){const k=c.rows;h+='<p>'+two(q.b)+'</p><div class="chips">'+Array.from({length:12},(_,i)=>'<button data-row="'+(i+1)+'" aria-pressed="'+(k==i+1)+'">'+(i+1)+'</button>').join('')+'</div>';
+  if(k){const left=12%k,full=12-left;h+='<div class="sq" style="grid-template-columns:repeat('+k+',22px)">'+Array.from({length:12},(_,i)=>'<u'+(i>=full?' class="x"':'')+'></u>').join('')+'</div><p role="status">'+two(left?['每行 '+k+' 個：還剩 '+left+' 個，不行。',k+' in each row: '+left+' left over. No.']:['每行 '+k+' 個：'+12/k+' 行，**剛好！**',k+' in each row: '+12/k+' row'+(12/k>1?'s':'')+'. **Exactly!**'])+'</p>'}
+  h+='<div class="found">'+(c.found.some(x=>12%x==0)?'<b>剛好排完 '+(S.en?'(fits) ':'')+'</b>'+CH(c.found.filter(x=>12%x==0).sort((a,b)=>a-b)):'')+'</div>'}
+ if(q.s){const [n,k]=q.s,L=STORY[n].slice(0,k);h+='<p class="story">'+L.map((x,i)=>'<span class="'+(i==k-1||k==STORY[n].length?'new':'')+'">'+F('«'+x+'»')+'</span>').join('')+'</p>'}
+ if(q.pic&&!q.t)h+=q.pic;
+ if(q.q)h+='<p class="q">'+two(q.q)+'</p>';
+ if(!teach(q)&&/«/.test((q.q||'')+(q.s?'«':'')))h+='<p class="hint">'+two(['按英文字可看中文','Tap an English word for its Chinese'])+'</p>';
+ if(q.o)h+='<div class="opts">'+order(q.o.length,r).map(i=>{const o=q.o[i],out=c.out.includes(i);return'<button data-o="'+i+'" aria-pressed="'+(c.pick===i)+'"'+(c.done&&i==0?' class="r"':'')+(out||c.done?' disabled':'')+'>'+(q.raw?o[0]:two(o[0]))+'</button>'}).join('')+'</div>';
+ if(q.pick)h+='<div class="chips">'+q.g.map(x=>'<button data-c="'+x+'" aria-pressed="'+c.set.includes(x)+'"'+(c.done?' disabled':'')+(c.done&&rightSet(q).includes(x)?' class="r"':'')+'>'+x+'</button>').join('')+'</div>';
+ $('app').innerHTML=h;foot(q)}
+function foot(q){
+ const c=cur;let f='<div>';
+ if(c.msg)f+='<div class="msg '+c.msg[0]+'" role="status">'+c.msg[1].map(x=>'<div>'+two(x)+'</div>').join('')+'</div>';
+ if(teach(q)){const need=q.t=='rows'&&c.found.length<4;f+='<button class="go" style="width:100%" data-act="cont"'+(need?' disabled':'')+'>'+(need?'再試 '+(4-c.found.length)+' 個數<small class="en">Try '+(4-c.found.length)+' more</small>':'明白了<small class="en">Got it</small>')+'</button>'}
+ else if(c.done)f+='<button class="go" style="width:100%" data-act="cont">繼續<small class="en">Continue</small></button>';
+ else{if(q.a!==undefined){const k=q.spell?[...q.spell,'⌫']:[...'1234567890','⌫'];
+   f+='<div class="scr">'+(q.spell?'<span class="m" style="font-family:inherit">'+esc(c.t)+'</span>':M(c.t))+'</div><div class="keys'+(q.spell?' sp"':'" style="grid-template-columns:repeat(6,minmax(0,1fr))"')+'>'+k.map(x=>x?'<button data-k="'+x+'"'+(x=='⌫'?' aria-label="Delete"':'')+'>'+x+'</button>':'<span></span>').join('')+'</div>'}
+  const ready=q.o?c.pick!==null:q.pick?c.set.length:c.t;
+  f+='<div class="act"><button class="pl" data-act="dk">不知道<small class="en">I don’t know</small></button><button class="go" data-act="check"'+(ready?'':' disabled')+'>看看對不對<small class="en">Check</small></button></div>'}
+ $('foot').innerHTML=f+'</div>'}
+
+// ---- checking. Wrong or "don't know": a hint, then a stronger prompt, then small steps or the answer and a similar question.
+function judge(q){const c=cur;
+ if(q.o)return{ok:c.pick===0,ans:String(c.pick),c:q.o[c.pick][1],h:q.o[c.pick][2]};
+ if(q.pick){const R=rightSet(q),x=c.set.find(v=>!R.includes(v)),miss=R.filter(v=>!c.set.includes(v)).length,[k,a,b]=q.pick,ans=[...c.set].sort((m,n)=>m-n).join('-');
+  if(x!==undefined)return{ok:false,ans,c:k=='c'?'one':k=='f'?(x>a?'mix':'rem'):(x<a?'mix':'rem'),h:k=='c'?['`'+x+'` 只在一行出現，不是兩行都有。','`'+x+'` is in only one of the rows.']:k=='f'?(x>a?no.mixF(a):no.rem(a,x)).map(s=>'`'+x+'`：'+s):(x<a?no.mixM(a):['4 的乘數表沒有這個數。'.replace('4',a),'That is not in the '+a+' times table.']).map(s=>'`'+x+'`：'+s)};
+  if(miss)return{ok:false,ans,c:'miss',h:['選了的都對。還欠 '+miss+' 個。'+(k=='f'?'一對一對找：`1×?`、`2×?`、`3×?`⋯⋯':''),'Everything you picked is right. '+miss+' still missing.'+(k=='f'?' Look for pairs: `1×?`, `2×?`, `3×?`…':'')]};
+  return{ok:true,ans}}
+ const t=q.spell?c.t:String(+c.t),w=(q.w||{})[t];return{ok:t===q.a,ans:t,c:w?w[0]:q.spell?'spell':null,h:w?w[1]:null}}
+function log(q,k){tick();const e={r:ref(),k,t:cur.tries,c:cur.causes,s:Math.round(act/1000),w:Math.round(away/1000),l:looks,at:Date.now()};D().log.push(e);D().at=D().i;cur.done=1;save();online(e.r,{ok:k==0,result:k,tries:e.t,causes:e.c,seconds:e.s,away:e.w,lookups:e.l})}
+function check(dk){
+ const q=get(ref()),c=cur,r=dk?{ok:false,ans:'d'}:judge(q);c.tries.push(r.ans);
+ if(r.ok){log(q,Math.min(c.n,2));c.msg=['g',[['對！','Right!'],q.ex]];return question()}
+ if(r.c&&!c.causes.includes(r.c))c.causes.push(r.c);c.n++;
+ if(q.o&&!dk){c.out.push(c.pick);c.pick=null}
+ const p=q.pick?[['逐個試：除得盡嗎？','Try them one by one: does it divide exactly?'],['由 1 開始，一對一對找。','Start from 1 and look for pairs.']]:q.p||[];
+ if(q.pick&&q.pick[0]=='m'){p[0]=['想想 '+q.pick[1]+' 的乘數表。','Think of the '+q.pick[1]+' times table.'];p[1]=['由 '+q.pick[1]+' 開始，每次加 '+q.pick[1]+'。','Start at '+q.pick[1]+' and keep adding '+q.pick[1]+'.']}
+ if(q.pick&&q.pick[0]=='c'){p[0]=['由第一行開始，逐個數看看第二行有沒有。','Go along the first row and look for each number in the second.'];p[1]=['1 在兩行都有。2 呢？','1 is in both rows. What about 2?']}
+ const left=q.o?q.o.length-c.out.length:9;
+ if(q.one||c.n>2||left<2||(q.isZ&&c.n>1)){ // out of prompts
+  log(q,3);const d=D();
+  if(q.sub){d.q.splice(d.i+1,0,...q.sub.map((_,i)=>ref().split('.')[0]+'.s'+i));c.done=2;c.msg=['b',[['不要緊，我們分開小步做。','No problem. Let’s do it in small steps.']]]}
+  else{if(q.z&&!q.one){d.q.splice(d.i+1,0,ref().split('.')[0]+'.z')}c.msg=['b',[dk?['不要緊，看看答案。','No problem. Here is the answer.']:['還未對，看看答案。','Not quite. Here is the answer.'],...(q.a!==undefined?[['答案：**'+q.a+'**','Answer: **'+q.a+'**']]:[]),q.ex]];if(q.pick)c.set=rightSet(q)}
+  save();return question()}
+ c.msg=['b',c.n==1?[r.h||p[0]]:r.h&&p[1]?[r.h,p[1]]:[r.h||p[1]]];if(!q.pick)c.t='';question()}
+function cont(){const d=D();
+ if(d.i+1>=d.q.length&&!d.again){d.again=1; // end of the day: up to 4 missed questions come back once
+  const k={};d.log.forEach(l=>{if(!l.r.includes('.'))k[l.r]=l.k});d.q.push(...Object.keys(k).filter(i=>k[i]>0).sort((a,b)=>k[b]-k[a]).slice(0,4).map(i=>i+'.r'))}
+ d.i++;if(d.i>=d.q.length){d.i=d.q.length-1;if(!d.done){d.done=Date.now();online('end',{first:d.log.filter(l=>l.k==0).length,answered:d.log.length})}return go('end')}
+ save();render(1)}
+
+// ---- saving online, one row per finished question; rows wait on the device while it is offline
+const online=(item,data)=>{if(REVIEW||VIEW)return;const d=D();if(!d.run)d.run=Results.start('w1d'+S.d);Results.add(d.run,item,{v:V,...data});save()};
+const saved=()=>{const e=$('sv');if(!e||REVIEW)return;const n=Results.waiting();e.innerHTML=n?two(['還有 '+n+' 個答案未儲存到網上。請連接網絡，等一會；或者按下面的「傳送答案」。',n+' answers are not saved online yet. Connect to the internet and wait a moment, or tap “Send my answers” below.']):two(['**答案已經自動儲存，不用再做甚麼。**','**Your answers are saved automatically. Nothing else to do.**'])};
+addEventListener('results',saved);
+
+// ---- answers travel inside the link, after the #, which is never sent to the web server
+const pack=()=>{const d=D(),j=btoa(JSON.stringify([V,S.d,Math.round((d.done||Date.now())/1000),d.done?1:0,d.log.map(l=>[l.r,l.k,l.s,l.w,l.t.join('|'),l.c.join('|'),...l.l])])).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return j+'.'+j.length};
+const unpack=h=>{const [j,n]=h.split('.');if(j.length!=+n)throw Error('cut');const [v,d,at,done,L]=JSON.parse(atob(j.replace(/-/g,'+').replace(/_/g,'/')));
+ return{v:1,ver:v,scr:'gate',d,at:at*1000,days:{[d]:{done,q:[],log:L.map(([r,k,s,w,t,c,...l])=>({r,k,s,w,t:t?t.split('|'):[],c:c?c.split('|'):[],l}))}}}};
+const link=()=>location.origin+location.pathname+'#r='+pack();
+const msg=()=>'我完成了第 '+S.d+' 天的練習。Day '+S.d+' practice:\n'+link();
+const say=(zh,en)=>{const m=$('sm');m.hidden=false;m.innerHTML=two([zh,en])};
+async function toClip(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}const x=document.createElement('textarea');x.value=t;x.readOnly=true;x.style.height='90px';document.body.append(x);x.select();x.setSelectionRange(0,t.length);let k=false;try{k=document.execCommand('copy')}catch(e){}x.remove();return k}
+async function cplink(){if(await toClip(msg()))say('已複製。打開 WhatsApp 或訊息，貼上，然後傳送。','Copied. Open WhatsApp or Messages, paste it and send it.');else say('未能複製，請按「傳送答案」。','Could not copy. Please tap “Send my answers”.')}
+async function send(){if(!navigator.share)return cplink();try{await navigator.share({text:msg()});say('謝謝你！如果未傳送成功，可以再按一次。','Thank you! If it did not send, you can tap the button again.')}catch(e){if(e.name!='AbortError')cplink()}}
+
+// ---- results page (opened from the link)
+const RES=['Right first time','Right after 1 prompt','Right after 2 prompts','Needed the answer or small steps'];
+const pl=s=>s.replace(/[`«»]|\*\*/g,'');
+const lab=(q,o)=>q.raw?(o[0].match(/aria-label="(.*?)"/)||[])[1]:typeof o[0]=='string'?o[0]:o[0][1];
+const ansT=(q,a)=>a=='d'?'I don’t know':q.o?(q.o[+a]?lab(q,q.o[+a]):'?'):a.replace(/-/g,', ');
+const rightT=q=>q.o?lab(q,q.o[0]):q.pick?rightSet(q).join(', '):q.a;
+const qT=q=>q.q[1]+(q.s?' [story '+q.s[0]+', sentences 1–'+q.s[1]+']':'');
+const KIND={z:' (similar question)',r:' (again at the end)',c:' (carried from an earlier day)',s:' (small step)'};
+const kind=r=>{const x=r.split('.')[1];return x?KIND[x[0]]:''};
+function calc(){const d=D(),L=d.log.map(l=>({...l,q:get(l.r)})).filter(l=>l.q),main=L.filter(l=>!/\.[zs]/.test(l.r)&&!l.r.endsWith('.r'));
+ const by=(f,ks)=>ks.map(([k,n])=>{const x=main.filter(l=>f(l.q)==k);return{k,n,t:x.length,ok:x.filter(l=>l.k==0).length,sh:x.filter(l=>l.k==3).length}}).filter(x=>x.t);
+ const cs={},lk={};L.forEach(l=>{l.c.forEach(c=>cs[c]=(cs[c]||0)+1);l.l.forEach(w=>lk[w]=(lk[w]||0)+1)});
+ return{L,main,sk:by(q=>q.sk,SK),wd:by(q=>q.wd,['each','twice','than','factor','product','simplify'].map(w=>[w,w])),cs:Object.entries(cs).sort((a,b)=>b[1]-a[1]),lk:Object.entries(lk).sort((a,b)=>b[1]-a[1]),
+  ok:main.filter(l=>l.k==0).length,stuck:main.filter(l=>l.k==3),again:L.filter(l=>l.r.endsWith('.r')),dk:L.reduce((n,l)=>n+l.t.filter(x=>x=='d').length,0),s:L.reduce((n,l)=>n+l.s,0),w:L.reduce((n,l)=>n+l.w,0),fast:main.filter(l=>l.k&&l.s<=4)}}
+const mins=s=>s<60?s+' seconds':Math.round(s/60)+' minute'+(Math.round(s/60)==1?'':'s');
+function report(){const r=calc(),d=D();let o='WEEK 1, DAY '+S.d+' ANSWERS ('+DAYS[S.d-1].t[1]+')\nDate: '+new Date(S.at).toLocaleString('en-GB')+'\nFinished: '+(d.done?'yes':'NO, stopped early')+'\nVersion: '+S.ver+(S.ver!=V?' (page is now '+V+')':'')+'\nRight first time: '+r.ok+' of '+r.main.length+'\nNeeded the answer or small steps: '+r.stuck.length+'\nAgain at the end: '+r.again.filter(l=>l.k==0).length+' of '+r.again.length+' right first time\n“I don’t know” taps: '+r.dk+'\nTime: '+r.s+'s working, '+r.w+'s away\n\nBY SKILL (right first time)\n'+r.sk.map(s=>s.n+': '+s.ok+'/'+s.t).join('\n')+(r.wd.length?'\n\nBY WORD\n'+r.wd.map(s=>s.n+': '+s.ok+'/'+s.t).join('\n'):'')+'\n\nLIKELY MIX-UPS: '+(r.cs.map(([c,n])=>C[c]+' x'+n).join('; ')||'none')+'\nWORDS LOOKED UP: '+(r.lk.map(([w,n])=>w+' x'+n).join(', ')||'none')+'\n\nEVERY ANSWER\n';
+ r.L.forEach(l=>{o+='['+l.r+'] '+pl(qT(l.q))+kind(l.r)+'\n  '+RES[l.k].toUpperCase()+' | tried: '+l.t.map(a=>pl(ansT(l.q,a))).join(' → ')+(l.k?' | correct: '+pl(rightT(l.q)):'')+(l.c.length?' | maybe: '+l.c.map(c=>C[c]).join('; '):'')+' | '+l.s+'s'+(l.w?' (+'+l.w+'s away)':'')+(l.l.length?' | looked up: '+l.l.join(', '):'')+'\n'});return o}
+function gate(){$('app').innerHTML='<h1>Day '+S.d+' answers received</h1><p>These results are for the person who sent the practice.</p><button class="hold" id="hold"><span>Hold for 2 seconds to open the results<br>長按 2 秒</span></button>';
+ const b=$('hold');let t;const off=()=>{clearTimeout(t);b.classList.remove('on')};b.onpointerdown=()=>{b.classList.add('on');t=setTimeout(()=>go('sum'),2000)};b.onpointerup=b.onpointerleave=b.onpointercancel=off;b.oncontextmenu=e=>e.preventDefault()}
+function summary(){const r=calc(),d=D();
+ if(!r.L.length){$('app').innerHTML='<h1>No answers yet</h1>';return}
+ const tb=(h,l)=>'<h2>'+h+'</h2><table class="sgrid">'+l.map(s=>'<tr><td>'+esc(s.n)+'</td><td><b>'+s.ok+' of '+s.t+'</b></td></tr>').join('')+'</table>';
+ $('app').innerHTML='<h1>Day '+S.d+': '+r.ok+' of '+r.main.length+' right first time</h1><div class="top"><p>'+esc(DAYS[S.d-1].t[1])+'. '+(d.done?'Finished':'<b>Stopped early</b>')+', '+mins(r.s)+' of working time'+(r.w>20?', plus '+mins(r.w)+' away':'')+'.</p><p>'+(r.stuck.length?'Needed the answer or small steps '+r.stuck.length+' time'+(r.stuck.length>1?'s':'')+'.':'Never needed the answer shown.')+(r.again.length?' Of '+r.again.length+' missed questions asked again at the end, '+r.again.filter(l=>l.k==0).length+' were right.':'')+'</p>'+(r.fast.length>1?'<p>'+r.fast.length+' wrong answers came in 4 seconds or less, so some may be guesses.</p>':'')+'</div>'+(S.ver!=V?'<p class="warn">The lesson has been updated since these answers were sent.</p>':'')+
+ '<button class="go wide" data-act="copy" id="cp">Copy all answers</button><p class="en">Copies everything as text, ready to paste into the project chat.</p><div id="cpx"></div>'+
+ tb('By skill, right first time',r.sk)+(r.wd.length?tb('By word, right first time',r.wd):'')+
+ (r.stuck.length?'<h2>Where the prompts were not enough</h2><ul>'+r.stuck.map(l=>'<li>'+F(qT(l.q))+'</li>').join('')+'</ul>':'')+
+ (r.cs.length?'<h2>Likely mix-ups</h2><ul>'+r.cs.map(([c,n])=>'<li>'+esc(C[c])+(n>1?' <b>('+n+' times)</b>':'')+'</li>').join('')+'</ul><p class="en">Guesses from the wrong answers given.</p>':'')+
+ (r.lk.length?'<h2>Words looked up</h2><p>'+r.lk.map(([w,n])=>esc(w)+(n>1?' ×'+n:'')).join(', ')+'</p>':'')+
+ '<h2>Every answer</h2>'+r.L.map(l=>'<div class="a"><p>'+F(qT(l.q))+'<span class="en">'+kind(l.r)+'</span></p><p class="r '+(l.k?'b1':'g1')+'">'+RES[l.k]+' <small>('+l.s+' s)</small></p><p>Tried: '+l.t.map(a=>F(ansT(l.q,a))).join(' → ')+(l.k?'. Correct: '+F(rightT(l.q)):'')+'</p>'+(l.c.length?'<p class="en">'+l.c.map(c=>esc(C[c])).join('. ')+'</p>':'')+'</div>').join('')}
+async function copy(){const t=report(),k=await toClip(t);$('cp').textContent=k?'Copied. Now paste it in the chat':'Select the text below and copy it';if(!k){$('cpx').innerHTML='<textarea readonly aria-label="All answers"></textarea>';$('cpx').firstChild.value=t}}
+
+// ---- input
+function look(w){const k=w.textContent.toLowerCase(),p=$('pop'),q=S.scr=='q'?get(ref()):{};if(!looks.includes(k))looks.push(k);
+ document.querySelectorAll('w.on').forEach(e=>e.classList.remove('on'));w.classList.add('on');
+ p.textContent=q.wd==k&&!q.s&&!cur.done?'今天要記的字，先想一想':DICT[k]||'';p.hidden=false;
+ const r=w.getBoundingClientRect();p.style.top=Math.max(scrollY+4,r.top+scrollY-p.offsetHeight-6)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left+r.width/2-p.offsetWidth/2))+'px';
+ clearTimeout(popT);popT=setTimeout(()=>{p.hidden=true;w.classList.remove('on')},4000)}
+let lp,held=0;
+document.addEventListener('pointerdown',e=>{held=0;const w=e.target.closest('w');clearTimeout(lp);if(w)lp=setTimeout(()=>{held=1;look(w)},450)});
+for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>clearTimeout(lp));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('w'))e.preventDefault()});
+document.addEventListener('click',e=>{if(held){held=0;return}
+ const w=e.target.closest('w');if(w&&!w.closest('button'))return look(w);const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,c=cur;
+ if(d.day)return startDay(+d.day);
+ if(d.o!==undefined){c.pick=+d.o;document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x==b));document.querySelector('[data-act=check]').disabled=false;return}
+ if(d.c){const x=+d.c;c.set=c.set.includes(x)?c.set.filter(y=>y!=x):[...c.set,x];b.setAttribute('aria-pressed',c.set.includes(x));document.querySelector('[data-act=check]').disabled=!c.set.length;return}
+ if(d.row){c.rows=+d.row;if(!c.found.includes(c.rows))c.found.push(c.rows);return question()}
+ if(d.k){if(d.k=='⌫')c.t=c.t.slice(0,-1);else if(c.t.length<(get(ref()).spell?10:5))c.t+=d.k;return foot(get(ref()))}
+ const a=d.act;
+ if(a=='check')check();else if(a=='dk')check(1);else if(a=='cont')cont();
+ else if(a=='en'){S.en=!S.en;save();document.body.classList.toggle('sh',!!S.en);if(S.scr=='q')question();const k=S.scr;if(k!='q')render();else b.textContent=S.en?'只看中文':'中 + EN'}
+ else if(a=='send')send();else if(a=='cplink')cplink();else if(a=='copy')copy();
+ else if(a=='skip')cont();else if(a=='back'){D().i--;D().at=null;save();render(1)}
+ else if(a=='redo'){delete S.days[S.d];startDay(S.d)}else if(a=='reset'){S=fresh();go('home')}
+ else if(a=='peek')open(link(),'_blank');
+ else if(a)go(a)});
+addEventListener('hashchange',()=>location.reload());
+if(VIEW){try{S=unpack(location.hash.slice(3));render()}catch(e){$('app').innerHTML='<h1>This link is incomplete</h1><p>Part of it was cut off. Ask for the answers to be sent again.</p>'}}
+else{if(OPEN&&DAYS[OPEN-1]&&S.scr!='q')S.scr='home';render()}
+</script></body></html>
