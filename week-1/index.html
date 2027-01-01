@@ -340,7 +340,7 @@ const DAYS=[
   l:[['看看記得多少','Recheck','5t0 5r1 5r2 5r3 5r4 5r5 5r6 5r7 5r8 5r9 5r10'],['英文故事','Story','5t1 5s1 5s2 5s3 5s4 5s5 5s6 5s7 5s8'],['自己試','On your own','5u1 5u2']]}];
 
 const NAMES=['Amy','Ben','Tom','Jack','Lily','Lily’s'];
-const DICT={there:'有',are:'是／有',is:'是',a:'一個',the:'（這個）',of:'的',in:'在⋯⋯裏',on:'在⋯⋯上',to:'給',and:'和',has:'有',have:'有',does:'（問句用字）',do:'（問句用字）',pens:'筆',pen:'筆',box:'盒',boxes:'盒',bag:'袋',bags:'袋',sweets:'糖果',apples:'蘋果',books:'書',oranges:'橙',desk:'書桌',dollars:'元',child:'小朋友',each:'每一（個）',twice:'兩倍',as:'像⋯⋯一樣',many:'多',more:'多一些',than:'比',taller:'較高',older:'年紀較大',long:'長',gives:'給',how:'多少',now:'現在',altogether:'一共',cost:'價錢是',costs:'價錢是',factor:'因數',product:'積（相乘的結果）',simplify:'化簡',find:'找出',which:'哪一個',one:'一個',add:'加'};
+const DICT={he:'他',buys:'買',there:'有',are:'是／有',is:'是',a:'一個',the:'（這個）',of:'的',in:'在⋯⋯裏',on:'在⋯⋯上',to:'給',and:'和',has:'有',have:'有',does:'（問句用字）',do:'（問句用字）',pens:'筆',pen:'筆',box:'盒',boxes:'盒',bag:'袋',bags:'袋',sweets:'糖果',apples:'蘋果',books:'書',oranges:'橙',desk:'書桌',dollars:'元',child:'小朋友',each:'每一（個）',twice:'兩倍',as:'像⋯⋯一樣',many:'多',more:'多一些',than:'比',taller:'較高',older:'年紀較大',long:'長',gives:'給',how:'多少',now:'現在',altogether:'一共',cost:'價錢是',costs:'價錢是',factor:'因數',product:'積（相乘的結果）',simplify:'化簡',find:'找出',which:'哪一個',one:'一個',add:'加'};
 // ===== ENGINE =====
 // Each finished question is also sent to the results database by send-results.js. Review mode sends nothing.
 const $=id=>document.getElementById(id);
@@ -397,9 +397,13 @@ function render(top){
  if(S.scr=='home')home();
  if(S.scr=='pause')a.innerHTML='<h1>'+two(['休息一下','Take a break'])+'</h1><p>'+two(['答案已經儲存在這部機。之後用**同一部機**再按同一條連結，就可以繼續。','Your answers are saved on this device. Open the same link on the **same device** to carry on.'])+'</p>'+btn('q','繼續','Continue','go wide')+btn('home','返回主頁','All days','pl wide')+(D().log.length?'<p>'+two(['今天不做了？先傳送已做的部分。','Stopping for today? Send what you have.'])+'</p>'+SEND():'');
  if(S.scr=='end')end();
- if(inQ){cur={pick:null,t:'',set:[],out:[],n:0,tries:[],causes:[],msg:null,done:0,rows:0,found:[]};looks=[];t0=Date.now();act=away=0;question()}
+ if(inQ){cur={pick:null,t:'',set:[],out:[],n:0,tries:[],causes:[],msg:null,done:0,rows:0,found:[]};looks=[];t0=Date.now();act=away=0;if(!S.tip&&hasEn(get(ref())))tip();else question()}
  if(top)scrollTo(0,0);
 }
+const hasEn=q=>!!q.s||/«/.test(JSON.stringify([q.q,q.b,q.b2,q.o]));
+// shown once, just before the first English: how to see a translation, with a word to try
+function tip(){$('app').innerHTML='<h1>'+two(['不懂的英文字，可以看中文','You can see any English word in Chinese'])+'</h1><p class="q" style="font-weight:400">'+two(['**按一下**英文字，中文就會出現，幾秒後自動消失。試試按這句裏的字：','**Tap** an English word and its Chinese appears, then fades after a few seconds. Try one here:'])+'</p><p class="story">'+F('«Tom has 3 apples.»')+'</p><p class="q" style="font-weight:400">'+two(['如果字在**答案按鈕**裏，就要**按住**它，因為按一下是選答案。試試按住：','If the word is inside an **answer button**, **hold** it, because a tap picks the answer. Try holding:'])+'</p><div class="opts"><button data-act="none">'+F('«He buys 3 books.»')+'</button></div><p>'+two(['按多少次都可以，不會扣分。','Use it as often as you like. It never counts against you.'])+'</p>';
+ $('foot').innerHTML='<div><button class="go" style="width:100%" data-act="tipok">明白了<small class="en">Got it</small></button></div>'}
 const SEND=()=>'<p class="opts">'+btn('send','傳送答案','Send my answers','go')+btn('cplink','複製答案','Copy my answers','pl')+'</p><p id="sm" class="warn" role="status" hidden></p>';
 function home(){
  const nx=DAYS.findIndex((d,i)=>!(S.days[i+1]&&S.days[i+1].done))+1;
@@ -422,7 +426,7 @@ function question(){
  if(q.s){const [n,k]=q.s,L=STORY[n].slice(0,k);h+='<p class="story">'+L.map((x,i)=>'<span class="'+(i==k-1||k==STORY[n].length?'new':'')+'">'+F('«'+x+'»')+'</span>').join('')+'</p>'}
  if(q.pic&&!q.t)h+=q.pic;
  if(q.q)h+='<p class="q">'+two(q.q)+'</p>';
- if(!teach(q)&&/«/.test((q.q||'')+(q.s?'«':'')))h+='<p class="hint">'+two(['按英文字可看中文','Tap an English word for its Chinese'])+'</p>';
+ if(hasEn(q))h+='<p class="hint">'+two(/«/.test(JSON.stringify(q.o||''))?['不懂的英文字：按一下看中文；**答案裏的字要按住**。中文幾秒後會消失。','Tap an English word for its Chinese, or hold it if it is inside an answer. It fades after a few seconds.']:['不懂的英文字，按一下就有中文，幾秒後會消失。','Tap an English word for its Chinese. It fades after a few seconds.'])+'</p>';
  if(q.o)h+='<div class="opts">'+order(q.o.length,r).map(i=>{const o=q.o[i],out=c.out.includes(i);return'<button data-o="'+i+'" aria-pressed="'+(c.pick===i)+'"'+(c.done&&i==0?' class="r"':'')+(out||c.done?' disabled':'')+'>'+(q.raw?o[0]:two(o[0]))+'</button>'}).join('')+'</div>';
  if(q.pick)h+='<div class="chips">'+q.g.map(x=>'<button data-c="'+x+'" aria-pressed="'+c.set.includes(x)+'"'+(c.done?' disabled':'')+(c.done&&rightSet(q).includes(x)?' class="r"':'')+'>'+x+'</button>').join('')+'</div>';
  $('app').innerHTML=h;foot(q)}
@@ -535,7 +539,8 @@ document.addEventListener('click',e=>{if(held){held=0;return}
  if(d.k){if(d.k=='⌫')c.t=c.t.slice(0,-1);else if(c.t.length<(get(ref()).spell?10:5))c.t+=d.k;return foot(get(ref()))}
  const a=d.act;
  if(a=='check')check();else if(a=='dk')check(1);else if(a=='cont')cont();
- else if(a=='en'){S.en=!S.en;save();document.body.classList.toggle('sh',!!S.en);if(S.scr=='q')question();const k=S.scr;if(k!='q')render();else b.textContent=S.en?'只看中文':'中 + EN'}
+ else if(a=='none');else if(a=='tipok'){S.tip=1;save();render(1)}
+ else if(a=='en'){S.en=!S.en;save();document.body.classList.toggle('sh',!!S.en);if(S.scr=='q'&&!S.tip&&hasEn(get(ref())))tip();else if(S.scr=='q')question();const k=S.scr;if(k!='q')render();else b.textContent=S.en?'只看中文':'中 + EN'}
  else if(a=='send')send();else if(a=='cplink')cplink();else if(a=='copy')copy();
  else if(a=='skip')cont();else if(a=='back'){D().i--;D().at=null;save();render(1)}
  else if(a=='redo'){delete S.days[S.d];startDay(S.d)}else if(a=='reset'){S=fresh();go('home')}
