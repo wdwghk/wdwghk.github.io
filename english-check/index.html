@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-HK"><head><meta charset="utf-8">
+<title>English check-in 英文小檢查</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light;--top:#2340d9;--ink:#12183a;--soft:#525a80;--line:#ccd3f0;--mango:#ffb000;--tint:#eef1ff;--good:#0b6e4f;--goodbg:#e2f6ee;--bad:#a3231b;--badbg:#fdeceb;--note:#fff3d1}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 -apple-system,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+#wrap{min-height:100%;min-height:100dvh;display:flex;flex-direction:column}
+body.test{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+header{background:var(--top);color:#fff;padding:max(10px,env(safe-area-inset-top)) 16px 12px}
+header>div,main,#foot>div{width:100%;max-width:560px;margin:0 auto}
+.hr{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.hr button{background:none;border:1px solid #ffffff90;border-radius:10px;min-height:40px;padding:0 14px;font-size:15px}
+.prog{height:7px;border-radius:4px;background:#ffffff40;margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;background:var(--mango)}
+main{flex:1;padding:14px 16px 12px}
+#foot{position:sticky;bottom:0;background:var(--tint);border-top:1.5px solid var(--line);padding:10px 12px max(12px,env(safe-area-inset-bottom))}
+#foot:empty{display:none}
+.en{display:block;color:var(--soft);font-size:15px;line-height:1.4;font-weight:400}
+.q{font-size:21px;line-height:1.45;font-weight:600;margin:0 0 10px}
+.big{font-size:34px;margin:6px 0 10px}
+.m{font-family:"STIX Two Text","Times New Roman",serif;font-size:1.12em;white-space:nowrap;font-weight:500}
+.m i{font-style:italic}.m sup{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.85em}.fr b{font-weight:500;border-bottom:1.5px solid;padding:0 4px}.fr u{text-decoration:none;padding:0 4px}
+.story{font-size:19px;line-height:1.55;margin:0 0 10px;padding:8px 14px;background:var(--tint);border-radius:12px}
+w{border-bottom:1.5px dotted #8b96cf;cursor:pointer}w.on{background:var(--mango);border-radius:4px}
+.hint{font-size:14px;color:var(--soft);margin:-4px 0 10px}
+.opts{display:grid;gap:9px}
+.opts button{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:52px;padding:8px 14px;font-size:19px}
+.opts button[aria-pressed=true]{border-color:var(--top);background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--top)}
+.go{background:var(--top);color:#fff;border:0;border-radius:12px;min-height:52px;padding:6px 20px;font-weight:600;line-height:1.2}
+.go:disabled{background:#c3c9e4;cursor:default}
+.pl{background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:52px;padding:6px 14px;line-height:1.2}
+.act{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.act small,.wide small,.opts small{display:block;font-weight:400;font-size:13px}
+.wide{width:100%;margin-top:12px}
+.scr{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--top);border-radius:12px;min-height:50px;padding:2px 14px;font-size:23px;margin-bottom:8px;overflow-x:auto}
+.scr .m::after{content:"";display:inline-block;width:2px;height:1em;background:var(--top);margin-left:2px;vertical-align:-.12em}
+.keys{display:grid;gap:6px;margin-bottom:8px}
+.keys button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:21px;padding:0}
+.keys .v{background:var(--mango);border:0}.keys .nl{font-size:15px;line-height:1.15;background:#fff;border:1.5px solid var(--top);color:var(--top);font-weight:600}
+.lines{font-size:23px;margin:4px 0}.lines div{padding:3px 0;border-bottom:1px solid var(--line)}
+.warn{background:var(--note);border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
+#pop{position:absolute;z-index:9;background:var(--ink);color:#fff;border-radius:10px;padding:6px 14px;font-size:21px;font-weight:600;pointer-events:none;max-width:calc(100vw - 16px)}
+.word{font-size:36px;font-weight:700;line-height:1.2;margin:4px 0}.ctx{font-size:18px;color:var(--soft);margin:0 0 16px}
+.opts .go,.opts .pl{text-align:center;color:inherit}.opts .go{background:var(--top);color:#fff;border:0}
+.hold{touch-action:none;display:block;margin:44px auto 0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--soft);font-size:14px;min-height:48px;padding:6px 16px;position:relative;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hold::before{content:"";position:absolute;inset:0;background:var(--mango);opacity:.5;transform:scaleX(0);transform-origin:left}.hold.on::before{transform:none;transition:transform 2s linear}
+.hold span{position:relative}
+h1{font-size:28px;line-height:1.25;margin:10px 0 12px}h2{font-size:21px;line-height:1.3;margin:28px 0 8px}
+ul{margin:8px 0;padding-left:22px}li{margin:7px 0}
+.sk{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sk small{display:block;color:var(--soft);font-size:14px}
+.pill{flex:none;border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600;white-space:nowrap;background:var(--tint)}
+.pill.g{background:var(--goodbg);color:var(--good)}.pill.b{background:var(--badbg);color:var(--bad)}.pill.y{background:var(--note);color:#6a4a00}
+.top{background:var(--tint);border-radius:12px;padding:12px 16px}.top p{margin:6px 0}
+.a{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}.a p{margin:3px 0}.a .r{font-weight:600}.g1{color:var(--good)}.b1{color:var(--bad)}
+textarea{width:100%;height:150px;font-size:16px;margin-top:10px}
+</style></head><body><div id="wrap"><header id="hd"></header><main id="app"></main><div id="foot"></div></div><div id="pop" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=s=>'<span class="m">'+esc(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><b>$1</b><u>$2</u></span>').replace(/(<[^>]*>|&#\d+;)|([a-z])/g,(a,t,l)=>t||'<i>'+l+'</i>').replace(/[²³⁴]/g,c=>'<sup>'+({'²':2,'³':3,'⁴':4})[c]+'</sup>').replace(/([+×÷])/g,' $1 ').replace(/([\d>)a-z])−/g,'$1 − ')+'</span>';
+const F=s=>s.split('`').map((p,i)=>i%2?M(p):esc(p)).join('');
+
+// ---- reads typed math: 3y and 3(4) mean multiply
+const ev=(s,v)=>{let p=0;const c=()=>s[p]||'',bad=()=>{throw Error('syntax')};
+ const E=()=>{let a=X();while(c()=='+'||c()=='−'){const o=s[p++],b=X();a=o=='+'?a+b:a-b}return a};
+ const X=()=>{let a=U();for(;;){if(c()=='×'){p++;a*=U()}else if(c()=='÷'){p++;a/=U()}else if(/[0-9a-z(]/.test(c()))a*=P();else return a}};
+ const U=()=>c()=='−'?(p++,-U()):c()=='+'?(p++,U()):P();
+ const P=()=>{let a;if(/\d/.test(c())){let n='';while(/\d/.test(c()))n+=s[p++];a=+n}else if(/[a-z]/.test(c())){p++;a=v}else if(c()=='('){p++;a=E();if(c()!=')')bad();p++}else bad();while(c()=='²'||c()=='³')a=s[p++]=='²'?a*a:a*a*a;return a};
+ const r=E();if(p<s.length||!isFinite(r))bad();return r};
+const eq=(a,b)=>[2,5,11].every(v=>Math.abs(ev(a,v)-ev(b,v))<1e-9);
+const ok=s=>{try{ev(s,7);return true}catch(e){return false}};
+
+// ---- why an answer may be wrong
+const C={
+ order:'Puts negative numbers in the wrong order of size',
+ sign:'Loses or mixes up the sign when adding or subtracting across zero',
+ mm:'Subtracting a negative number: treats − (−) as minus',
+ msign:'Sign rule for multiplying: negative × negative',
+ ops:'Works left to right instead of multiplying first',
+ brk:'Does not apply the bracket to everything inside it',
+ pmul:'Reads a power as multiplying (2³ as 2 × 3, or x² as 2 × x)',
+ padd:'Reads a power as adding',
+ pswap:'Swaps the base and the index (2³ as 3²)',
+ lcm:'Mixes up H.C.F. and L.C.M.',
+ notbest:'Finds a common factor or multiple, but not the highest or lowest one',
+ fact:'Mixes up factor and multiple',
+ frac:'Adds the tops and bottoms of fractions separately',
+ side:'Reads 3y as digits side by side (3 and 4 make 34)',
+ add:'Reads a number beside a letter as adding (3y as 3 + y)',
+ sqall:'Squares the number in front as well (2x² as (2x)²)',
+ like:'Joins unlike terms (4a + 3 becomes 7a)',
+ unsimp:'Right value, but not simplified to the end',
+ opw:'Uses the wrong operation',
+ each:'Misses that “each” or “per box” means multiply',
+ rev:'Subtracts in the wrong order',
+ fast:'Thinks “faster” means more seconds',
+ ask:'Misreads what the question is asking for',
+ story:'Misreads what happens in the story'};
+
+// ---- questions. o: choices [text, right?, cause]; a: typed answer; w: known wrong answers; pad: num|expr|work; f: extra easier question if missed
+const Q={
+d1:{sk:'rd',s:'Amy has 3 boxes. There are 12 pens in each box. She gives 5 pens to Ben. How many pens does Amy have now?',q:['題目問甚麼？（不用計算）','What is it asking? (No need to work it out.)'],o:[['Ben 有多少枝筆',0,'ask'],['每盒有多少枝筆',0,'ask'],['Amy 現在有多少枝筆',1],['Amy 有多少個盒',0,'ask']],oe:['How many pens Ben has','How many pens in each box','How many pens Amy has now','How many boxes Amy has']},
+d2:{sk:'rd',s:'Amy has 3 boxes. There are 12 pens in each box. She gives 5 pens to Ben. How many pens does Amy have now?',q:['現在寫出答案。','Now give the answer.'],a:'31',w:{'10':'each','36':'story','7':'each','41':'opw','21':'story','20':'each'}},
+d3:{sk:'rd',s:'Tom runs 100 metres in 18 seconds. Jack is 3 seconds faster than Tom.',q:['誰先到終點？','Who finishes first?'],o:[['Tom',0,'fast'],['Jack',1],['一樣快 (same time)',0,'story']]},
+d4:{sk:'rd',s:'Tom runs 100 metres in 18 seconds. Jack is 3 seconds faster than Tom.',q:['Jack 用了多少秒？','How many seconds does Jack take?'],a:'15',w:{'21':'fast','3':'story','54':'opw','6':'opw'},f:'d4f'},
+d4f:{sk:'wzh',q:['小明跑 100 米用了 20 秒。小強比小明快 4 秒。小強用了多少秒？'],en:'(Chinese only) Ming takes 20 seconds. Keung is 4 seconds faster. How long does Keung take?',a:'16',w:{'24':'fast','4':'story'}},
+d5:{sk:'ren',s:'There are y sweets in each bag. Lily buys 6 bags. Then she eats 5 sweets. How many sweets are left?',q:['用 `y` 寫出答案。','Write the answer using `y`.'],pad:'expr',x:'y',a:'6y−5',w:{'y−5':'each','6+y−5':'each','6y+5':'opw','5−6y':'rev','6(y−5)':'story','y':'like'}},
+d6:{sk:'ren',s:'Subtract 7 from the product of 4 and k.',q:['哪一個是這句的意思？','Which one matches this sentence?'],o:[['`7−4k`',0,'rev'],['`4+k−7`',0,'opw'],['`4(k−7)`',0,'story'],['`4k−7`',1]]}
+};
+// words: [word, phrase, right meaning, others, group]
+[['each','3 pens in each box','每一（個）',['所有','其中一個','另一個'],'wd'],
+ ['altogether','8 pens altogether','一共',['剩下','分開','每次'],'wd'],
+ ['left','3 apples are left','剩下',['左邊','吃掉','一共'],'wd'],
+ ['fewer','2 fewer apples','較少',['較多','相同','很多'],'wd'],
+ ['twice','twice as many','兩倍',['一半','兩個','第二'],'wd'],
+ ['than','taller than Ben','比',['然後','和','像'],'wd'],
+ ['difference','the difference of 9 and 4','差（相減的結果）',['和（相加的結果）','積（相乘的結果）','商（相除的結果）'],'wm'],
+ ['product','the product of 3 and 5','積（相乘的結果）',['產品','差（相減的結果）','和（相加的結果）'],'wm'],
+ ['factor','a factor of 12','因數',['倍數','分數','小數'],'wm'],
+ ['value','find the value','數值',['意思','價錢','方法'],'wm'],
+ ['simplify','simplify 2a + 3a','化簡',['展開','比較','代入'],'wm'],
+ ['ascending','in ascending order','由小至大',['由大至小','由左至右','隨意'],'wm']
+].forEach(([w,c,r,o,g],i)=>{const p=[3,0,2,1,3,1,0,2,1,3,2,0][i],l=o.map(x=>[x,0]);l.splice(p,0,[r,1]);Q['c'+(i+1)]={sk:g,word:w,ctx:c,q:['這個字是甚麼意思？','What does this word mean?'],o:l}});
+const PARTS=[
+ {t:['英文字','English words'],n:['看英文字，選中文意思。有些字可能未學過，不要緊。','See an English word and pick its Chinese meaning. Some may be new to you. That is fine.'],l:Array.from({length:12},(_,i)=>'c'+(i+1))},
+ {t:['英文閱讀','Reading in English'],n:['讀英文短題。有不懂的字，按一下就會看到中文，按多少次都可以。可以用紙和筆。','Read short English problems. Tap any word to see it in Chinese, as often as you like. Paper is fine.'],l:'d1 d2 d3 d4 d5 d6'.split(' ')}];
+const DICT={has:'有',have:'有',boxes:'盒',box:'盒',there:'有',are:'是',pens:'筆',in:'在⋯⋯裏',each:'每一個',she:'她',gives:'給',to:'給',how:'多少',many:'多少',does:'（問句用字）',now:'現在',runs:'跑',metres:'米',seconds:'秒',is:'是',faster:'快一點',than:'比',sweets:'糖果',bag:'袋',bags:'袋',buys:'買',then:'然後',eats:'吃',left:'剩下',subtract:'減',from:'從',the:'（這個）',product:'積（相乘的結果）',of:'的',and:'和'};
+const NAMES=['Amy','Ben','Tom','Jack','Lily'];
+const SK=[['wd','Everyday words'],['wm','Math words'],['rd','Understanding a story'],['ren','Turning words into symbols'],['wzh','Same kind of story, in Chinese']];
+
+// ---- state, kept only on this device
+const VIEW=location.hash.startsWith('#r=');
+const KEY='english-check-1';let S;
+const fresh=()=>({v:1,scr:'start',part:0,i:0,f:null,log:[],began:null,ended:null});
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||S.v!=1)S=fresh();
+const save=()=>{if(VIEW)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let cur={},t0=0,act=0,away=0,looks=[],popT;
+const qid=()=>S.f||PARTS[S.part].l[S.i];
+const two=(a,c)=>F(a[0])+(a[1]?'<span class="en">'+F(a[1])+'</span>':'');
+const btn=(act,zh,en,cl)=>'<button class="'+cl+'" data-act="'+act+'">'+zh+'<small>'+en+'</small></button>';
+const HOLD='<button class="hold" id="hold"><span>成人專用：長按 2 秒<br>For the adult: hold for 2 seconds</span></button>';
+const go=s=>{S.scr=s;save();render(1)};
+
+function render(top){
+ $('pop').hidden=true;const h=$('hd'),a=$('app'),f=$('foot');f.innerHTML='';document.body.classList.toggle('test',S.scr!='sum');
+ const P=PARTS[S.part];
+ h.innerHTML=S.scr=='q'?'<div><div class="hr"><span>'+P.t[0]+' · '+P.t[1]+'</span><button data-act="pause">休息 Break</button></div><div class="prog"><i style="width:'+Math.round(100*S.i/P.l.length)+'%"></i></div></div>':'<div><div class="hr"><span>'+(S.scr=='sum'?'Results':'英文小檢查 English check-in')+'</span></div></div>';
+ const SEND='<p class="opts">'+btn('send','傳送答案','Send my answers','go')+btn('cplink','複製答案','Copy my answers','pl')+'</p><p id="sm" class="warn" role="status" hidden></p>';
+ if(S.scr=='start')a.innerHTML='<h1>看看你認識多少英文<span class="en">Let’s see how much English you know</span></h1><p>'+two(['這不是考試，沒有分數。你的答案只用來決定之後學甚麼。','This is not a test and there is no grade. Your answers only help decide what to learn next.'])+'</p><p>'+two(['只有 2 個短部分：先認字，再讀短題。中間可以休息，答案會儲存在這部機。','There are 2 short parts: words, then short problems. You can rest in between. Answers are saved on this device.'])+'</p><p>'+two(['請自己做，不要查字典或用翻譯。不懂就按「不知道」，不用猜。','Please do it on your own, without a dictionary or translator. If you don’t know, tap “I don’t know”. No need to guess.'])+'</p>'+btn('intro','開始','Start','go wide');
+ if(S.scr=='intro')a.innerHTML='<h1>第 '+(S.part+1)+' 部分：'+P.t[0]+'<span class="en">Part '+(S.part+1)+' of 2: '+P.t[1]+'</span></h1><p>'+two(P.n)+'</p>'+btn('q','開始','Start','go wide');
+ if(S.scr=='pause')a.innerHTML='<h1>休息一下<span class="en">Take a break</span></h1><p>'+two(['答案已經儲存。可以關掉這頁，之後再按同一條連結繼續。','Your answers are saved. You can close this page and open the same link later to carry on.'])+'</p>'+btn('q','繼續','Continue','go wide');
+ if(S.scr=='rest')a.innerHTML='<h1>完成第 1 部分，做得好！<span class="en">Part 1 of 2 is done. Well done!</span></h1><p>'+two(['可以休息一下再繼續。如果想改天再做，再按同一條連結就可以。','Rest for a bit, then carry on. To finish another day, open the same link again.'])+'</p>'+btn('intro','下一部分：'+P.t[0],'Next: '+P.t[1],'go wide')+btn('stop','今天不做了，先傳送','Stop here and send what I have','pl wide');
+ if(S.scr=='end')a.innerHTML='<h1>'+(S.part<PARTS.length?'還差一步！<span class="en">One more step!</span>':'完成了，還差一步！<span class="en">All done. One more step!</span>')+'</h1><p>'+two(['按「傳送答案」，選 WhatsApp 或訊息，傳給給你這條連結的人。','Tap “Send my answers”, choose WhatsApp or Messages, and send it to the person who gave you this link.'])+'</p>'+SEND+(S.part<PARTS.length?btn('resume','繼續做','Carry on with the rest','pl wide'):'');
+ if(S.scr=='gate')a.innerHTML='<h1>Answers received</h1><p>These results are for the person who sent the check-in.</p><button class="hold" id="hold"><span>Hold for 2 seconds to open the results<br>長按 2 秒</span></button>';
+ if(S.scr=='sum')summary();
+ if(S.scr=='q'){cur={pick:null,t:'',lines:[]};looks=[];t0=Date.now();act=away=0;question()}
+ if(top)scrollTo(0,0);bindHold();
+}
+function question(warn){
+ $('pop').hidden=true;
+ const id=qid(),q=Q[id];let h='';
+ if(q.s)h+='<p class="q">'+two(q.q)+'</p><p class="story">'+esc(q.s).replace(/[A-Za-z]+/g,w=>NAMES.includes(w)?w:w.length==1?'<i>'+w+'</i>':'<w>'+w+'</w>')+'</p><p class="hint">按英文字可看中文 · Tap a word for Chinese</p>';
+ if(q.word)h+='<p class="word">'+q.word+'</p><p class="ctx">'+esc(q.ctx)+'</p>';
+ if(!q.s)h+='<p class="q">'+two(q.q)+'</p>';if(q.b)h+='<p class="big">'+M(q.b)+'</p>';
+ if(q.o)h+='<div class="opts">'+q.o.map((o,i)=>'<button data-o="'+i+'" aria-pressed="'+(cur.pick===i)+'">'+F(o[0])+'</button>').join('')+'</div>';
+ if(q.pad=='work')h+='<div class="lines">'+cur.lines.map(l=>'<div>= '+M(l)+'</div>').join('')+'</div>';
+ if(warn)h+='<p class="warn">'+two(['請檢查一下輸入的內容，好像未寫完。','Please check what you typed. It looks unfinished.'])+'</p>';
+ $('app').innerHTML=h;
+ let f='<div>';
+ if(!q.o){const k=q.pad?[...'789÷(',...'456×)',...'123−'+(q.x||'²'),...'0+','²','⌫']:[...'789',...'456',...'123','−','0','⌫'];
+  if(q.pad&&!q.x)k.splice(k.indexOf('²'),1,'');
+  if(q.pad)k.push(q.pad=='work'?'nl':'');
+  f+='<div class="scr">'+(q.pad=='work'?'= ':'')+M(cur.t)+'</div><div class="keys" style="grid-template-columns:repeat('+(q.pad?5:3)+',minmax(0,1fr))">'+k.map(x=>x==='nl'?'<button class="nl" data-k="nl">下一行<br>next line</button>':x?'<button data-k="'+x+'"'+(x==q.x?' class="v"':'')+(x=='⌫'?' aria-label="Delete"':'')+'>'+(x==q.x?M(x):x)+'</button>':'<span></span>').join('')+'</div>'}
+ const ready=q.o?cur.pick!==null:cur.t||cur.lines.length;
+ f+='<div class="act">'+btn('dk','不知道','I don’t know','pl')+'<button class="go" data-act="next"'+(ready?'':' disabled')+'>'+(q.pad=='work'?'做完了<small>Finished</small>':'下一題<small>Next</small>')+'</button></div></div>';
+ $('foot').innerHTML=f;
+}
+function judge(q,dk,cur){
+ const r={ok:false,c:null};if(dk)return r;
+ if(q.o){r.ans=cur.pick;r.ok=!!q.o[cur.pick][1];r.c=r.ok?null:q.o[cur.pick][2]||null;return r}
+ const L=[...cur.lines];if(cur.t)L.push(cur.t);const last=L[L.length-1];r.ans=last;if(q.pad=='work')r.lines=L;
+ const val=q.pad=='work'?String(ev(last,q.v)).replace('-','−'):last;
+ r.ok=eq(val,q.a);
+ if(r.ok&&q.simp&&((last.match(/[a-z]/g)||[]).length!=1||(last.match(/[+−]/g)||[]).length>1)){r.ok=false;r.c='unsimp'}
+ if(q.pad=='work'){const t=ev(q.a,0);const b=L.findIndex(l=>Math.abs(ev(l,q.v)-t)>1e-9);if(b>=0)r.bad=b+1;if(r.ok&&!/^−?\d+$/.test(last)){r.ok=false;r.c='unsimp'}}
+ if(!r.ok&&!r.c){const k=Object.keys(q.w).find(w=>eq(w,val));if(k)r.c=q.w[k]}
+ return r}
+function submit(dk){
+ const id=qid(),q=Q[id];
+ if(!dk&&!q.o&&[...cur.lines,cur.t].some(l=>l&&!ok(l)))return question(1);
+ const r=judge(q,dk,cur);tick();S.log.push({id,dk:!!dk,...r,s:Math.round(act/1000),aw:Math.round(away/1000),look:looks});
+ if(!S.began)S.began=Date.now();S.ended=Date.now();
+ if(!r.ok&&q.f&&!S.f)S.f=q.f;else{S.f=null;S.i++}
+ if(S.i>=PARTS[S.part].l.length){S.part++;S.i=0;S.scr=S.part<PARTS.length?'rest':'end'}
+ save();render(1)}
+
+// ---- time: counts only while the page is showing; more than 2 minutes without a touch counts as away
+const IDLE=120000;
+function tick(hid){const n=Date.now(),d=n-t0;t0=n;if(hid)away+=d;else{act+=Math.min(d,IDLE);away+=Math.max(0,d-IDLE)}}
+document.addEventListener('visibilitychange',()=>tick(!document.hidden));
+document.addEventListener('pointerdown',()=>tick(),true);
+
+// ---- answers travel inside the link, after the #, which is never sent to the web server
+const WORDS=Object.keys(DICT);
+const pack=()=>{const d=[1,Math.round((S.ended||0)/1000),S.log.map(l=>[l.id,l.dk?-1:typeof l.ans=='number'?l.ans:l.ans.replace(/−/g,'-').replace(/×/g,'*').replace(/÷/g,'/').replace(/²/g,'^'),l.s,l.aw||0,...(l.look||[]).map(w=>WORDS.indexOf(w))])];
+ const j=btoa(JSON.stringify(d)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return j+'.'+j.length};
+const unpack=h=>{const [j,n]=h.split('.');if(j.length!=+n)throw Error('cut');const d=JSON.parse(atob(j.replace(/-/g,'+').replace(/_/g,'/')));
+ return{v:1,scr:'gate',part:PARTS.length,i:0,f:null,ended:d[1]*1000,log:d[2].map(([id,a,s,aw,...k])=>{const q=Q[id],dk=a===-1;if(!q)throw Error('id');
+  return{id,dk,...judge(q,dk,q.o?{pick:a}:{t:String(a).replace(/-/g,'−').replace(/\*/g,'×').replace(/\//g,'÷').replace(/\^/g,'²'),lines:[]}),s,aw,look:k.map(x=>WORDS[x])}})}};
+const msg=()=>'我完成了英文小檢查。I finished the English check-in:\n'+location.href.split('#')[0]+'#r='+pack();
+const say=(zh,en)=>{const m=$('sm');m.hidden=false;m.innerHTML=two([zh,en])};
+async function toClip(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}const x=document.createElement('textarea');x.value=t;x.readOnly=true;x.style.height='90px';document.body.append(x);x.select();x.setSelectionRange(0,t.length);let k=false;try{k=document.execCommand('copy')}catch(e){}x.remove();return k}
+async function cplink(){if(await toClip(msg()))say('已複製。打開 WhatsApp 或訊息，貼上，然後傳送。','Copied. Open WhatsApp or Messages, paste it and send it.');else say('未能複製，請按「傳送答案」。','Could not copy. Please tap “Send my answers”.')}
+async function send(){if(!navigator.share)return cplink();try{await navigator.share({text:msg()});say('謝謝你！如果未傳送成功，可以再按一次。','Thank you! If it did not send, you can tap the button again.')}catch(e){if(e.name!='AbortError')cplink()}}
+
+// ---- results
+const ansT=(q,l)=>l.dk?'I don’t know':q.o?q.oe?q.oe[l.ans]:q.o[l.ans][0]:l.lines?l.lines.map(x=>'`'+x+'`').join('  →  '):'`'+l.ans+'`';
+const rightT=q=>q.o?(i=>q.oe?q.oe[i]:q.o[i][0])(q.o.findIndex(o=>o[1])):'`'+q.a+'`';
+const qT=q=>(q.word?'“'+q.word+'” ('+q.ctx+')':(q.s?'“'+q.s+'” ':'')+(q.en||q.q[1])+(q.b?' `'+q.b+'`':''));
+function calc(){
+ const sk=SK.map(([k,n])=>{const l=S.log.filter(x=>Q[x.id].sk==k),g=l.filter(x=>x.ok).length;return{k,n,g,t:l.length,dk:l.filter(x=>x.dk).length,st:!l.length?'-':g==l.length?'g':g==0?'b':'y'}}).filter(s=>s.t||s.k!='wzh');
+ const cs={};S.log.forEach(l=>{if(l.c)(cs[l.c]=cs[l.c]||[]).push(l.id)});
+ const G=ks=>{const l=S.log.filter(x=>ks.includes(Q[x.id].sk));return[l.filter(x=>x.ok).length,l.length]};
+ const read=[],wd=G(['wd']),wm=G(['wm']),en=G(['rd','ren']),w=[wd[0]+wm[0],wd[1]+wm[1]],R=x=>x[0]/x[1],got=id=>S.log.find(l=>l.id==id);
+ if(w[1]>=8)read.push('Single words: '+wd.join(' of ')+' everyday words and '+wm.join(' of ')+' math words.'+(R(wd)-R(wm)>.3?' The math words are the weaker set.':R(wm)-R(wd)>.3?' The everyday words are the weaker set.':''));
+ if(w[1]>=8&&en[1]>=5)read.push('Reading: '+en.join(' of ')+'. '+(R(w)>=.75&&R(en)<.6?'Most words were known, but whole problems were harder. That points to putting the sentence together, more than vocabulary.':R(w)<.6&&R(en)<.6?'Both words and whole problems were hard, so start with words and keep the sentences very short.':R(w)<.6?'Problems went better than single words, possibly helped by tapping words for Chinese.':'Words and reading were both fairly steady.'));
+ const a=got('d1'),b=got('d2'),f=got('d4'),z=got('d4f');
+ if(a&&b&&a.ok&&!b.ok)read.push('In the pens story, the question itself was understood but the answer was wrong. The trouble came after working out what was being asked.');
+ if(a&&!a.ok)read.push('In the pens story, what the question asks for was not picked out correctly.');
+ if(f&&!f.ok&&z)read.push(z.ok?'The “faster than” story was missed in English but right in Chinese, so the English got in the way.':'The “faster than” story was missed in both English and Chinese, so the idea needs teaching, not only the words.');
+ const lk={};S.log.forEach(l=>(l.look||[]).forEach(x=>lk[x]=(lk[x]||0)+1));
+ // pace, compared with this student's own usual time in the same part
+ const slow=[],fast=[];for(const p of PARTS){const l=S.log.filter(x=>p.l.includes(x.id)&&!x.dk),t=l.map(x=>x.s).sort((x,y)=>x-y),m=t[t.length>>1];if(t.length<5)continue;l.forEach(x=>{if(x.ok&&x.s>=8&&x.s>=2*m)slow.push(x.id);if(!x.ok&&x.s<=3)fast.push(x.id)})}
+ return{sk,cs,read,lk,slow,fast,act:S.log.reduce((n,l)=>n+l.s,0),aw:S.log.reduce((n,l)=>n+(l.aw||0),0),tot:S.log.filter(l=>l.ok).length,dk:S.log.filter(l=>l.dk).length,left:PARTS.flatMap(p=>p.l).filter(i=>!S.log.some(l=>l.id==i)).length}}
+const short=id=>Q[id].word||({d1:'pens story: what it asks',d2:'pens story: answer',d3:'race story: who wins',d4:'race story: answer',d4f:'race story in Chinese',d5:'sweets story with y',d6:'“product of 4 and k”'})[id];
+const mins=s=>s<60?s+' seconds':Math.round(s/60)+' minute'+(Math.round(s/60)==1?'':'s');
+const plain=s=>s.replace(/`/g,'');
+function report(){const r=calc();let o='ENGLISH CHECK-IN ANSWERS\nDate: '+(S.ended?new Date(S.ended).toLocaleString('en-GB'):'-')+'\nRight: '+r.tot+' of '+S.log.length+' answered; don’t know: '+r.dk+'; not reached: '+r.left+'\n\nBY SKILL\n'+r.sk.map(s=>s.n+': '+(s.t?s.g+'/'+s.t:'not reached')).join('\n')+'\n\nWORDS LOOKED UP: '+(Object.entries(r.lk).map(([w,n])=>w+' x'+n).join(', ')||'none')+'\nTIME: '+r.act+'s working, '+r.aw+'s away\nRIGHT BUT SLOW: '+(r.slow.map(short).join(', ')||'none')+'\nFAST AND WRONG: '+(r.fast.map(short).join(', ')||'none')+'\n\nEVERY ANSWER\n';
+ S.log.forEach(l=>{const q=Q[l.id];o+='['+l.id+'] '+plain(qT(q))+'\n  '+(l.ok?'RIGHT':l.dk?'DONT KNOW':'WRONG')+' | answer: '+plain(ansT(q,l))+(l.ok?'':' | correct: '+plain(rightT(q)))+(l.bad?' | first wrong line: '+l.bad:'')+(l.c?' | maybe: '+C[l.c]:'')+' | '+l.s+'s'+(l.aw?' (+'+l.aw+'s away)':'')+(l.look&&l.look.length?' | looked up: '+l.look.join(', '):'')+'\n'});return o}
+function summary(){
+ const r=calc(),a=$('app');
+ if(!S.log.length){a.innerHTML='<h1>No answers yet</h1><p>Results appear here once some questions are answered.</p>';return}
+ const pill={g:['g','All right'],y:['y','Mixed'],b:['b','Needs work'],'-':['','Not reached']};
+ let h='<h1>'+r.tot+' of '+S.log.length+' right</h1><div class="top">'+r.read.map(x=>'<p>'+esc(x)+'</p>').join('')+'<p>“I don’t know” was used '+r.dk+' time'+(r.dk==1?'':'s')+(r.left?'. '+r.left+' questions were not reached':'')+'.</p></div>';
+ h+='<button class="go wide" data-act="copy" id="cp">Copy all answers</button><p class="en">Copies everything as text, ready to paste into the project chat.</p><div id="cpx"></div>';
+ h+='<h2>Skill by skill</h2>'+r.sk.map(s=>'<div class="sk"><span>'+esc(s.n)+'<small>'+(s.t?s.g+' of '+s.t+' right'+(s.dk?', '+s.dk+' “don’t know”':''):'')+'</small></span><span class="pill '+pill[s.st][0]+'">'+pill[s.st][1]+'</span></div>').join('')+'<p class="en">Each skill had only 1 to 6 questions, so this is a first look, not a final verdict.</p>';
+ const cs=Object.entries(r.cs).sort((x,y)=>y[1].length-x[1].length);
+ if(cs.length)h+='<h2>Likely mix-ups</h2><ul>'+cs.map(([c,l])=>'<li>'+esc(C[c])+(l.length>1?' <b>('+l.length+' times)</b>':' (once)')+'</li>').join('')+'</ul><p class="en">Guesses from the wrong answers given. Asking “how did you get that?” is the best check.</p>';
+ const lk=Object.entries(r.lk).sort((x,y)=>y[1]-x[1]);if(lk.length)h+='<h2>Words looked up</h2><p>'+lk.map(([w,n])=>esc(w)+(n>1?' ×'+n:'')).join(', ')+'</p>';
+ h+='<h2>Time</h2><p>'+mins(r.act)+' of working time'+(r.aw>20?', plus '+mins(r.aw)+' away from the page, which is not counted':'')+'.</p>'+(r.slow.length?'<p><b>Right, but slow:</b> '+r.slow.map(x=>esc(short(x))).join(', ')+'. Probably not automatic yet.</p>':'')+(r.fast.length?'<p><b>Wrong in 3 seconds or less:</b> '+r.fast.map(x=>esc(short(x))).join(', ')+'. Possibly a guess.</p>':'');
+ h+='<h2>Every answer</h2>'+S.log.map(l=>{const q=Q[l.id];return'<div class="a"><p>'+F(qT(q))+'</p><p class="r '+(l.ok?'g1':'b1')+'">'+(l.ok?'Right':l.dk?'Didn’t know':'Wrong')+(l.dk?'':': '+F(ansT(q,l)))+' <small>('+l.s+' s)</small></p>'+(l.ok?'':'<p>Correct answer: '+F(rightT(q))+'</p>')+(l.bad&&!l.ok?'<p>First wrong line: line '+l.bad+'</p>':'')+(l.c?'<p class="en">'+esc(C[l.c])+'</p>':'')+'</div>'}).join('');
+ a.innerHTML=h}
+async function copy(){const t=report();let done=false;try{await navigator.clipboard.writeText(t);done=true}catch(e){}
+ $('cpx').innerHTML='<textarea readonly aria-label="All answers"></textarea>';const x=$('cpx').firstChild;x.value=t;
+ if(!done){x.focus();x.setSelectionRange(0,t.length);try{done=document.execCommand('copy')}catch(e){}}
+ $('cp').textContent=done?'Copied. Now paste it in the chat':'Select the text below and copy it';if(done)$('cpx').innerHTML=''}
+
+// ---- input
+function bindHold(){const b=$('hold');if(!b)return;let t;const off=()=>{clearTimeout(t);b.classList.remove('on')};
+ b.onpointerdown=()=>{b.classList.add('on');t=setTimeout(()=>{go('sum')},2000)};b.onpointerup=b.onpointerleave=b.onpointercancel=off;b.oncontextmenu=e=>e.preventDefault()}
+function look(w){const k=w.textContent.toLowerCase(),p=$('pop');if(!looks.includes(k))looks.push(k);
+ document.querySelectorAll('w.on').forEach(e=>e.classList.remove('on'));w.classList.add('on');p.textContent=DICT[k]||'';p.hidden=false;
+ const r=w.getBoundingClientRect();p.style.top=(r.top+scrollY-p.offsetHeight-6)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left+r.width/2-p.offsetWidth/2))+'px';
+ clearTimeout(popT);popT=setTimeout(()=>{p.hidden=true;w.classList.remove('on')},4000)}
+let lp;
+document.addEventListener('pointerdown',e=>{const w=e.target.closest('w');clearTimeout(lp);if(w)lp=setTimeout(()=>look(w),450)});
+for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>clearTimeout(lp));
+document.addEventListener('contextmenu',e=>{if(e.target.closest('w'))e.preventDefault()});
+document.addEventListener('click',e=>{
+ const w=e.target.closest('w');if(w)return look(w);const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.o!==undefined){cur.pick=+d.o;document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x==b));document.querySelector('[data-act=next]').disabled=false;return}
+ if(d.k){if(d.k=='nl'){if(!cur.t)return;if(!ok(cur.t))return question(1);cur.lines.push(cur.t);cur.t=''}
+  else if(d.k=='⌫'){if(cur.t)cur.t=cur.t.slice(0,-1);else if(cur.lines.length)cur.t=cur.lines.pop()}
+  else if(cur.t.length<24)cur.t+=d.k;return question()}
+ const a=d.act;if(!a)return;
+ if(a=='next')submit();else if(a=='dk')submit(1);
+ else if(a=='stop')go('end');else if(a=='resume')go(S.i||S.f?'q':'intro');
+ else if(a=='send')send();else if(a=='cplink')cplink();
+ else if(a=='copy')copy();
+ else go(a)});
+addEventListener('hashchange',()=>location.reload());
+if(VIEW){try{S=unpack(location.hash.slice(3));render()}catch(e){$('app').innerHTML='<h1>This link is incomplete</h1><p>Part of it was cut off. Ask for the answers to be sent again.</p>'}}else render();
+</script></body></html>
