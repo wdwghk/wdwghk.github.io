@@ -101,6 +101,8 @@ button,w{-webkit-tap-highlight-color:transparent}
 .story{line-height:2.35;padding:6px 14px 2px}.story span{padding:0}@media(max-width:480px){.story{line-height:2.2;font-size:18px}}
 @media(min-width:700px){.story{line-height:3;padding:4px 16px 0}}
 .story .enl{line-height:inherit;font-size:1em;padding:0;display:inline}
+.rem{margin:0 0 8px;font-size:16px;font-weight:600;line-height:1.4;color:#4a3500}.rem .en{font-size:14px}.pl.hi{border-color:var(--mango);box-shadow:inset 0 0 0 1.5px var(--mango);background:#fffaf0}
+.dkd,.dkh{display:inline-block;padding:12px 22px;border-radius:12px;font-size:19px}.dkh{background:var(--note);color:#4a3500}
 </style></head><body><div id="wrap"><header id="hd"></header><main id="app"></main><div id="foot"></div></div>
 <script>
 'use strict';
@@ -402,10 +404,20 @@ function render(top){
  if(S.scr=='home')home();
  if(S.scr=='pause')a.innerHTML='<h1>'+two(['休息一下','Take a break'])+'</h1><p>'+two(['答案已經儲存在這部機。之後用**同一部機**再按同一條連結，就可以繼續。','Your answers are saved on this device. Open the same link on the **same device** to carry on.'])+'</p>'+btn('q','繼續','Continue','go wide')+btn('home','返回主頁','All days','pl wide')+(D().log.length?'<p>'+two(['今天不做了？先傳送已做的部分。','Stopping for today? Send what you have.'])+'</p>'+SEND():'');
  if(S.scr=='end')end();
- if(inQ){cur={pick:null,t:'',set:[],out:[],n:0,tries:[],causes:[],msg:null,done:0,rows:0,found:[]};looks=[];t0=Date.now();act=away=0;if(!S.tip&&hasEn(get(ref())))tip();else question()}
+ if(inQ){cur={pick:null,t:'',set:[],out:[],n:0,tries:[],causes:[],msg:null,done:0,rows:0,found:[]};looks=[];t0=Date.now();act=away=0;screen()}
  if(top)scrollTo(0,0);
 }
 const hasEn=q=>!!q.s||/«/.test(JSON.stringify([q.q,q.b,q.b2,q.o]));
+// what goes on screen for a question: the one-time tips come first
+const screen=()=>{const q=get(ref());if(!S.tk&&!teach(q)&&!q.one)tipDk();else if(!S.tip&&hasEn(q))tip();else question()};
+// shown once, before the first question: "I don't know" gives hints here
+function tipDk(){$('app').innerHTML='<h1>'+two(['不懂？按「不知道」','Not sure? Tap “I don’t know”'])+'</h1><p class="q" style="font-weight:400">'+two(['這裏跟之前的小檢查不同：按「不知道」，就會有**提示**，一步一步教你。','This is different from the earlier check-ins: here, “I don’t know” gives you **hints** that guide you step by step.'])+'</p><p style="text-align:center;margin:18px 0"><span class="pl dkd">不知道</span> → <span class="dkh">提示</span></p><p class="q" style="font-weight:400">'+two(['不用猜。按多少次都可以，不會扣分。','No need to guess. Use it as often as you like. It never counts against you.'])+'</p>';
+ $('foot').innerHTML='<div><button class="go" style="width:100%" data-act="tkok">明白了<small class="en">Got it</small></button></div>'}
+// ---- week 1 reminder to use "I don't know". It shows on the next question after 2 questions missed without tapping it, or after
+// one wrong answer given within 3 seconds, and on any question left for 60 seconds. Tapping the button starts the count again.
+const REMIND={missed:2,fast:3,stuck:60};let stuckT;
+const remind=()=>{cur.rem=1;cur.remShown=1;D().mis=0};
+const armStuck=()=>{clearTimeout(stuckT);const c=cur;stuckT=setTimeout(()=>{if(cur!==c||S.scr!='q'||c.done||c.tries.length||!document.querySelector('[data-act=dk]'))return;if(document.hidden)return armStuck();remind();save();foot(get(ref()))},REMIND.stuck*1000)};
 // shown once, just before the first English: how to see a translation, with a word to try
 function tip(){$('app').innerHTML='<h1>'+two(['不懂的英文字，可以看中文','You can see any English word in Chinese'])+'</h1><p class="q" style="font-weight:400">'+two(['**按一下**英文字，中文就會出現，10 秒後慢慢消失。試試按這句裏的字：','**Tap** an English word and its Chinese appears, then fades after 10 seconds. Try one here:'])+'</p><p class="story">'+F('«Tom has 3 apples.»')+'</p><p class="q" style="font-weight:400">'+two(['如果字在**答案按鈕**裏，就要**按住**它，因為按一下是選答案。試試按住：','If the word is inside an **answer button**, **hold** it, because a tap picks the answer. Try holding:'])+'</p><div class="opts"><button data-act="none">'+F('«He buys 3 books.»')+'</button></div><p>'+two(['按多少次都可以，不會扣分。','Use it as often as you like. It never counts against you.'])+'</p>';
  $('foot').innerHTML='<div><button class="go" style="width:100%" data-act="tipok">明白了<small class="en">Got it</small></button></div>'}
@@ -413,7 +425,7 @@ const SEND=()=>'<p class="opts">'+btn('send','傳送答案','Send my answers','g
 function home(){
  const nx=DAYS.findIndex((d,i)=>!(S.days[i+1]&&S.days[i+1].done))+1;
  $('app').innerHTML=(REVIEW?'<div class="rv"><b>'+(TEST?'Test page. Nothing here is saved to anyone’s results.':'Review version.')+'</b> All five days are open, answers here are kept apart from real ones, and you can skip or go back. Try wrong answers and “I don’t know” to see the prompts. The student’s version hides the English help lines unless the button at the top is tapped.<br><button data-act="reset">Clear my review answers</button></div>':'')+
- '<h1>'+two(['五天，每天學一樣新東西','Five days, one new thing each day'])+'</h1><p>'+two(['每天先溫習，再學新的。答錯沒關係，會有提示。','Each day starts with recall, then something new. Wrong answers are fine: you get prompts.'])+'</p>'+
+ '<h1>'+two(['五天，每天學一樣新東西','Five days, one new thing each day'])+'</h1><p>'+two(['每天先溫習，再學新的。不懂就按「不知道」，會有提示。答錯也沒關係。','Each day starts with recall, then something new. If you’re not sure, tap “I don’t know” for a hint. Wrong answers are fine too.'])+'</p>'+
  DAYS.map((d,i)=>{const n=i+1,s=S.days[n],can=canOpen(n),dn=s&&s.done;return'<button class="day'+(dn?' done':n==nx&&can?' now':'')+'" data-day="'+n+'"'+(can?'':' disabled')+'><span class="n">'+(dn?'✓':n)+'</span><span class="tx">'+two(d.t)+(REVIEW?'<small>New: '+esc(d.new[1])+'</small>':'<small>'+(dn?'完成了':s?'未做完，按這裏繼續':can?'可以開始':S.days[n-1]&&S.days[n-1].done?'明天開放':'先完成前一天')+'</small>')+'</span></button>'}).join('')+
  (REVIEW?'':'<p class="hint">'+two(['答案儲存在這部機。每天請用同一部機。','Answers stay on this device. Please use the same one every day.'])+'</p>')}
 function end(){
@@ -422,6 +434,7 @@ function end(){
 
 function question(){
  clearPops();const r=ref(),q=get(r),c=cur;let h='';
+ if(!teach(q)&&!c.seen){c.seen=1;if((D().mis||0)>=REMIND.missed)remind();armStuck()}
  if(REVIEW)h+='<div class="rv">Question '+(D().i+1)+' of '+D().q.length+(q.one?' · recheck: one try, no prompts':'')+'<br><button data-act="back"'+(D().i?'':' disabled')+'>‹ Back</button><button data-act="skip">Skip ›</button></div>';
  if(q.h)h+=(q.word?'<p class="wd0">'+q.word+'<span>'+F(q.h[0])+'</span></p><p class="en">'+F(q.h[1])+'</p>':'<h1>'+two(q.h)+'</h1>');
  if(q.t=='show')h+='<p class="q" style="font-weight:400">'+two(q.b)+'</p>'+(q.pic?q.pic.replace(/`(.*?)`/g,(a,m)=>M(m)):'')+(q.b2?'<p>'+two(q.b2)+'</p>':'');
@@ -443,7 +456,8 @@ function foot(q){
  else{if(q.a!==undefined){const k=q.spell?[...q.spell,'⌫']:[...'1234567890','⌫'];
    f+='<div class="scr">'+(q.spell?'<span class="m" style="font-family:inherit">'+esc(c.t)+'</span>':M(c.t))+'</div><div class="keys'+(q.spell?' sp"':'" style="grid-template-columns:repeat(6,minmax(0,1fr))"')+'>'+k.map(x=>x?'<button data-k="'+x+'"'+(x=='⌫'?' aria-label="Delete"':'')+'>'+x+'</button>':'<span></span>').join('')+'</div>'}
   const ready=q.o?c.pick!==null:q.pick?c.set.length:c.t;
-  f+='<div class="act"><button class="pl" data-act="dk">不知道<small class="en">I don’t know</small></button><button class="go" data-act="check"'+(ready?'':' disabled')+'>看看對不對<small class="en">Check</small></button></div>'}
+  if(c.rem)f+='<p class="rem" role="status">'+two(q.one?['不肯定？按「不知道」就可以，不用猜。','Not sure? Just tap “I don’t know”. No need to guess.']:['不肯定？按「不知道」，會有提示教你，不用猜。','Not sure? Tap “I don’t know” for a hint. No need to guess.'])+'</p>';
+  f+='<div class="act"><button class="pl'+(c.rem?' hi':'')+'" data-act="dk">不知道<small class="en">I don’t know</small></button><button class="go" data-act="check"'+(ready?'':' disabled')+'>看看對不對<small class="en">Check</small></button></div>'}
  $('foot').innerHTML=f+'</div>'}
 
 // ---- checking. Wrong or "don't know": a hint, then a stronger prompt, then small steps or the answer and a similar question.
@@ -454,11 +468,12 @@ function judge(q){const c=cur;
   if(miss)return{ok:false,ans,c:'miss',h:['選了的都對。還欠 '+miss+' 個。'+(k=='f'?'一對一對找：`1×?`、`2×?`、`3×?`⋯⋯':''),'Everything you picked is right. '+miss+' still missing.'+(k=='f'?' Look for pairs: `1×?`, `2×?`, `3×?`…':'')]};
   return{ok:true,ans}}
  const t=q.spell?c.t:String(+c.t),w=(q.w||{})[t];return{ok:t===q.a,ans:t,c:w?w[0]:q.spell?'spell':null,h:w?w[1]:null}}
-function log(q,k){tick();const e={r:ref(),k,t:cur.tries,c:cur.causes,s:Math.round(act/1000),w:Math.round(away/1000),l:looks,at:Date.now()};D().log.push(e);D().at=D().i;cur.done=1;save();online(e.r,{ok:k==0,result:k,tries:e.t,causes:e.c,seconds:e.s,away:e.w,lookups:e.l,sk:q.sk||Q[e.r.split('.')[0]].sk,wd:q.wd,q:pl(qT(q)),said:e.t.map(a=>pl(ansT(q,a))),right:pl(rightT(q)),total:total()})}
+function log(q,k){tick();const e={r:ref(),k,t:cur.tries,c:cur.causes,s:Math.round(act/1000),w:Math.round(away/1000),l:looks,at:Date.now()};D().log.push(e);D().at=D().i;cur.done=1;save();online(e.r,{ok:k==0,result:k,tries:e.t,causes:e.c,seconds:e.s,away:e.w,lookups:e.l,sk:q.sk||Q[e.r.split('.')[0]].sk,wd:q.wd,q:pl(qT(q)),said:e.t.map(a=>pl(ansT(q,a))),right:pl(rightT(q)),total:total(),rem:cur.remShown||0})}
 // working time for the day so far, reading and teaching screens included
 const total=()=>Math.round((D().sec||0)+act/1000)
 function check(dk){
- const q=get(ref()),c=cur,r=dk?{ok:false,ans:'d'}:judge(q);c.tries.push(r.ans);
+ const q=get(ref()),c=cur,r=dk?{ok:false,ans:'d'}:judge(q);c.tries.push(r.ans);c.rem=0;
+ if(dk)D().mis=0;else if(!r.ok&&!c.n){tick();D().mis=(D().mis||0)+(act<=REMIND.fast*1000?REMIND.missed:1)}
  if(r.ok){log(q,Math.min(c.n,2));c.msg=['g',[['對！','Right!'],q.ex]];return question()}
  if(r.c&&!c.causes.includes(r.c))c.causes.push(r.c);c.n++;
  if(q.o&&!dk){c.out.push(c.pick);c.pick=null}
@@ -555,8 +570,8 @@ document.addEventListener('click',e=>{if(held){held=0;return}
  if(d.k){if(d.k=='⌫')c.t=c.t.slice(0,-1);else if(c.t.length<(get(ref()).spell?10:5))c.t+=d.k;return foot(get(ref()))}
  const a=d.act;
  if(a=='check')check();else if(a=='dk')check(1);else if(a=='cont')cont();
- else if(a=='none');else if(a=='tipok'){S.tip=1;save();render(1)}
- else if(a=='en'){S.en=!S.en;save();document.body.classList.toggle('sh',!!S.en);if(S.scr=='q'&&!S.tip&&hasEn(get(ref())))tip();else if(S.scr=='q')question();const k=S.scr;if(k!='q')render();else b.textContent=S.en?'只看中文':'中 + EN'}
+ else if(a=='none');else if(a=='tkok'){S.tk=1;save();render(1)}else if(a=='tipok'){S.tip=1;save();render(1)}
+ else if(a=='en'){S.en=!S.en;save();document.body.classList.toggle('sh',!!S.en);if(S.scr=='q')screen();const k=S.scr;if(k!='q')render();else b.textContent=S.en?'只看中文':'中 + EN'}
  else if(a=='send')send();else if(a=='cplink')cplink();else if(a=='copy')copy();
  else if(a=='skip')cont();else if(a=='back'){D().i--;D().at=null;save();render(1)}
  else if(a=='redo'){delete S.days[S.d];startDay(S.d)}else if(a=='reset'){S=fresh();go('home')}
@@ -565,5 +580,5 @@ document.addEventListener('click',e=>{if(held){held=0;return}
 addEventListener('hashchange',()=>location.reload());
 if(VIEW){try{S=unpack(location.hash.slice(3));render()}catch(e){$('app').innerHTML='<h1>This link is incomplete</h1><p>Part of it was cut off. Ask for the answers to be sent again.</p>'}}
 else{if(OPEN&&DAYS[OPEN-1]&&S.scr!='q')S.scr='home';const g=P.get('go'),n=REVIEW&&g?DAYS.findIndex(d=>d.l.some(s=>s[2].split(' ').includes(g)))+1:0;
- if(n){delete S.days[n];S.tip=0;S.d=n;startDay(n);D().i=D().q.indexOf(g);save();render(1)}else render()} // ?go=5s1 opens one question in review
+ if(n){delete S.days[n];S.tip=S.tk=0;S.d=n;startDay(n);D().i=D().q.indexOf(g);save();render(1)}else render()} // ?go=5s1 opens one question in review
 </script></body></html>
