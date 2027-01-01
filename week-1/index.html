@@ -45,7 +45,8 @@ w{border-bottom:1.5px dotted #8b96cf;cursor:pointer}w.on{background:var(--mango)
 .keys .v{background:var(--mango);border:0}.keys .nl{font-size:15px;line-height:1.15;background:#fff;border:1.5px solid var(--top);color:var(--top);font-weight:600}
 .lines{font-size:23px;margin:4px 0}.lines div{padding:3px 0;border-bottom:1px solid var(--line)}
 .warn{background:var(--note);border-radius:10px;padding:8px 12px;margin:10px 0 0;font-size:16px}
-#pop{position:absolute;z-index:9;background:var(--ink);color:#fff;border-radius:10px;padding:6px 14px;font-size:21px;font-weight:600;pointer-events:none;max-width:calc(100vw - 16px)}
+.pop{position:absolute;z-index:9;background:var(--ink);color:#fff;border-radius:10px;padding:1px 9px;font-size:17px;line-height:1.45;font-weight:600;cursor:pointer;width:max-content;max-width:calc(100vw - 16px);opacity:1}
+.pop.fade{opacity:0;transition:opacity 1s linear}.pop::after{content:"";position:absolute;left:var(--x);width:3px;margin-left:-1.5px;height:var(--g);background:var(--ink);z-index:-1}.pop.up::after{top:100%}.pop.dn::after{bottom:100%}
 .word{font-size:36px;font-weight:700;line-height:1.2;margin:4px 0}.ctx{font-size:18px;color:var(--soft);margin:0 0 16px}
 .opts .go,.opts .pl{text-align:center;color:inherit}.opts .go{background:var(--top);color:#fff;border:0}
 .hold{touch-action:none;display:block;margin:44px auto 0;background:none;border:1px solid var(--line);border-radius:10px;color:var(--soft);font-size:14px;min-height:48px;padding:6px 16px;position:relative;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -92,11 +93,15 @@ s{display:inline-block;width:6px;height:32px;border-radius:3px;background:var(--
 body:not(.sh) .en{display:none}body:not(.sh) .show .en{display:block}
 .sgrid td,.sgrid th{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);font-size:16px}.sgrid{border-collapse:collapse;width:100%}
 @media(max-height:700px){.keys button{min-height:42px}.q{font-size:19px}main{padding-top:10px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(.pop){transition:none!important}}
 .keys [data-k="⌫"]{grid-column:span 2}.keys.sp [data-k="⌫"]{grid-column:auto}
 .go .en{color:inherit}
 .hr button{white-space:nowrap}.hr>span:first-child{line-height:1.25}.go small,.opts .go small{color:inherit}.msg>div+div{margin-top:6px}
-</style></head><body><div id="wrap"><header id="hd"></header><main id="app"></main><div id="foot"></div></div><div id="pop" role="status" hidden></div>
+button,w{-webkit-tap-highlight-color:transparent}
+.story{line-height:2.35;padding:6px 14px 2px}.story span{padding:0}@media(max-width:480px){.story{line-height:2.2;font-size:18px}}
+@media(min-width:700px){.story{line-height:3;padding:4px 16px 0}}
+.story .enl{line-height:inherit;font-size:1em;padding:0;display:inline}
+</style></head><body><div id="wrap"><header id="hd"></header><main id="app"></main><div id="foot"></div></div>
 <script>
 'use strict';
 // Sends lesson answers to the results database. Can only add rows, never read them.
@@ -344,7 +349,7 @@ const DICT={he:'他',buys:'買',there:'有',are:'是／有',is:'是',a:'一個',
 // ===== ENGINE =====
 // Each finished question is also sent to the results database by send-results.js. Review mode sends nothing.
 const $=id=>document.getElementById(id);
-const P=new URLSearchParams(location.search),REVIEW=P.has('review'),VIEW=location.hash.startsWith('#r='),OPEN=+P.get('day')||0;
+const P=new URLSearchParams(location.search),TEST=/-test\/(index\.html)?$/.test(location.pathname),REVIEW=TEST||P.has('review'),VIEW=location.hash.startsWith('#r='),OPEN=+P.get('day')||0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const M=s=>'<span class="m">'+esc(s).replace(/(\d+)\/(\d+)/g,'<span class="fr"><b>$1</b><u>$2</u></span>').replace(/(<[^>]*>|&#\d+;)|([a-z])/g,(a,t,l)=>t||'<i>'+l+'</i>').replace(/²/g,'<sup>2</sup>').replace(/([+×÷=]|&#62;)/g,(a,o,i,z)=>/[<"a-z]$/.test(z.slice(0,i))&&o=='='?o:' '+o+' ').replace(/([\d)?]|<\/i>)−/g,'$1 − ')+'</span>';
 const X=s=>s.replace(/[A-Za-z]+(?:’s)?/g,w=>NAMES.includes(w)?w:w.length==1&&w!='a'?'<i>'+w+'</i>':'<w>'+w+'</w>');
@@ -362,7 +367,7 @@ const order=(n,ref)=>{const o=[...Array(n).keys()];let h=hash(ref+'k');for(let i
 const rightSet=q=>{const [k,a,b]=q.pick;return q.g.filter(x=>k=='f'?a%x==0:k=='m'?x%a==0:a%x==0&&b%x==0)};
 
 // ---- state, kept on this device. Review mode has its own, so it never mixes with real answers.
-const KEY=REVIEW?'week1-review':'week1';let S;
+const KEY=TEST?'week1-test':REVIEW?'week1-review':'week1';let S;
 const rid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36);
 const fresh=()=>({v:1,who:rid(),scr:'home',d:1,en:REVIEW,days:{}});
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||S.v!=1)S=fresh();
@@ -379,7 +384,7 @@ function startDay(n){S.d=n;if(!S.days[n]){const q=DAYS[n-1].l.flatMap(s=>s[2].sp
  S.scr=D().done?'end':'q';save();render(1)}
 
 // ---- time: only while the page is showing; over 2 minutes without a touch counts as away
-let cur,t0=0,act=0,away=0,looks=[],popT;const IDLE=120000;
+let cur,t0=0,act=0,away=0,looks=[];const IDLE=120000;
 function tick(hid){const n=Date.now(),d=n-t0;t0=n;if(hid)away+=d;else{act+=Math.min(d,IDLE);away+=Math.max(0,d-IDLE)}}
 document.addEventListener('visibilitychange',()=>tick(!document.hidden));
 document.addEventListener('pointerdown',()=>tick(),true);
@@ -389,7 +394,7 @@ const go=s=>{S.scr=s;save();render(1)};
 const ref=()=>D().q[D().i];
 function render(top){
  if(!VIEW&&S.scr=='q'&&D().at===D().i)return cont(); // already answered before a reload or a break
- $('pop').hidden=true;const a=$('app'),h=$('hd');$('foot').innerHTML='';
+ clearPops();const a=$('app'),h=$('hd');$('foot').innerHTML='';
  document.body.classList.toggle('sh',!!S.en||VIEW);document.body.classList.toggle('test',!VIEW);
  const inQ=S.scr=='q',sec=inQ?secOf(ref()):0;
  h.innerHTML='<div><div class="hr"><span>'+(VIEW?'Results':inQ?'第 '+S.d+' 天 · '+sec[0]+(S.en?' '+sec[1]:''):'第一週練習'+(S.en?' Week 1':''))+'</span>'+(VIEW?'':'<span class="tg"><button data-act="en" aria-pressed="'+!!S.en+'" aria-label="Show English help lines">'+(S.en?'只看中文':'中 + EN')+'</button>'+(inQ?'<button data-act="pause">休息</button>':'')+'</span>')+'</div>'+(inQ?'<div class="prog"><i style="width:'+Math.round(100*D().i/D().q.length)+'%"></i></div>':'')+'</div>';
@@ -402,12 +407,12 @@ function render(top){
 }
 const hasEn=q=>!!q.s||/«/.test(JSON.stringify([q.q,q.b,q.b2,q.o]));
 // shown once, just before the first English: how to see a translation, with a word to try
-function tip(){$('app').innerHTML='<h1>'+two(['不懂的英文字，可以看中文','You can see any English word in Chinese'])+'</h1><p class="q" style="font-weight:400">'+two(['**按一下**英文字，中文就會出現，幾秒後自動消失。試試按這句裏的字：','**Tap** an English word and its Chinese appears, then fades after a few seconds. Try one here:'])+'</p><p class="story">'+F('«Tom has 3 apples.»')+'</p><p class="q" style="font-weight:400">'+two(['如果字在**答案按鈕**裏，就要**按住**它，因為按一下是選答案。試試按住：','If the word is inside an **answer button**, **hold** it, because a tap picks the answer. Try holding:'])+'</p><div class="opts"><button data-act="none">'+F('«He buys 3 books.»')+'</button></div><p>'+two(['按多少次都可以，不會扣分。','Use it as often as you like. It never counts against you.'])+'</p>';
+function tip(){$('app').innerHTML='<h1>'+two(['不懂的英文字，可以看中文','You can see any English word in Chinese'])+'</h1><p class="q" style="font-weight:400">'+two(['**按一下**英文字，中文就會出現，10 秒後慢慢消失。試試按這句裏的字：','**Tap** an English word and its Chinese appears, then fades after 10 seconds. Try one here:'])+'</p><p class="story">'+F('«Tom has 3 apples.»')+'</p><p class="q" style="font-weight:400">'+two(['如果字在**答案按鈕**裏，就要**按住**它，因為按一下是選答案。試試按住：','If the word is inside an **answer button**, **hold** it, because a tap picks the answer. Try holding:'])+'</p><div class="opts"><button data-act="none">'+F('«He buys 3 books.»')+'</button></div><p>'+two(['按多少次都可以，不會扣分。','Use it as often as you like. It never counts against you.'])+'</p>';
  $('foot').innerHTML='<div><button class="go" style="width:100%" data-act="tipok">明白了<small class="en">Got it</small></button></div>'}
 const SEND=()=>'<p class="opts">'+btn('send','傳送答案','Send my answers','go')+btn('cplink','複製答案','Copy my answers','pl')+'</p><p id="sm" class="warn" role="status" hidden></p>';
 function home(){
  const nx=DAYS.findIndex((d,i)=>!(S.days[i+1]&&S.days[i+1].done))+1;
- $('app').innerHTML=(REVIEW?'<div class="rv"><b>Review version.</b> All five days are open, answers here are kept apart from real ones, and you can skip or go back. Try wrong answers and “I don’t know” to see the prompts. The student’s version hides the English help lines unless the button at the top is tapped.<br><button data-act="reset">Clear my review answers</button></div>':'')+
+ $('app').innerHTML=(REVIEW?'<div class="rv"><b>'+(TEST?'Test page. Nothing here is saved to anyone’s results.':'Review version.')+'</b> All five days are open, answers here are kept apart from real ones, and you can skip or go back. Try wrong answers and “I don’t know” to see the prompts. The student’s version hides the English help lines unless the button at the top is tapped.<br><button data-act="reset">Clear my review answers</button></div>':'')+
  '<h1>'+two(['五天，每天學一樣新東西','Five days, one new thing each day'])+'</h1><p>'+two(['每天先溫習，再學新的。答錯沒關係，會有提示。','Each day starts with recall, then something new. Wrong answers are fine: you get prompts.'])+'</p>'+
  DAYS.map((d,i)=>{const n=i+1,s=S.days[n],can=canOpen(n),dn=s&&s.done;return'<button class="day'+(dn?' done':n==nx&&can?' now':'')+'" data-day="'+n+'"'+(can?'':' disabled')+'><span class="n">'+(dn?'✓':n)+'</span><span class="tx">'+two(d.t)+(REVIEW?'<small>New: '+esc(d.new[1])+'</small>':'<small>'+(dn?'完成了':s?'未做完，按這裏繼續':can?'可以開始':S.days[n-1]&&S.days[n-1].done?'明天開放':'先完成前一天')+'</small>')+'</span></button>'}).join('')+
  (REVIEW?'':'<p class="hint">'+two(['答案儲存在這部機。每天請用同一部機。','Answers stay on this device. Please use the same one every day.'])+'</p>')}
@@ -416,7 +421,7 @@ function end(){
  $('app').innerHTML='<h1>'+two(['第 '+S.d+' 天完成了，做得好！','Day '+S.d+' is done. Well done!'])+'</h1><p class="top">'+two(DAYS[S.d-1].bye)+'</p><p>'+two(['你有 **'+n+'** 題第一次就答對。','You got **'+n+'** right on the first try.'])+'</p>'+(REVIEW?'<p class="warn">Review answers are not saved online. The student sees a “saved automatically” message here.</p>':'<p class="warn" id="sv" role="status"></p>')+'<h2>'+two(['後備方法','Backup'])+'</h2><p>'+two(['如果上面說未儲存，按「傳送答案」，選 WhatsApp 或訊息，傳給給你這條連結的人。','If it says above that answers are not saved, tap “Send my answers”, choose WhatsApp or Messages, and send it to the person who gave you this link.'])+'</p>'+SEND()+(REVIEW?'<p>'+btn('peek','','See the results page for this day','pl wide')+btn('redo','','Do this day again','pl wide')+'</p>':'')+btn('home','返回主頁','All days','pl wide');saved()}
 
 function question(){
- $('pop').hidden=true;const r=ref(),q=get(r),c=cur;let h='';
+ clearPops();const r=ref(),q=get(r),c=cur;let h='';
  if(REVIEW)h+='<div class="rv">Question '+(D().i+1)+' of '+D().q.length+(q.one?' · recheck: one try, no prompts':'')+'<br><button data-act="back"'+(D().i?'':' disabled')+'>‹ Back</button><button data-act="skip">Skip ›</button></div>';
  if(q.h)h+=(q.word?'<p class="wd0">'+q.word+'<span>'+F(q.h[0])+'</span></p><p class="en">'+F(q.h[1])+'</p>':'<h1>'+two(q.h)+'</h1>');
  if(q.t=='show')h+='<p class="q" style="font-weight:400">'+two(q.b)+'</p>'+(q.pic?q.pic.replace(/`(.*?)`/g,(a,m)=>M(m)):'')+(q.b2?'<p>'+two(q.b2)+'</p>':'');
@@ -426,7 +431,7 @@ function question(){
  if(q.s){const [n,k]=q.s,L=STORY[n].slice(0,k);h+='<p class="story">'+L.map((x,i)=>'<span class="'+(i==k-1||k==STORY[n].length?'new':'')+'">'+F('«'+x+'»')+'</span>').join('')+'</p>'}
  if(q.pic&&!q.t)h+=q.pic;
  if(q.q)h+='<p class="q">'+two(q.q)+'</p>';
- if(hasEn(q))h+='<p class="hint">'+two(/«/.test(JSON.stringify(q.o||''))?['不懂的英文字：按一下看中文；**答案裏的字要按住**。中文幾秒後會消失。','Tap an English word for its Chinese, or hold it if it is inside an answer. It fades after a few seconds.']:['不懂的英文字，按一下就有中文，幾秒後會消失。','Tap an English word for its Chinese. It fades after a few seconds.'])+'</p>';
+ if(hasEn(q))h+='<p class="hint">'+two(/«/.test(JSON.stringify(q.o||''))?['不懂的英文字：按一下看中文；**答案裏的字要按住**。中文 10 秒後會消失。','Tap an English word for its Chinese, or hold it if it is inside an answer. It fades after 10 seconds.']:['不懂的英文字，按一下就有中文，10 秒後會消失。','Tap an English word for its Chinese. It fades after 10 seconds.'])+'</p>';
  if(q.o)h+='<div class="opts">'+order(q.o.length,r).map(i=>{const o=q.o[i],out=c.out.includes(i);return'<button data-o="'+i+'" aria-pressed="'+(c.pick===i)+'"'+(c.done&&i==0?' class="r"':'')+(out||c.done?' disabled':'')+'>'+(q.raw?o[0]:two(o[0]))+'</button>'}).join('')+'</div>';
  if(q.pick)h+='<div class="chips">'+q.g.map(x=>'<button data-c="'+x+'" aria-pressed="'+c.set.includes(x)+'"'+(c.done?' disabled':'')+(c.done&&rightSet(q).includes(x)?' class="r"':'')+'>'+x+'</button>').join('')+'</div>';
  $('app').innerHTML=h;foot(q)}
@@ -521,16 +526,27 @@ function summary(){const r=calc(),d=D();
 async function copy(){const t=report(),k=await toClip(t);$('cp').textContent=k?'Copied. Now paste it in the chat':'Select the text below and copy it';if(!k){$('cpx').innerHTML='<textarea readonly aria-label="All answers"></textarea>';$('cpx').firstChild.value=t}}
 
 // ---- input
-function look(w){const k=w.textContent.toLowerCase(),p=$('pop'),q=S.scr=='q'?get(ref()):{};if(!looks.includes(k))looks.push(k);
- document.querySelectorAll('w.on').forEach(e=>e.classList.remove('on'));w.classList.add('on');
- p.textContent=q.wd==k&&!q.s&&!cur.done?'今天要記的字，先想一想':DICT[k]||'';p.hidden=false;
- const r=w.getBoundingClientRect();p.style.top=Math.max(scrollY+4,r.top+scrollY-p.offsetHeight-6)+'px';p.style.left=Math.max(8,Math.min(innerWidth-p.offsetWidth-8,r.left+r.width/2-p.offsetWidth/2))+'px';
- clearTimeout(popT);popT=setTimeout(()=>{p.hidden=true;w.classList.remove('on')},4000)}
+// each word keeps its own bubble and its own timer: 10 seconds in full, then a 1 second fade. Pressing it again starts its time over.
+const pops=new Map(),SHOW=10000,FADE=1000;
+const drop=w=>{const p=pops.get(w);if(p){clearTimeout(p.t);p.el.remove();pops.delete(w);w.classList.remove('on')}};
+const clearPops=()=>[...pops.keys()].forEach(drop);
+function look(w){const k=w.textContent.toLowerCase(),q=S.scr=='q'?get(ref()):{};if(!looks.includes(k))looks.push(k);
+ drop(w);const el=document.createElement('div');el.className='pop';el.setAttribute('role','status');el.textContent=q.wd==k&&!q.s&&!cur.done?'今天要記的字，先想一想':DICT[k]||'';document.body.append(el);w.classList.add('on');
+ // find a free spot: above the word, else below it, else one row further out with a line back to the word
+ const r=w.getClientRects()[0],W=el.offsetWidth,H=el.offsetHeight,mid=r.left+r.width/2,lim=x=>Math.max(8,Math.min(innerWidth-W-8,x)),used=[...pops.values()].map(p=>p.box).concat([...pops.keys()].map(x=>{const a=x.getBoundingClientRect();return{l:a.left,t:a.top+scrollY+4,w:a.width-4,h:a.height-8}}));let box;
+ for(const row of [0,1,2])for(const up of [1,0])for(const x of [mid-W/2,mid-14,mid-W+14]){if(box)break;
+  const gap=3+row*(H+4),b={l:lim(x),t:(up?r.top-gap-H:r.bottom+gap)+scrollY,up,gap};if(up&&r.top-gap-H<2)continue;
+  if(!used.some(u=>b.l<u.l+u.w+4&&u.l<b.l+W+4&&b.t<u.t+u.h+3&&u.t<b.t+H+3))box=b}
+ box=box||{l:lim(mid-W/2),t:r.top+scrollY-H-3,up:1,gap:3};Object.assign(box,{w:W,h:H});
+ el.style.left=box.l+'px';el.style.top=box.t+'px';el.style.setProperty('--x',Math.max(6,Math.min(W-6,mid-box.l))+'px');el.style.setProperty('--g',box.gap+'px');el.classList.add(box.up?'up':'dn');
+ const p={el,box};pops.set(w,p);p.t=setTimeout(()=>{el.classList.add('fade');p.t=setTimeout(()=>drop(w),FADE)},SHOW)}
+addEventListener('resize',clearPops);
 let lp,held=0;
 document.addEventListener('pointerdown',e=>{held=0;const w=e.target.closest('w');clearTimeout(lp);if(w)lp=setTimeout(()=>{held=1;look(w)},450)});
 for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>clearTimeout(lp));
 document.addEventListener('contextmenu',e=>{if(e.target.closest('w'))e.preventDefault()});
 document.addEventListener('click',e=>{if(held){held=0;return}
+ const pp=e.target.closest('.pop');if(pp){for(const [x,p] of pops)if(p.el==pp)drop(x);return} // tap a bubble to put it away
  const w=e.target.closest('w');if(w&&!w.closest('button'))return look(w);const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,c=cur;
  if(d.day)return startDay(+d.day);
  if(d.o!==undefined){c.pick=+d.o;document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x==b));document.querySelector('[data-act=check]').disabled=false;return}
@@ -548,5 +564,6 @@ document.addEventListener('click',e=>{if(held){held=0;return}
  else if(a)go(a)});
 addEventListener('hashchange',()=>location.reload());
 if(VIEW){try{S=unpack(location.hash.slice(3));render()}catch(e){$('app').innerHTML='<h1>This link is incomplete</h1><p>Part of it was cut off. Ask for the answers to be sent again.</p>'}}
-else{if(OPEN&&DAYS[OPEN-1]&&S.scr!='q')S.scr='home';render()}
+else{if(OPEN&&DAYS[OPEN-1]&&S.scr!='q')S.scr='home';const g=P.get('go'),n=REVIEW&&g?DAYS.findIndex(d=>d.l.some(s=>s[2].split(' ').includes(g)))+1:0;
+ if(n){delete S.days[n];S.tip=0;S.d=n;startDay(n);D().i=D().q.indexOf(g);save();render(1)}else render()} // ?go=5s1 opens one question in review
 </script></body></html>
