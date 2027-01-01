@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Practice progress 學習進度</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light;--top:#2340d9;--ink:#12183a;--soft:#525a80;--line:#ccd3f0;--tint:#eef1ff;--good:#0b6e4f;--goodbg:#e2f6ee;--bad:#a3231b;--badbg:#fdeceb;--note:#fff3d1;--noteink:#5c4300}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 -apple-system,"PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--top);color:#fff;padding:max(12px,env(safe-area-inset-top)) 16px 14px}header>div,main{max-width:760px;margin:0 auto}
+header>div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}header button{background:none;border:1px solid #ffffff90;border-radius:10px;min-height:42px;padding:0 14px;font-size:15px;white-space:nowrap}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}
+main{padding:16px 16px 60px}h1{font-size:27px;line-height:1.25;margin:8px 0 4px}h2{font-size:20px;line-height:1.3;margin:32px 0 8px}p{margin:6px 0}
+.soft{color:var(--soft);font-size:15px}.ex{background:var(--note);color:var(--noteink);border-radius:10px;padding:8px 14px;margin:0 0 12px;font-size:15px}
+.days{list-style:none;padding:0;margin:10px 0}.days li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dot{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--tint)}.ok .dot{background:var(--goodbg);color:var(--good)}.part .dot{background:var(--note);color:var(--noteink)}
+.days b{display:block;font-weight:600;line-height:1.35}.days span.r{margin-left:auto;color:var(--soft);font-size:15px;text-align:right;white-space:nowrap}
+.box{background:var(--tint);border-radius:14px;padding:12px 16px;margin:10px 0}.box.g{background:var(--goodbg)}.box p{margin:4px 0}
+.days li>b,.days li>div{flex:1}.days div,.days b{overflow-wrap:anywhere}.sc{overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}tr:last-child>*{border-bottom:0}thead th{font-weight:600;color:var(--soft);font-size:14px}
+th:first-child{position:sticky;left:0;background:#fff;text-align:left;white-space:normal;min-width:132px;font-weight:600;z-index:1;border-right:1px solid var(--line)}
+td:nth-child(2),thead th:nth-child(2){text-align:left}.grp th{background:var(--tint)!important;font-size:14px}.grp td{background:var(--tint)}
+.pill{display:inline-block;border-radius:8px;padding:2px 9px;font-size:14px;font-weight:600;background:#eceef5;color:#3d4468}.pill.solid{background:var(--goodbg);color:var(--good)}.pill.learning{background:#dfe5ff;color:#1b2fa8}.pill.slipping{background:var(--badbg);color:var(--bad)}.pill.weak{background:var(--note);color:var(--noteink)}
+.c0{color:#9aa0bd}.c3{font-weight:700}.key{font-size:14px;color:var(--soft);margin-top:8px}.key .pill{margin:3px 4px 3px 0}
+.it{padding:10px 0;border-bottom:1px solid var(--line)}.it p{margin:2px 0}.it .soft b{color:var(--ink);font-weight:600}
+.bars{display:grid;grid-template-columns:minmax(0,auto) 1fr auto;gap:8px 12px;align-items:center;font-size:16px}.bars i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--top)}
+@media(max-width:480px){th:first-child{min-width:104px}th,td{padding:8px 8px}.days li{gap:9px}.days span.r{font-size:13px}.days b{font-size:16px}header>div{gap:8px}}.sc{max-width:100%;contain:inline-size}
+</style></head><body><header><div><span id="ti">Practice progress</span><button id="sw" hidden></button></div></header><main id="app"><p>Loading… 載入中⋯⋯</p></main>
+<script>
+'use strict';
+const C={"mix":"Mixes up factor and multiple","small":"Thinks any smaller number is a factor","rem":"Picks a number that leaves a remainder","miss":"Does not find all of them","tab":"Times table slip","add":"Adds instead of multiplying","op":"Uses the wrong operation","lcm":"Gives a common multiple instead of the H.C.F.","notbest":"Finds a common factor, but not the highest","one":"Looks at only one of the two numbers","all":"Reads “each” as “all”","second":"Reads “twice” as “second” or just “two”","then":"Mixes up “than” and “then”","who":"Swaps who has more in a “than” sentence","goods":"Reads “product” as goods, not as the result of multiplying","frac":"Mixes up “factor” and “fraction”","comp":"Does not know “simplify” yet","word":"Mixes up two of the English words","like":"Does not combine like terms correctly","ask":"Misreads what the story is asking for","story":"Misreads what happens in the story","why":"Gives a reason that does not explain it","spell":"Spelling"},SK=[["tb","Times tables and dividing"],["fm","Factors and multiples"],["hcf","H.C.F."],["w1","Words: each, twice, than"],["w2","Words: factor, product, simplify"],["rd","Reading a story"],["ren","Turning words into math"]];
+const API='https://dqerzytyyhhzoutiofee.supabase.co/rest/v1/rpc/progress',KEY='sb_publishable_DCSBb8lQ83ztra7sxkdi_Q_K91vG4IQ'; // publishable key; results need the private part of the link as well
+// every lesson: short name, titles, and what a parent can do that evening
+const LESSON={
+ w1d1:['W1 D1','因數和倍數','Factors and multiples','請他用 12 個硬幣排成長方形，說說哪些數是 12 的因數。（答案：1、2、3、4、6、12）'],
+ w1d2:['W1 D2','3 個英文字：each、twice、than','Words: each, twice, than','請他說說 each、twice、than 是甚麼意思。（答案：每一個、兩倍、比）'],
+ w1d3:['W1 D3','最大公因數（H.C.F.）','H.C.F.','請他教你怎樣找 12 和 18 的 H.C.F.。說得出步驟，就是明白了。（答案：6）'],
+ w1d4:['W1 D4','3 個數學英文字：factor、product、simplify','Words: factor, product, simplify','問他在數學題中，product 是甚麼意思。（答案：積，即是相乘的結果）'],
+ w1d5:['W1 D5','溫習和英文故事','Recheck and a story','請他用廣東話，說一次 Amy 和 Ben 的糖果故事。']};
+const WD=['each','twice','than','factor','product','simplify'];
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const L=l=>LESSON[l]||[l,l,l,''];
+const dt=(t,zh)=>new Date(t).toLocaleDateString(zh?'zh-HK':'en-GB',{timeZone:'Asia/Hong_Kong',day:'numeric',month:'short',weekday:'short'});
+const min=s=>Math.max(1,Math.round(s/60));
+const main=r=>typeof r.data?.result=='number'&&!/\.[zsr]/.test(r.item);
+
+// ---- where a skill stands. Counts are questions right on the first try, by lesson, oldest first.
+// The newest lessons are pooled until there are 2 questions, so one slip alone never reads as "slipping".
+function status(h){if(!h.length)return'none';let ok=0,n=0,i=h.length;while(i&&n<2){i--;ok+=h[i][0];n+=h[i][1]}
+ const r=ok/n,high=x=>x[1]>=2&&x[0]/x[1]>=.8;
+ if(r<.6&&h.slice(0,i).some(high))return'slipping';
+ if(r>=.8&&n>=2&&h.filter(high).length>=2)return'solid';
+ return r<.4?'weak':'learning'}
+const ST={solid:'✓ Solid',learning:'→ Learning',weak:'○ Not learned yet',slipping:'▼ Slipping',none:'– Not checked'};
+function history(D){const base=Object.assign({},...D.notes.filter(n=>n.kind=='baseline').map(n=>n.data)),les=D.days.map(d=>d.lesson),m={};
+ for(const r of D.rows||[])if(main(r))for(const k of new Set([r.data.sk,r.data.wd]))if(k){const c=((m[k]??={})[r.lesson]??=[0,0]);c[0]+=r.data.result===0;c[1]++}
+ const row=k=>{const cells=[base[k],...les.map(l=>m[k]?.[l])];return{k,cells,st:status(cells.filter(Boolean))}};
+ return{les,sk:SK.filter(x=>!/^w\d/.test(x[0])).map(([k,n])=>({...row(k),n})),wd:WD.map(k=>({...row(k),n:k}))}}
+
+function family(D){document.documentElement.lang='zh-HK';$('ti').textContent='學習進度';
+ const by=Object.fromEntries(D.days.map(d=>[d.lesson,d])),last=D.days.at(-1),ids=[...new Set([...Object.keys(LESSON),...D.days.map(d=>d.lesson)])],wk=(last?last.lesson:'w1').match(/^w\d+/)?.[0]||'w1';
+ const nx=ids.find(i=>!by[i]?.finished),nowL=last&&!last.finished?last.lesson:nx,well=D.notes.filter(n=>n.kind=='well'&&n.zh).slice(-2),help=last&&(D.notes.filter(n=>n.kind=='help'&&n.zh&&n.lesson==last.lesson).at(-1)?.zh||L(last.lesson)[3]);
+ const wkIds=ids.filter(i=>i.startsWith(wk+'d')),dn=wkIds.filter(i=>by[i]?.finished).length;
+ return'<h1>'+(last?'這星期完成了 '+dn+' 天，共 '+wkIds.length+' 天':'還未開始')+'</h1><p class="soft">'+(last?'最近一次練習：'+dt(last.latest,1):'他開始練習後，這裏會顯示進度。')+'</p>'+
+ '<ul class="days">'+wkIds.map(i=>{const d=by[i],c=d?d.finished?'ok':'part':'';return'<li class="'+c+'"><span class="dot">'+(c=='ok'?'✓':i.split('d')[1])+'</span><b>'+esc(L(i)[1])+'</b><span class="r">'+(d?(d.finished?'完成':'未做完')+(d.seconds?'<br>約 '+min(d.seconds)+' 分鐘':''):'未開始')+'</span></li>'}).join('')+'</ul>'+
+ (nowL?'<h2>'+(last&&!last.finished?'現在學習':'下一課')+'</h2><p>'+esc(L(nowL)[1])+'</p>':'')+
+ (last?'<h2>做得好</h2><div class="box g">'+(well.length?well.map(n=>'<p>'+esc(n.zh)+'</p>').join(''):'<p>他已經開始了。進步的地方，會在練習後第二天早上顯示。</p>')+'</div>':'')+
+ (help?'<h2>今晚可以這樣幫他</h2><div class="box"><p>'+esc(help)+'</p></div>':'')+
+ '<p class="soft" style="margin-top:28px">做錯是學習的一部分，練習會給他提示。如果他不明白，先問他：「你是怎樣想的？」不用急着告訴他答案。</p>'}
+
+function full(D){document.documentElement.lang='en';$('ti').textContent='Practice progress';
+ const H=history(D),all=[...H.sk,...H.wd],slip=all.filter(x=>x.st=='slipping'),last=D.days.at(-1),rows=D.rows||[],fin=D.days.filter(d=>d.finished).length;
+ const stuck=rows.filter(r=>r.data?.result===3&&!/\.[s]/.test(r.item)).reverse(),cs={},lk={};
+ rows.forEach(r=>{(r.data?.causes||[]).forEach(c=>{(cs[c]??=new Set()).add(r.lesson);cs[c].n=(cs[c].n||0)+1});(r.data?.lookups||[]).forEach(w=>lk[w]=(lk[w]||0)+1)});
+ const CS=Object.entries(cs).sort((a,b)=>b[1].n-a[1].n),LK=Object.entries(lk).sort((a,b)=>b[1]-a[1]).slice(0,10),mx=LK[0]?.[1],ch=D.notes.filter(n=>n.kind=='change').reverse();
+ const cell=c=>c?'<td class="c'+(c[0]/c[1]>=.8?3:1)+'">'+c[0]+'/'+c[1]+'</td>':'<td class="c0">·</td>';
+ const tr=x=>'<tr><th scope="row">'+esc(x.n)+'</th><td><span class="pill '+x.st+'">'+ST[x.st]+'</span></td>'+x.cells.map(cell).join('')+'</tr>',grp=n=>'<tr class="grp"><th scope="colgroup">'+n+'</th><td colspan="'+(H.les.length+2)+'"></td></tr>';
+ let h='<h1>'+(last?fin+' lesson'+(fin==1?'':'s')+' finished':'Not started yet')+'</h1><p class="soft">'+(last?'Last practiced '+dt(last.latest)+(last.finished?'':', stopped partway through '+L(last.lesson)[0]):'Lesson results will appear here as he answers. The map below starts with the two check-ins.')+'</p>';
+ if(slip.length)h+='<div class="box" style="background:var(--badbg)"><p><b>Slipping:</b> '+slip.map(x=>esc(x.n)).join(', ')+'. He had this before, and recent answers are weaker.</p></div>';
+ h+='<h2>Skills and words over time</h2><div class="sc" tabindex="0" role="region" aria-label="Skills over time"><table><thead><tr><th scope="col">Right first try</th><th scope="col">Now</th><th scope="col">Start</th>'+H.les.map(l=>'<th scope="col">'+esc(L(l)[0])+'</th>').join('')+'</tr></thead><tbody>'+grp('Math and reading')+H.sk.map(tr).join('')+grp('English words')+H.wd.map(tr).join('')+'</tbody></table></div>'+
+ '<p class="key"><b>Start</b> is the two check-ins before the lessons. 2/3 means 2 of 3 questions right on the first try that day. <b>Solid</b> needs at least 80% in two separate lessons. <b>Slipping</b> means he reached 80% before and is now under 60%. Small numbers, so treat these as signs, not verdicts.</p>';
+ if(D.days.length)h+='<h2>Lessons</h2><ul class="days">'+[...D.days].reverse().map(d=>{const m=rows.filter(r=>r.lesson==d.lesson&&main(r)),o=m.filter(r=>r.data.result===0).length;return'<li class="'+(d.finished?'ok':'part')+'"><span class="dot">'+(d.finished?'✓':'…')+'</span><div><b>'+esc(L(d.lesson)[2])+'</b><span class="soft">'+L(d.lesson)[0]+', '+dt(d.started)+(d.finished?'':', not finished')+'</span></div><span class="r">'+(m.length?o+' of '+m.length+' first try':'')+(d.seconds?'<br>about '+min(d.seconds)+' min':'')+'</span></li>'}).join('')+'</ul>';
+ if(stuck.length)h+='<h2>Where two prompts weren’t enough</h2>'+stuck.slice(0,12).map(r=>'<div class="it"><p>'+esc(r.data.q||r.item)+'</p><p class="soft">He answered <b>'+esc((r.data.said||r.data.tries||[]).join(' → '))+'</b>. Correct: <b>'+esc(r.data.right)+'</b>. '+esc(L(r.lesson)[0])+'</p></div>').join('')+(stuck.length>12?'<p class="soft">And '+(stuck.length-12)+' earlier ones.</p>':'');
+ if(CS.length)h+='<h2>Repeated mix-ups</h2>'+CS.slice(0,8).map(([c,s])=>'<div class="it"><p>'+esc(C[c]||c)+'</p><p class="soft">'+s.n+' time'+(s.n==1?'':'s')+', in '+[...s].map(l=>L(l)[0]).join(', ')+'</p></div>').join('')+'<p class="key">Likely reasons, guessed from his wrong answers.</p>';
+ if(LK.length)h+='<h2>Words he looks up most</h2><div class="bars">'+LK.map(([w,n])=>'<span>'+esc(w)+'</span><i style="width:'+Math.round(100*n/mx)+'%"></i><b>'+n+'</b>').join('')+'</div>';
+ h+='<h2>Lesson changes</h2>'+(ch.length?ch.slice(0,15).map(n=>'<div class="it"><p>'+esc(n.en)+'</p><p class="soft">'+dt(n.at)+'</p></div>').join(''):'<p class="soft">None yet. When the nightly check changes a lesson, what changed and why appears here.</p>');
+ return h}
+
+// ---- made-up data for the example links
+function demo(role){const t0=Date.parse('2027-01-04T10:00:00Z'),D={role,days:[],rows:[],notes:[
+ {at:'2027-01-01T12:00:00Z',kind:'baseline',data:{fm:[1,2],hcf:[0,2],w1:[1,3],w2:[0,3],rd:[2,3],ren:[1,2],each:[1,1],twice:[0,1],than:[0,1],factor:[0,1],product:[0,1],simplify:[0,1]}},
+ {at:'2027-01-06T18:41:00Z',kind:'well',zh:'他現在分得清因數和倍數了。'},{at:'2027-01-07T18:41:00Z',kind:'well',zh:'他今天自己找到 18 和 24 的 H.C.F.。'},
+ {at:'2027-01-07T18:41:00Z',kind:'change',en:'Added two “than” questions to the start of day 5, because he mixed up “than” and “then” again on day 4.'}]};
+ const plan=[['w1d1',19,{tb:[3,3],fm:[10,14]}],['w1d2',23,{fm:[3,3],each:[4,5],twice:[4,4],than:[4,5]}],['w1d3',21,{fm:[4,4],hcf:[6,9],twice:[1,1],than:[1,1]}],['w1d4',17,{hcf:[1,1],each:[1,1],than:[0,2],twice:[1,1],factor:[3,5],product:[3,5],simplify:[1,3]}]];
+ plan.forEach(([l,m,k],i)=>{const at=j=>new Date(t0+i*864e5+j*4e4).toISOString();D.days.push({lesson:l,started:at(0),latest:at(25),finished:i<3?at(25):null,seconds:m*60});let j=0;
+  for(const w in k)for(let n=0;n<k[w][1];n++){const ok=n<k[w][0],sk=['each','twice','than'].includes(w)?'w1':['factor','product','simplify'].includes(w)?'w2':w;
+   D.rows.push({at:at(++j),lesson:l,item:'x'+j,data:{result:ok?0:n%2?1:3,sk,wd:sk==w?undefined:w,causes:ok?[]:[w=='than'?'then':w=='fm'?'mix':w=='hcf'?'notbest':w=='product'?'goods':w=='factor'?'frac':'comp'],lookups:j%5?[]:['each','gives','cost'].slice(0,1+i%3),q:'Example question about '+w,said:['first try','second try'],right:'the right answer'}})}});
+ if(role=='family')delete D.rows;return D}
+
+// ---- start
+let D,view;
+function draw(){const k=location.hash.slice(1),ex=k.startsWith('demo');$('app').innerHTML=(ex?'<p class="ex"><b>Example 示範</b> · '+(view=='family'?'這裏的資料是虛構的。Made-up data.':'All answers here are made up.')+'</p>':'')+(view=='family'?family(D):full(D));
+ const b=$('sw');b.hidden=D.role!='full';b.textContent=view=='family'?'Full view':'Parents’ view'}
+$('sw').onclick=()=>{view=view=='family'?'full':'family';draw();scrollTo(0,0)};
+const fail=(zh,en)=>{$('app').innerHTML='<h1>'+zh+'</h1><p class="soft">'+en+'</p>'};
+async function start(){const k=location.hash.slice(1);
+ if(k=='demo'||k=='demo-family'){D=demo(k=='demo'?'full':'family');view=D.role=='full'?'full':'family';return draw()}
+ if(!k)return fail('請用你收到的完整連結','Please open the full private link you were given.');
+ try{const r=await fetch(API,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({k})});if(!r.ok)throw Error(r.status);D=await r.json()}catch(e){return fail('暫時連接不到','Could not reach the results. Check the internet connection, then reload this page. 請檢查網絡，再重新載入。')}
+ if(!D)return fail('這條連結已經不能使用','This link doesn’t work, or has been replaced. Ask for a new one. 請索取新連結。');
+ view=D.role=='full'?'full':'family';draw()}
+addEventListener('hashchange',start);start();
+</script></body></html>

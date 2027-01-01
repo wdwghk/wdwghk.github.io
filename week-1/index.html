@@ -445,7 +445,9 @@ function judge(q){const c=cur;
   if(miss)return{ok:false,ans,c:'miss',h:['選了的都對。還欠 '+miss+' 個。'+(k=='f'?'一對一對找：`1×?`、`2×?`、`3×?`⋯⋯':''),'Everything you picked is right. '+miss+' still missing.'+(k=='f'?' Look for pairs: `1×?`, `2×?`, `3×?`…':'')]};
   return{ok:true,ans}}
  const t=q.spell?c.t:String(+c.t),w=(q.w||{})[t];return{ok:t===q.a,ans:t,c:w?w[0]:q.spell?'spell':null,h:w?w[1]:null}}
-function log(q,k){tick();const e={r:ref(),k,t:cur.tries,c:cur.causes,s:Math.round(act/1000),w:Math.round(away/1000),l:looks,at:Date.now()};D().log.push(e);D().at=D().i;cur.done=1;save();online(e.r,{ok:k==0,result:k,tries:e.t,causes:e.c,seconds:e.s,away:e.w,lookups:e.l})}
+function log(q,k){tick();const e={r:ref(),k,t:cur.tries,c:cur.causes,s:Math.round(act/1000),w:Math.round(away/1000),l:looks,at:Date.now()};D().log.push(e);D().at=D().i;cur.done=1;save();online(e.r,{ok:k==0,result:k,tries:e.t,causes:e.c,seconds:e.s,away:e.w,lookups:e.l,sk:q.sk||Q[e.r.split('.')[0]].sk,wd:q.wd,q:pl(qT(q)),said:e.t.map(a=>pl(ansT(q,a))),right:pl(rightT(q)),total:total()})}
+// working time for the day so far, reading and teaching screens included
+const total=()=>Math.round((D().sec||0)+act/1000)
 function check(dk){
  const q=get(ref()),c=cur,r=dk?{ok:false,ans:'d'}:judge(q);c.tries.push(r.ans);
  if(r.ok){log(q,Math.min(c.n,2));c.msg=['g',[['對！','Right!'],q.ex]];return question()}
@@ -461,10 +463,10 @@ function check(dk){
   else{if(q.z&&!q.one){d.q.splice(d.i+1,0,ref().split('.')[0]+'.z')}c.msg=['b',[dk?['不要緊，看看答案。','No problem. Here is the answer.']:['還未對，看看答案。','Not quite. Here is the answer.'],...(q.a!==undefined?[['答案：**'+q.a+'**','Answer: **'+q.a+'**']]:[]),q.ex]];if(q.pick)c.set=rightSet(q)}
   save();return question()}
  c.msg=['b',c.n==1?[r.h||p[0]]:r.h&&p[1]?[r.h,p[1]]:[r.h||p[1]]];if(!q.pick)c.t='';question()}
-function cont(){const d=D();
+function cont(){const d=D();if(cur){tick();d.sec=(d.sec||0)+act/1000;act=0}
  if(d.i+1>=d.q.length&&!d.again){d.again=1; // end of the day: up to 4 missed questions come back once
   const k={};d.log.forEach(l=>{if(!l.r.includes('.'))k[l.r]=l.k});d.q.push(...Object.keys(k).filter(i=>k[i]>0).sort((a,b)=>k[b]-k[a]).slice(0,4).map(i=>i+'.r'))}
- d.i++;if(d.i>=d.q.length){d.i=d.q.length-1;if(!d.done){d.done=Date.now();online('end',{first:d.log.filter(l=>l.k==0).length,answered:d.log.length})}return go('end')}
+ d.i++;if(d.i>=d.q.length){d.i=d.q.length-1;if(!d.done){d.done=Date.now();online('end',{first:d.log.filter(l=>l.k==0).length,answered:d.log.length,total:Math.round(d.sec||0)})}return go('end')}
  save();render(1)}
 
 // ---- saving online, one row per finished question; rows wait on the device while it is offline
